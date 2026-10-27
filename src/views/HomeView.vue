@@ -9,7 +9,7 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <!-- Left Column Content -->
-          <div class="lg:col-span-5 space-y-6">
+          <div class="lg:col-span-6 space-y-6">
             <div class="inline-flex items-center space-x-2 bg-blue-500/10 border border-blue-400/30 text-blue-300 px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider backdrop-blur-md">
               <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
               <span>Pioneering Probiotics Biotechnology</span>
@@ -61,52 +61,51 @@
             </div>
           </div>
 
-          <!-- Right Column: Introduction Video Player (Expanded & Arranged Neatly) -->
-          <div class="lg:col-span-7 relative">
-            <!-- Ambient Glow Behind Video -->
-            <div class="absolute -inset-1.5 bg-gradient-to-r from-blue-600 via-indigo-600 to-sky-500 rounded-3xl blur-xl opacity-35"></div>
+          <!-- Right Column: Introduction Video Player (Neat, Borderless, Logo Cover) -->
+          <div class="lg:col-span-6 flex justify-center lg:justify-end">
+            <div class="w-full max-w-lg relative">
+              <!-- Ambient Subtle Glow -->
+              <div class="absolute -inset-1 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-2xl blur-lg opacity-25"></div>
 
-            <div class="relative rounded-3xl bg-slate-900/95 ring-1 ring-white/15 p-2 sm:p-3 shadow-2xl backdrop-blur-2xl">
-              <!-- Video Header Bar -->
-              <div class="flex items-center justify-between px-3 py-2 bg-slate-950/80 rounded-t-2xl border-b border-slate-800/80 mb-2">
-                <div class="flex items-center space-x-2">
-                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                  <span class="text-xs font-bold text-white tracking-wide">Prosafe Biologicals &mdash; Corporate Introduction</span>
+              <!-- Poster with Logo (Displayed until the video is played) -->
+              <div
+                v-if="!isVideoPlaying"
+                @click="isVideoPlaying = true"
+                class="relative w-full aspect-video rounded-2xl overflow-hidden cursor-pointer group bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 shadow-2xl flex flex-col items-center justify-center p-6 text-center select-none"
+              >
+                <!-- Subtle Radial Glow -->
+                <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(2,76,199,0.35),transparent_70%)] group-hover:scale-110 transition duration-700"></div>
+
+                <!-- Centered Logo Box -->
+                <div class="relative z-10 bg-white/95 backdrop-blur-md px-6 py-3 rounded-2xl shadow-xl group-hover:scale-105 transition duration-300">
+                  <img src="/prosafelogo.png" alt="Prosafe Biologicals" class="h-11 sm:h-12 w-auto object-contain" />
                 </div>
-                <div class="flex items-center space-x-2 text-slate-400">
-                  <span class="px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 font-bold text-[10px] tracking-wider uppercase">HD Video</span>
-                  <a
-                    href="https://drive.google.com/file/d/14jIvtQXE3k_SNV7M0Fj72HgotUxFWcWx/view?usp=drive_link"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="hover:text-white transition flex items-center space-x-1 text-xs text-slate-400 hover:text-blue-300"
-                    title="Open in Google Drive"
-                  >
-                    <ExternalLink class="w-3.5 h-3.5" />
-                  </a>
+
+                <!-- Tagline -->
+                <div class="relative z-10 mt-3 text-center">
+                  <p class="text-xs font-bold uppercase tracking-wider text-blue-300">Corporate Introduction Video</p>
+                  <p class="text-[11px] text-slate-400 mt-0.5">Click to play facility &amp; R&amp;D tour</p>
+                </div>
+
+                <!-- Play Button -->
+                <div class="relative z-10 mt-4 flex items-center space-x-2 bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold px-5 py-2.5 rounded-full shadow-lg shadow-blue-600/50 group-hover:scale-110 transition duration-300">
+                  <Play class="w-3.5 h-3.5 fill-white text-white" />
+                  <span>Play Video</span>
                 </div>
               </div>
 
-              <!-- High-Definition Responsive Video Frame (16:9) -->
-              <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-black shadow-inner">
+              <!-- Video Frame (Completely borderless, plays on click) -->
+              <div
+                v-else
+                class="relative w-full aspect-video rounded-2xl overflow-hidden bg-black shadow-2xl"
+              >
                 <iframe
-                  src="https://drive.google.com/file/d/14jIvtQXE3k_SNV7M0Fj72HgotUxFWcWx/preview"
-                  class="w-full h-full border-0 rounded-2xl"
+                  src="https://drive.google.com/file/d/14jIvtQXE3k_SNV7M0Fj72HgotUxFWcWx/preview?autoplay=1"
+                  class="w-full h-full border-0"
                   allow="autoplay; encrypted-media; fullscreen"
                   allowfullscreen
                   title="Prosafe Biologicals Introduction Video"
                 ></iframe>
-              </div>
-
-              <!-- Video Footer Bar -->
-              <div class="pt-2.5 pb-1 px-3 flex items-center justify-between text-xs text-slate-400">
-                <div class="flex items-center space-x-2">
-                  <PlayCircle class="w-4 h-4 text-blue-400 shrink-0" />
-                  <span class="text-slate-300 font-medium">World-Class R&D, Fermentation & BFS Cleanroom Facility</span>
-                </div>
-                <div class="hidden sm:flex items-center space-x-1 text-emerald-400 font-semibold text-[11px]">
-                  <span>Sangareddy, Telangana</span>
-                </div>
               </div>
             </div>
           </div>
@@ -479,7 +478,7 @@
 </template>
 
 <script setup>
-import { computed } from 'vue'
+import { ref, computed } from 'vue'
 import { products } from '../data/products'
 import {
   ArrowRight,
@@ -492,10 +491,10 @@ import {
   Fish,
   Sprout,
   Check,
-  ExternalLink,
-  PlayCircle
+  Play
 } from 'lucide-vue-next'
 
+const isVideoPlaying = ref(false)
 const featuredProducts = computed(() => products.slice(0, 6))
 </script>
 
