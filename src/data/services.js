@@ -25,7 +25,7 @@ export const services = [
     title: 'Private Labelling & OEM Services',
     subtitle: 'Your Brand, Our World-Class Formulations',
     icon: 'Tag',
-    image: '/services/2.png',
+    image: '/services/private-labelling.jpg',
     description: 'We provide private labelling services to top pharmaceutical companies, nutraceutical brands, and distributors across India and worldwide. We develop and manufacture a wide assortment of healthcare products that partners sell under their own prestigious brand names with total confidentiality.',
     deliverables: [
       'Customized branding, artwork design, and carton packaging',
