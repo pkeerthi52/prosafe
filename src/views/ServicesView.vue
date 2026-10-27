@@ -74,12 +74,12 @@
             </div>
           </div>
 
-          <div :class="index % 2 === 1 ? 'lg:col-span-6 lg:order-1' : 'lg:col-span-6'" class="flex items-center justify-center">
-            <div class="w-full rounded-2xl overflow-hidden shadow-lg bg-slate-50 border border-slate-200/80 p-2 sm:p-3 flex items-center justify-center group">
+          <div :class="index % 2 === 1 ? 'lg:col-span-6 lg:order-1' : 'lg:col-span-6'" class="flex items-center">
+            <div class="w-full rounded-2xl overflow-hidden shadow-xl bg-slate-100 border border-slate-200/80 group">
               <img
                 :src="service.image"
                 :alt="service.title"
-                class="w-full h-auto max-h-[460px] object-contain rounded-xl group-hover:scale-[1.02] transition duration-500"
+                class="w-full h-80 sm:h-96 lg:h-[420px] object-cover group-hover:scale-105 transition duration-500"
                 @error="(e) => e.target.src = '/facilities/3.png'"
               />
             </div>
