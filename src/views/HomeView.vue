@@ -63,33 +63,33 @@
 
           <!-- Right Column: Introduction Video Player (Neat, Borderless, Logo Cover) -->
           <div class="lg:col-span-6 flex justify-center lg:justify-end">
-            <div class="w-full max-w-lg relative">
+            <div class="w-full max-w-xl lg:max-w-[590px] relative">
               <!-- Ambient Subtle Glow -->
-              <div class="absolute -inset-1 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-2xl blur-lg opacity-25"></div>
+              <div class="absolute -inset-1.5 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-3xl blur-xl opacity-25"></div>
 
               <!-- Poster with Logo (Displayed until the video is played) -->
               <div
                 v-if="!isVideoPlaying"
                 @click="isVideoPlaying = true"
-                class="relative w-full aspect-video rounded-2xl overflow-hidden cursor-pointer group bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 shadow-2xl flex flex-col items-center justify-center p-6 text-center select-none"
+                class="relative w-full aspect-video rounded-3xl overflow-hidden cursor-pointer group bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 shadow-2xl flex flex-col items-center justify-center p-6 sm:p-8 text-center select-none"
               >
                 <!-- Subtle Radial Glow -->
                 <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(2,76,199,0.35),transparent_70%)] group-hover:scale-110 transition duration-700"></div>
 
                 <!-- Centered Logo Box -->
-                <div class="relative z-10 bg-white/95 backdrop-blur-md px-6 py-3 rounded-2xl shadow-xl group-hover:scale-105 transition duration-300">
-                  <img src="/prosafelogo.png" alt="Prosafe Biologicals" class="h-11 sm:h-12 w-auto object-contain" />
+                <div class="relative z-10 bg-white/95 backdrop-blur-md px-7 py-3.5 rounded-2xl shadow-xl group-hover:scale-105 transition duration-300">
+                  <img src="/prosafelogo.png" alt="Prosafe Biologicals" class="h-12 sm:h-14 w-auto object-contain" />
                 </div>
 
                 <!-- Tagline -->
                 <div class="relative z-10 mt-3 text-center">
-                  <p class="text-xs font-bold uppercase tracking-wider text-blue-300">Corporate Introduction Video</p>
-                  <p class="text-[11px] text-slate-400 mt-0.5">Click to play facility &amp; R&amp;D tour</p>
+                  <p class="text-xs sm:text-sm font-bold uppercase tracking-wider text-blue-300">Corporate Introduction Video</p>
+                  <p class="text-xs text-slate-400 mt-0.5">Click to play facility &amp; R&amp;D tour</p>
                 </div>
 
                 <!-- Play Button -->
-                <div class="relative z-10 mt-4 flex items-center space-x-2 bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold px-5 py-2.5 rounded-full shadow-lg shadow-blue-600/50 group-hover:scale-110 transition duration-300">
-                  <Play class="w-3.5 h-3.5 fill-white text-white" />
+                <div class="relative z-10 mt-4 flex items-center space-x-2 bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-bold px-6 py-2.5 rounded-full shadow-lg shadow-blue-600/50 group-hover:scale-110 transition duration-300">
+                  <Play class="w-4 h-4 fill-white text-white" />
                   <span>Play Video</span>
                 </div>
               </div>
@@ -97,7 +97,7 @@
               <!-- Video Frame (Completely borderless, plays on click) -->
               <div
                 v-else
-                class="relative w-full aspect-video rounded-2xl overflow-hidden bg-black shadow-2xl"
+                class="relative w-full aspect-video rounded-3xl overflow-hidden bg-black shadow-2xl"
               >
                 <iframe
                   src="https://drive.google.com/file/d/14jIvtQXE3k_SNV7M0Fj72HgotUxFWcWx/preview?autoplay=1"
