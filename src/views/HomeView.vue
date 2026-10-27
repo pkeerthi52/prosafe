@@ -1,7 +1,7 @@
 <template>
   <div>
     <!-- Hero Section -->
-    <section class="relative bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 text-white overflow-hidden py-20 lg:py-28">
+    <section class="relative bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 text-white overflow-hidden pt-8 sm:pt-10 lg:pt-12 pb-16 lg:pb-20">
       <!-- Background decorative glow -->
       <div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,rgba(2,76,199,0.25),transparent_60%)] pointer-events-none"></div>
       <div class="absolute -right-20 -bottom-20 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl pointer-events-none"></div>
