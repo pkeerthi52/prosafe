@@ -186,3 +186,4 @@ const relatedProducts = computed(() => {
     .slice(0, 3)
 })
 </script>
+

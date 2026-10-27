@@ -114,3 +114,4 @@ export const galleryItems = [
 ]
 
 export const galleryCategories = ['All', 'Manufacturing Plant', 'Equipments', 'R & D']
+

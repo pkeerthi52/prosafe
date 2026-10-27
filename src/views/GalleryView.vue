@@ -123,3 +123,4 @@ const filteredGallery = computed(() => {
   return galleryItems.filter(g => g.category === selectedCategory.value)
 })
 </script>
+

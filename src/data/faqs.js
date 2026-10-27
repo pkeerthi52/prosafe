@@ -30,3 +30,4 @@ export const faqs = [
     answer: 'Our manufacturing facility complies strictly with WHO-GMP, Schedule M, and FSSAI standards. Our analytical and microbiology labs adhere to Good Laboratory Practices (GLP), ensuring complete traceability, validation, and international quality standards.'
   }
 ]
+

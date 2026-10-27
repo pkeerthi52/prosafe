@@ -1,21 +1,43 @@
 <template>
-  <footer class="bg-slate-900 text-slate-300 pt-16 pb-8 border-t border-slate-800">
+  <footer class="bg-slate-900 text-slate-300 pt-14 pb-8 border-t border-slate-800">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-slate-800">
-        <!-- Col 1: About Prosafe -->
-        <div class="lg:col-span-2 space-y-4">
-          <div class="flex items-center space-x-3">
-            <div class="bg-white p-2 rounded-xl inline-block shadow-sm">
+      <!-- Main Footer Content (2-Column Balanced & Neatly Arranged) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-12 border-b border-slate-800 items-start">
+        <!-- Left Column: About Prosafe, Badges, Social -->
+        <div class="lg:col-span-7 space-y-5">
+          <!-- Logo & Brand Name -->
+          <div class="flex items-center space-x-3.5">
+            <div class="bg-white p-2.5 rounded-xl inline-block shadow-sm">
               <img src="/prosafelogo.png" alt="Prosafe Biologicals" class="h-10 w-auto object-contain" />
             </div>
             <div>
-              <span class="block text-lg font-bold text-white tracking-tight">Prosafe Biologicals</span>
-              <span class="block text-xs text-blue-400 font-medium">Ensuring A Healthier Tomorrow</span>
+              <span class="block text-xl font-bold text-white tracking-tight">Prosafe Biologicals</span>
+              <span class="block text-xs text-blue-400 font-semibold tracking-wide">Ensuring A Healthier Tomorrow</span>
             </div>
           </div>
-          <p class="text-sm text-slate-400 leading-relaxed pr-6">
+
+          <!-- Description -->
+          <p class="text-sm text-slate-400 leading-relaxed max-w-2xl">
             Prosafe Biologicals LLP, established under the visionary leadership of Dr. Anil Babu Korrapati, is a premier biotechnology pioneer specializing in research, development, and mass manufacturing of stable, high-potency probiotics for human health, nutraceuticals, animal wellness, and agriculture.
           </p>
+
+          <!-- Key Highlights Badges -->
+          <div class="flex flex-wrap gap-2 pt-1">
+            <span class="px-3 py-1 bg-slate-800/90 text-blue-300 text-xs font-semibold rounded-lg border border-slate-700/70">
+              WHO-GMP Certified
+            </span>
+            <span class="px-3 py-1 bg-slate-800/90 text-blue-300 text-xs font-semibold rounded-lg border border-slate-700/70">
+              Schedule M Compliant
+            </span>
+            <span class="px-3 py-1 bg-slate-800/90 text-blue-300 text-xs font-semibold rounded-lg border border-slate-700/70">
+              Blow-Fill-Seal (BFS) Clean Facility
+            </span>
+            <span class="px-3 py-1 bg-slate-800/90 text-emerald-400 text-xs font-semibold rounded-lg border border-slate-700/70">
+              Exports to 10+ Global Markets
+            </span>
+          </div>
+
+          <!-- Social Links -->
           <div class="pt-2 flex items-center space-x-3">
             <a
               href="https://www.linkedin.com/in/prosafe-biologicals-63b629263"
@@ -56,105 +78,39 @@
           </div>
         </div>
 
-        <!-- Col 2: Quick Links -->
-        <div>
-          <h3 class="text-white text-sm font-bold uppercase tracking-wider mb-4 border-l-2 border-blue-500 pl-2">Quick Links</h3>
-          <ul class="space-y-2.5 text-sm">
-            <li>
-              <router-link to="/" class="hover:text-blue-400 transition flex items-center space-x-1.5">
-                <span>&rsaquo;</span> <span>Home</span>
-              </router-link>
-            </li>
-            <li>
-              <router-link to="/about" class="hover:text-blue-400 transition flex items-center space-x-1.5">
-                <span>&rsaquo;</span> <span>About Company</span>
-              </router-link>
-            </li>
-            <li>
-              <router-link to="/facilities" class="hover:text-blue-400 transition flex items-center space-x-1.5">
-                <span>&rsaquo;</span> <span>Facilities & Plant</span>
-              </router-link>
-            </li>
-            <li>
-              <router-link to="/services" class="hover:text-blue-400 transition flex items-center space-x-1.5">
-                <span>&rsaquo;</span> <span>Contract Services</span>
-              </router-link>
-            </li>
-            <li>
-              <router-link to="/gallery" class="hover:text-blue-400 transition flex items-center space-x-1.5">
-                <span>&rsaquo;</span> <span>Equipment Gallery</span>
-              </router-link>
-            </li>
-            <li>
-              <router-link to="/careers" class="hover:text-blue-400 transition flex items-center space-x-1.5">
-                <span>&rsaquo;</span> <span>Careers & Jobs</span>
-              </router-link>
-            </li>
-            <li>
-              <router-link to="/faq" class="hover:text-blue-400 transition flex items-center space-x-1.5">
-                <span>&rsaquo;</span> <span>FAQ Knowledgebase</span>
-              </router-link>
-            </li>
-          </ul>
-        </div>
+        <!-- Right Column: Headquarters & Manufacturing Plant Card -->
+        <div class="lg:col-span-5">
+          <div class="bg-slate-800/50 rounded-2xl p-6 sm:p-7 border border-slate-700/80 shadow-sm space-y-4">
+            <h3 class="text-white text-sm font-bold uppercase tracking-wider border-l-2 border-blue-500 pl-2.5">
+              Headquarters & Manufacturing Plant
+            </h3>
 
-        <!-- Col 3: Products Portfolio -->
-        <div>
-          <h3 class="text-white text-sm font-bold uppercase tracking-wider mb-4 border-l-2 border-blue-500 pl-2">Featured Formulations</h3>
-          <ul class="space-y-2.5 text-sm">
-            <li>
-              <router-link to="/products/proflora-gg" class="hover:text-blue-400 transition flex items-center space-x-1.5">
-                <span>&rsaquo;</span> <span>Proflora GG</span>
-              </router-link>
-            </li>
-            <li>
-              <router-link to="/products/prospor" class="hover:text-blue-400 transition flex items-center space-x-1.5">
-                <span>&rsaquo;</span> <span>Prospor BFS 2B</span>
-              </router-link>
-            </li>
-            <li>
-              <router-link to="/products/spoci-suspension" class="hover:text-blue-400 transition flex items-center space-x-1.5">
-                <span>&rsaquo;</span> <span>Spoci Suspension</span>
-              </router-link>
-            </li>
-            <li>
-              <router-link to="/products/probirise" class="hover:text-blue-400 transition flex items-center space-x-1.5">
-                <span>&rsaquo;</span> <span>Probirise Synbiotic</span>
-              </router-link>
-            </li>
-            <li>
-              <router-link to="/products/prorena" class="hover:text-blue-400 transition flex items-center space-x-1.5">
-                <span>&rsaquo;</span> <span>Prorena Renal Care</span>
-              </router-link>
-            </li>
-            <li>
-              <router-link to="/products/enterovor-2" class="hover:text-blue-400 transition flex items-center space-x-1.5">
-                <span>&rsaquo;</span> <span>Enterovor 4 Billion</span>
-              </router-link>
-            </li>
-          </ul>
-        </div>
+            <div class="space-y-3.5 text-sm text-slate-300">
+              <div class="flex items-start space-x-3">
+                <MapPin class="w-5 h-5 text-blue-400 shrink-0 mt-0.5" />
+                <span class="leading-relaxed text-slate-300">
+                  Sy. No.: 237/EE/1, Mallepalle (V), G.P Kondapur (M), Sangareddy Dist., Telangana - 502295, India
+                </span>
+              </div>
 
-        <!-- Col 4: Contact & Facility -->
-        <div>
-          <h3 class="text-white text-sm font-bold uppercase tracking-wider mb-4 border-l-2 border-blue-500 pl-2">Headquarters & Plant</h3>
-          <div class="space-y-3 text-sm text-slate-400">
-            <div class="flex items-start space-x-3">
-              <MapPin class="w-5 h-5 text-blue-400 shrink-0 mt-0.5" />
-              <span>Sy. No.: 237/EE/1, Mallepalle (V), G.P Kondapur (M), Sangareddy Dist., Telangana, India</span>
-            </div>
-            <div class="flex items-center space-x-3">
-              <Phone class="w-4 h-4 text-blue-400 shrink-0" />
-              <a href="tel:+918184855888" class="hover:text-white transition">+91 818 485 5888</a>
-            </div>
-            <div class="flex items-center space-x-3">
-              <Mail class="w-4 h-4 text-blue-400 shrink-0" />
-              <a href="mailto:info@prosafebiologicals.com" class="hover:text-white transition">info@prosafebiologicals.com</a>
-            </div>
-            <div class="pt-2">
-              <span class="inline-block px-3 py-1 bg-slate-800 rounded-full text-xs text-blue-300 font-medium border border-slate-700">
-                Exports to 10+ Global Markets
-              </span>
+              <div class="flex items-center space-x-3">
+                <Phone class="w-4 h-4 text-blue-400 shrink-0" />
+                <a href="tel:+918184855888" class="hover:text-white transition font-medium text-slate-200">
+                  +91 818 485 5888
+                </a>
+              </div>
+
+              <div class="flex items-center space-x-3">
+                <Mail class="w-4 h-4 text-blue-400 shrink-0" />
+                <a href="mailto:info@prosafebiologicals.com" class="hover:text-white transition font-medium text-slate-200">
+                  info@prosafebiologicals.com
+                </a>
+              </div>
+
+              <div class="flex items-center space-x-3 text-xs text-slate-400 pt-2 border-t border-slate-700/60">
+                <Clock class="w-4 h-4 text-blue-400 shrink-0" />
+                <span>Working Hours: Mon - Sat: 9:00 AM - 6:00 PM IST</span>
+              </div>
             </div>
           </div>
         </div>
@@ -165,12 +121,12 @@
         <div>
           &copy; {{ currentYear }} Prosafe Biologicals LLP. All rights reserved.
         </div>
-        <div class="flex items-center space-x-6">
+        <div class="flex items-center space-x-4 sm:space-x-6 text-slate-400">
           <span>WHO-GMP Compliant</span>
           <span>&bull;</span>
           <span>Schedule M Certified</span>
           <span>&bull;</span>
-          <span>Blow-Fill-Seal (BFS) Clean Facility</span>
+          <span>BFS Aseptic Clean Facility</span>
         </div>
       </div>
     </div>
@@ -183,6 +139,7 @@ import {
   MapPin,
   Phone,
   Mail,
+  Clock,
   Linkedin,
   Twitter,
   Instagram,

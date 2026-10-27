@@ -477,3 +477,4 @@ import {
 
 const featuredProducts = computed(() => products.slice(0, 6))
 </script>
+

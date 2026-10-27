@@ -287,3 +287,4 @@ export const productCategories = [
   'Animal Health',
   'Agriculture'
 ]
+

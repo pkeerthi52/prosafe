@@ -178,3 +178,4 @@ const filteredProducts = computed(() => {
   })
 })
 </script>
+

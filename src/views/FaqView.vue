@@ -127,3 +127,4 @@ const filteredFaqs = computed(() => {
   return faqs.filter(f => f.question.toLowerCase().includes(q) || f.answer.toLowerCase().includes(q))
 })
 </script>
+

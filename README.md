@@ -95,3 +95,4 @@ The compiled, minified production assets will be generated in the `dist/` direct
 ### 4. Deploying to Hosting / Server
 - **To your existing server (via FileZilla)**: Upload the contents of the `dist/` directory to your web server's `public_html` or root directory.
 - **To modern static hosting**: Connect this repository to [Vercel](https://vercel.com), [Netlify](https://netlify.com), or [Cloudflare Pages] for zero-config automated deployment.
+

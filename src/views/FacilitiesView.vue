@@ -148,3 +148,4 @@ const currentFacilityList = computed(() => {
   return facilities.filter(f => f.id === activeFacility.value)
 })
 </script>
+

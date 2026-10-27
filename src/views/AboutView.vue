@@ -223,3 +223,4 @@
 <script setup>
 import { Quote, Eye, Target, Heart } from 'lucide-vue-next'
 </script>
+
