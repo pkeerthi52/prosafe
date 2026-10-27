@@ -7,27 +7,27 @@
       <div class="absolute -right-20 -bottom-20 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl pointer-events-none"></div>
 
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <!-- Left Column Content -->
-          <div class="lg:col-span-7 space-y-6">
+          <div class="lg:col-span-5 space-y-6">
             <div class="inline-flex items-center space-x-2 bg-blue-500/10 border border-blue-400/30 text-blue-300 px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider backdrop-blur-md">
               <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
               <span>Pioneering Probiotics Biotechnology</span>
             </div>
 
-            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight text-white">
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-white">
               Ensuring A Healthier Tomorrow Through
               <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-sky-300 to-indigo-200">
                 Advanced Probiotics
               </span>
             </h1>
 
-            <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
+            <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-xl">
               Prosafe Biologicals is a premier manufacturer and contract partner in India, crafting clinically proven, shelf-stable probiotic formulations with aseptic Blow-Fill-Seal (BFS) technology and pharmaceutical-grade purity.
             </p>
 
             <!-- Key Points -->
-            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2 text-sm text-slate-200">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1 text-xs sm:text-sm text-slate-200">
               <div class="flex items-center space-x-2">
                 <CheckCircle2 class="w-4 h-4 text-emerald-400 shrink-0" />
                 <span>WHO-GMP Certified</span>
@@ -38,15 +38,15 @@
               </div>
               <div class="flex items-center space-x-2">
                 <CheckCircle2 class="w-4 h-4 text-emerald-400 shrink-0" />
-                <span>Global Export to 10+ Nations</span>
+                <span>Exports to 10+ Nations</span>
               </div>
             </div>
 
             <!-- CTA Buttons -->
-            <div class="flex flex-wrap gap-4 pt-4">
+            <div class="flex flex-wrap gap-3.5 pt-2">
               <router-link
                 to="/products"
-                class="inline-flex items-center space-x-2 bg-blue-600 hover:bg-blue-500 text-white font-semibold px-6 py-3.5 rounded-xl shadow-lg shadow-blue-600/30 transition transform hover:-translate-y-0.5"
+                class="inline-flex items-center space-x-2 bg-blue-600 hover:bg-blue-500 text-white font-semibold px-5 py-3 rounded-xl shadow-lg shadow-blue-600/30 transition transform hover:-translate-y-0.5 text-sm"
               >
                 <span>Explore Formulations</span>
                 <ArrowRight class="w-4 h-4" />
@@ -54,40 +54,59 @@
 
               <router-link
                 to="/contact"
-                class="inline-flex items-center space-x-2 bg-slate-800/80 hover:bg-slate-800 text-slate-200 hover:text-white border border-slate-700 font-semibold px-6 py-3.5 rounded-xl backdrop-blur-md transition"
+                class="inline-flex items-center space-x-2 bg-slate-800/80 hover:bg-slate-800 text-slate-200 hover:text-white border border-slate-700 font-semibold px-5 py-3 rounded-xl backdrop-blur-md transition text-sm"
               >
-                <span>Request Third-Party Quote</span>
+                <span>Request Quote</span>
               </router-link>
             </div>
           </div>
 
-          <!-- Right Column Hero Card -->
-          <div class="lg:col-span-5 relative">
-            <div class="relative mx-auto max-w-md lg:max-w-none rounded-3xl bg-gradient-to-b from-slate-800/90 to-slate-900/90 p-3 ring-1 ring-white/10 shadow-2xl backdrop-blur-xl">
-              <div class="rounded-2xl overflow-hidden bg-slate-900 relative">
-                <img
-                  src="/newprod/5.png"
-                  alt="Proflora GG Flagship Probiotic"
-                  class="w-full h-80 sm:h-96 object-contain p-6 hover:scale-105 transition duration-500"
-                />
-                <div class="absolute bottom-0 inset-x-0 p-5 bg-gradient-to-t from-slate-950 via-slate-950/80 to-transparent">
-                  <span class="inline-block px-2.5 py-1 bg-blue-600/80 text-white text-xs font-bold rounded-md uppercase tracking-wider mb-1">
-                    Featured Formulation
-                  </span>
-                  <h3 class="text-xl font-bold text-white">Proflora GG Suspension</h3>
-                  <p class="text-xs text-slate-300">Lactobacillus rhamnosus GG with calibrated diluent vial</p>
+          <!-- Right Column: Introduction Video Player (Expanded & Arranged Neatly) -->
+          <div class="lg:col-span-7 relative">
+            <!-- Ambient Glow Behind Video -->
+            <div class="absolute -inset-1.5 bg-gradient-to-r from-blue-600 via-indigo-600 to-sky-500 rounded-3xl blur-xl opacity-35"></div>
+
+            <div class="relative rounded-3xl bg-slate-900/95 ring-1 ring-white/15 p-2 sm:p-3 shadow-2xl backdrop-blur-2xl">
+              <!-- Video Header Bar -->
+              <div class="flex items-center justify-between px-3 py-2 bg-slate-950/80 rounded-t-2xl border-b border-slate-800/80 mb-2">
+                <div class="flex items-center space-x-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                  <span class="text-xs font-bold text-white tracking-wide">Prosafe Biologicals &mdash; Corporate Introduction</span>
+                </div>
+                <div class="flex items-center space-x-2 text-slate-400">
+                  <span class="px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 font-bold text-[10px] tracking-wider uppercase">HD Video</span>
+                  <a
+                    href="https://drive.google.com/file/d/14jIvtQXE3k_SNV7M0Fj72HgotUxFWcWx/view?usp=drive_link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="hover:text-white transition flex items-center space-x-1 text-xs text-slate-400 hover:text-blue-300"
+                    title="Open in Google Drive"
+                  >
+                    <ExternalLink class="w-3.5 h-3.5" />
+                  </a>
                 </div>
               </div>
-            </div>
 
-            <!-- Floating Badge -->
-            <div class="absolute -bottom-6 -left-6 bg-white text-slate-900 p-4 rounded-2xl shadow-xl border border-slate-100 hidden sm:flex items-center space-x-3">
-              <div class="w-12 h-12 rounded-xl bg-blue-100 text-primary-600 flex items-center justify-center font-bold text-xl">
-                20+
+              <!-- High-Definition Responsive Video Frame (16:9) -->
+              <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-black shadow-inner">
+                <iframe
+                  src="https://drive.google.com/file/d/14jIvtQXE3k_SNV7M0Fj72HgotUxFWcWx/preview"
+                  class="w-full h-full border-0 rounded-2xl"
+                  allow="autoplay; encrypted-media; fullscreen"
+                  allowfullscreen
+                  title="Prosafe Biologicals Introduction Video"
+                ></iframe>
               </div>
-              <div>
-                <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Scientific Experience</p>
-                <p class="text-sm font-bold text-slate-900">Decades of Probiotics R&D</p>
+
+              <!-- Video Footer Bar -->
+              <div class="pt-2.5 pb-1 px-3 flex items-center justify-between text-xs text-slate-400">
+                <div class="flex items-center space-x-2">
+                  <PlayCircle class="w-4 h-4 text-blue-400 shrink-0" />
+                  <span class="text-slate-300 font-medium">World-Class R&D, Fermentation & BFS Cleanroom Facility</span>
+                </div>
+                <div class="hidden sm:flex items-center space-x-1 text-emerald-400 font-semibold text-[11px]">
+                  <span>Sangareddy, Telangana</span>
+                </div>
               </div>
             </div>
           </div>
@@ -472,7 +491,9 @@ import {
   HeartPulse,
   Fish,
   Sprout,
-  Check
+  Check,
+  ExternalLink,
+  PlayCircle
 } from 'lucide-vue-next'
 
 const featuredProducts = computed(() => products.slice(0, 6))
