@@ -58,6 +58,17 @@
               >
                 <span>Request Quote</span>
               </router-link>
+
+              <button
+                @click="showVideoModal = true"
+                class="inline-flex items-center space-x-2 bg-slate-800/80 hover:bg-slate-800 text-slate-200 hover:text-white border border-slate-700 font-semibold px-5 py-3 rounded-xl backdrop-blur-md transition text-sm group"
+              >
+                <span class="relative flex h-4 w-4 items-center justify-center">
+                  <span class="absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-50 animate-ping group-hover:opacity-75"></span>
+                  <Play class="w-3.5 h-3.5 fill-blue-300 text-blue-300 relative z-10" />
+                </span>
+                <span>Play Video</span>
+              </button>
             </div>
           </div>
 
@@ -71,26 +82,33 @@
               <div
                 v-if="!isVideoPlaying"
                 @click="isVideoPlaying = true"
-                class="relative w-full aspect-video rounded-3xl overflow-hidden cursor-pointer group bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 shadow-2xl flex flex-col items-center justify-center p-6 sm:p-8 text-center select-none"
+                class="video-poster relative w-full aspect-video rounded-3xl overflow-hidden cursor-pointer group shadow-2xl flex flex-col items-center justify-center p-6 sm:p-8 text-center select-none"
               >
-                <!-- Subtle Radial Glow -->
-                <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(2,76,199,0.35),transparent_70%)] group-hover:scale-110 transition duration-700"></div>
+                <!-- Animated gradient background — sky blue / dark blue / white -->
+                <div class="absolute inset-0 video-bg-anim"></div>
 
-                <!-- Centered Logo Box -->
-                <div class="relative z-10 bg-white/95 backdrop-blur-md px-7 py-3.5 rounded-2xl shadow-xl group-hover:scale-105 transition duration-300">
-                  <img src="/prosafelogo.png" alt="Prosafe Biologicals" class="h-12 sm:h-14 w-auto object-contain" />
+                <!-- Orbiting rings (logo animation feel) -->
+                <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                  <div class="orbit-ring orbit-ring-1"></div>
+                  <div class="orbit-ring orbit-ring-2"></div>
+                  <div class="orbit-ring orbit-ring-3"></div>
+                </div>
+
+                <!-- Centered Logo Box — no extra background -->
+                <div class="relative z-10 bg-white/90 backdrop-blur-md px-7 py-4 rounded-2xl shadow-2xl group-hover:scale-105 transition duration-300 logo-pulse">
+                  <img src="/prosafelogo.png" alt="Prosafe Biologicals" class="h-12 sm:h-16 w-auto object-contain" />
                 </div>
 
                 <!-- Tagline -->
-                <div class="relative z-10 mt-3 text-center">
-                  <p class="text-xs sm:text-sm font-bold uppercase tracking-wider text-blue-300">Corporate Introduction Video</p>
-                  <p class="text-xs text-slate-400 mt-0.5">Click to play facility &amp; R&amp;D tour</p>
+                <div class="relative z-10 mt-4 text-center">
+                  <p class="text-xs sm:text-sm font-bold uppercase tracking-widest text-sky-300 letter-glow">Corporate Introduction Video</p>
+                  <p class="text-xs text-white/60 mt-1">Click to play facility &amp; R&amp;D tour</p>
                 </div>
 
-                <!-- Play Button -->
-                <div class="relative z-10 mt-4 flex items-center space-x-2 bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-bold px-6 py-2.5 rounded-full shadow-lg shadow-blue-600/50 group-hover:scale-110 transition duration-300">
-                  <Play class="w-4 h-4 fill-white text-white" />
-                  <span>Play Video</span>
+                <!-- Play Button — transparent outline style, no filled background -->
+                <div class="relative z-10 mt-5 inline-flex items-center space-x-2 border-2 border-sky-400/80 hover:border-white text-white text-xs sm:text-sm font-bold px-7 py-2.5 rounded-full group-hover:scale-105 transition duration-300 play-btn-glow">
+                  <Play class="w-4 h-4 fill-sky-300 text-sky-300" />
+                  <span class="text-sky-200 group-hover:text-white transition">Play Video</span>
                 </div>
               </div>
 
@@ -140,25 +158,31 @@
     <!-- About Section Teaser -->
     <section class="py-20 bg-slate-50">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <!-- Left Image Block -->
-          <div class="lg:col-span-5 relative">
-            <div class="rounded-3xl overflow-hidden shadow-2xl bg-white border border-slate-100 p-2">
-              <img
-                src="/chairman400.png"
-                alt="Dr. Anil Babu Korrapati, Chairman of Prosafe Biologicals"
-                class="w-full h-auto object-cover rounded-2xl"
-              />
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+
+          <!-- Left: Certifications Column -->
+          <div class="lg:col-span-4 space-y-5">
+            <div class="inline-flex items-center space-x-2 text-primary-600 text-xs font-bold uppercase tracking-widest">
+              <ShieldCheck class="w-4 h-4" />
+              <span>Certifications &amp; Compliance</span>
             </div>
-            <div class="mt-4 text-center lg:text-left bg-white p-4 rounded-xl shadow-sm border border-slate-100">
-              <h4 class="font-bold text-slate-900 text-lg">Dr. Anil Babu Korrapati</h4>
-              <p class="text-xs text-primary-600 font-semibold uppercase tracking-wider">Chairman & Founder</p>
-              <p class="text-xs text-slate-500 mt-1">Former Scientist at Indian Immunologicals, ICGEB & Virchow Biotech</p>
+            <h3 class="text-2xl font-extrabold text-slate-900 leading-snug">Globally Recognised Quality Standards</h3>
+            <div class="space-y-3">
+              <div v-for="cert in certifications" :key="cert.title"
+                class="flex items-start space-x-4 bg-white rounded-2xl border border-slate-200 p-4 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 group" v-reveal="'fade-up'">
+                <div :class="cert.iconBg" class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 text-white font-black text-xs leading-none text-center">
+                  {{ cert.badge }}
+                </div>
+                <div>
+                  <h4 class="font-bold text-slate-900 text-sm group-hover:text-primary-600 transition-colors">{{ cert.title }}</h4>
+                  <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">{{ cert.desc }}</p>
+                </div>
+              </div>
             </div>
           </div>
 
           <!-- Right Content Block -->
-          <div class="lg:col-span-7 space-y-6">
+          <div class="lg:col-span-8 space-y-6">
             <div class="inline-flex items-center space-x-2 text-primary-600 text-sm font-bold uppercase tracking-wider">
               <Sparkles class="w-4 h-4" />
               <span>About Prosafe Biologicals</span>
@@ -169,7 +193,7 @@
             </h2>
 
             <p class="text-slate-600 leading-relaxed">
-              Established in November 2016 under the visionary guidance of Dr. Anil Babu Korrapati, Prosafe Biologicals has rapidly grown into a cornerstone manufacturer in the biotech and life sciences sector. Having pre-defined research standards, our facility in Sangareddy District, Telangana, manufactures world-class probiotic solutions.
+              Established in November 2016 under the visionary guidance of Dr. Anil Babu Korrapati, Prosafe Biologicals has rapidly grown into a cornerstone manufacturer in the biotech and life sciences sector. Our facility in Sangareddy District, Telangana, manufactures world-class probiotic solutions with pre-defined research standards.
             </p>
 
             <p class="text-slate-600 leading-relaxed">
@@ -178,113 +202,96 @@
 
             <!-- Key pillars -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-              <div class="bg-white p-4 rounded-xl border border-slate-200/80 shadow-sm flex items-start space-x-3">
+              <div class="bg-white p-4 rounded-xl border border-slate-200/80 shadow-sm flex items-start space-x-3 hover:shadow-md transition">
                 <Award class="w-6 h-6 text-primary-600 shrink-0 mt-0.5" />
                 <div>
                   <h4 class="font-bold text-slate-900 text-sm">Quality-First Philosophy</h4>
                   <p class="text-xs text-slate-500 mt-1">Multi-stage testing for microbial limits, genetic integrity and thermal stability.</p>
                 </div>
               </div>
-              <div class="bg-white p-4 rounded-xl border border-slate-200/80 shadow-sm flex items-start space-x-3">
+              <div class="bg-white p-4 rounded-xl border border-slate-200/80 shadow-sm flex items-start space-x-3 hover:shadow-md transition">
                 <ShieldCheck class="w-6 h-6 text-primary-600 shrink-0 mt-0.5" />
                 <div>
                   <h4 class="font-bold text-slate-900 text-sm">Aseptic Automation</h4>
                   <p class="text-xs text-slate-500 mt-1">Blow-Fill-Seal lines for zero-particulate single-serve liquid vials.</p>
                 </div>
               </div>
+              <div class="bg-white p-4 rounded-xl border border-slate-200/80 shadow-sm flex items-start space-x-3 hover:shadow-md transition">
+                <Globe class="w-6 h-6 text-primary-600 shrink-0 mt-0.5" />
+                <div>
+                  <h4 class="font-bold text-slate-900 text-sm">Global Export Reach</h4>
+                  <p class="text-xs text-slate-500 mt-1">Supplying pharmaceutical-grade probiotics to 10+ countries worldwide.</p>
+                </div>
+              </div>
+              <div class="bg-white p-4 rounded-xl border border-slate-200/80 shadow-sm flex items-start space-x-3 hover:shadow-md transition">
+                <FlaskConical class="w-6 h-6 text-primary-600 shrink-0 mt-0.5" />
+                <div>
+                  <h4 class="font-bold text-slate-900 text-sm">R&amp;D Driven Innovation</h4>
+                  <p class="text-xs text-slate-500 mt-1">Continuous fermentation, spray-drying, and spore viability research.</p>
+                </div>
+              </div>
             </div>
 
-            <div class="pt-4">
+            <div class="pt-2">
               <router-link
                 to="/about"
-                class="inline-flex items-center space-x-2 text-primary-600 hover:text-primary-700 font-bold text-sm"
+                class="inline-flex items-center space-x-2 text-primary-600 hover:text-primary-700 font-bold text-sm group"
               >
-                <span>Read Full Company Profile & Vision</span>
-                <ArrowRight class="w-4 h-4" />
+                <span>Read Full Company Profile &amp; Vision</span>
+                <ArrowRight class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
               </router-link>
             </div>
           </div>
         </div>
       </div>
     </section>
-
-    <!-- Core Divisions Overview -->
-    <section class="py-20 bg-white">
+    <!-- Core Divisions Overview � Category Cards -->
+    <section class="py-20 bg-[#f5f2ec]">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
-          <div class="text-primary-600 text-sm font-bold uppercase tracking-wider">Diverse Applications</div>
+        <div class="text-center max-w-2xl mx-auto mb-14 space-y-3">
+          <div class="text-primary-600 text-xs font-bold uppercase tracking-widest">Our Capabilities</div>
           <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-            Comprehensive Probiotic Capabilities
+            What We Formulate &amp; Manufacture
           </h2>
-          <p class="text-slate-600 text-base">
-            We formulate and manufacture live probiotic solutions across key therapeutic and nutritional divisions.
+          <p class="text-slate-600 text-sm leading-relaxed">
+            Prosafe engineers live probiotic solutions across six distinct divisions � from clinical drugs to eco-agriculture biologicals.
           </p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          <!-- Card 1 -->
-          <div class="bg-slate-50 hover:bg-white rounded-2xl p-6 border border-slate-200 card-hover space-y-4">
-            <div class="w-12 h-12 rounded-xl bg-blue-100 text-primary-600 flex items-center justify-center">
-              <Pill class="w-6 h-6" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div
+            v-for="cat in categoryCards"
+            :key="cat.key"
+            class="bg-white rounded-3xl p-7 border border-slate-100 shadow-sm card-hover group flex flex-col space-y-4" v-reveal="'fade-up'"
+          >
+            <!-- Icon Circle -->
+            <div :class="cat.iconBg" class="w-14 h-14 rounded-full flex items-center justify-center shrink-0 shadow-sm group-hover:scale-110 transition-transform duration-300">
+              <component :is="cat.icon" class="w-7 h-7" :class="cat.iconColor" />
             </div>
-            <h3 class="text-xl font-bold text-slate-900">Human Health Drugs</h3>
-            <p class="text-slate-600 text-sm leading-relaxed">
-              Sterile liquid Bacillus clausii oral vials, enteric capsules, and synbiotics designed for clinical antibiotic recovery.
-            </p>
-            <router-link to="/products?category=Drugs" class="inline-flex items-center space-x-1.5 text-primary-600 font-bold text-sm">
-              <span>View Drug Formulations</span>
-              <ArrowRight class="w-3.5 h-3.5" />
-            </router-link>
-          </div>
 
-          <!-- Card 2 -->
-          <div class="bg-slate-50 hover:bg-white rounded-2xl p-6 border border-slate-200 card-hover space-y-4">
-            <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center">
-              <HeartPulse class="w-6 h-6" />
-            </div>
-            <h3 class="text-xl font-bold text-slate-900">Nutraceuticals</h3>
-            <p class="text-slate-600 text-sm leading-relaxed">
-              Functional dietary supplements, chewables, effervescent powders, and probiotic drops fortified with essential minerals.
-            </p>
-            <router-link to="/products?category=Nutraceuticals" class="inline-flex items-center space-x-1.5 text-emerald-600 font-bold text-sm">
-              <span>View Nutraceuticals</span>
-              <ArrowRight class="w-3.5 h-3.5" />
-            </router-link>
-          </div>
+            <!-- Title -->
+            <h3 class="text-xl font-bold text-slate-900 group-hover:text-primary-600 transition-colors leading-snug">
+              {{ cat.label }}
+            </h3>
 
-          <!-- Card 3 -->
-          <div class="bg-slate-50 hover:bg-white rounded-2xl p-6 border border-slate-200 card-hover space-y-4">
-            <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center">
-              <Fish class="w-6 h-6" />
-            </div>
-            <h3 class="text-xl font-bold text-slate-900">Animal Health & Aqua</h3>
-            <p class="text-slate-600 text-sm leading-relaxed">
-              Microbial feeds and water bioremediation formulas for aquaculture ponds, poultry farms, and dairy herds.
+            <!-- Description -->
+            <p class="text-slate-600 text-sm leading-relaxed flex-1">
+              {{ cat.description }}
             </p>
-            <router-link to="/products?category=Animal Health" class="inline-flex items-center space-x-1.5 text-amber-600 font-bold text-sm">
-              <span>Explore Animal Health</span>
-              <ArrowRight class="w-3.5 h-3.5" />
-            </router-link>
-          </div>
 
-          <!-- Card 4 -->
-          <div class="bg-slate-50 hover:bg-white rounded-2xl p-6 border border-slate-200 card-hover space-y-4">
-            <div class="w-12 h-12 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center">
-              <Sprout class="w-6 h-6" />
-            </div>
-            <h3 class="text-xl font-bold text-slate-900">Agro-Biotechnology</h3>
-            <p class="text-slate-600 text-sm leading-relaxed">
-              Eco-safe nitrogen-fixing and phosphorus-solubilizing biological soil conditioners that revive agricultural ecosystems.
-            </p>
-            <router-link to="/products?category=Agriculture" class="inline-flex items-center space-x-1.5 text-indigo-600 font-bold text-sm">
-              <span>Explore Agriculture</span>
+            <!-- Learn More -->
+            <router-link
+              :to="cat.link"
+              :class="cat.btnColor"
+              class="inline-flex items-center justify-center space-x-2 text-white text-sm font-bold px-5 py-2.5 rounded-full transition-all duration-300 hover:opacity-90 hover:-translate-y-0.5 shadow-sm w-fit mt-1"
+            >
+              <span>Learn More</span>
               <ArrowRight class="w-3.5 h-3.5" />
             </router-link>
           </div>
         </div>
       </div>
     </section>
-
     <!-- Featured Products Showcase -->
     <section class="py-20 bg-slate-50">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -407,17 +414,17 @@
           </div>
 
           <div class="lg:col-span-6 grid grid-cols-2 gap-4">
-            <div class="rounded-2xl overflow-hidden shadow-md">
-              <img src="/facilities/1.png" alt="Prosafe Quality Control" class="w-full h-52 object-cover hover:scale-105 transition" />
+            <div class="rounded-2xl overflow-hidden shadow-md group cursor-pointer">
+              <img src="/facilities/1.png" alt="Prosafe Quality Control" class="w-full h-52 object-cover transition-transform duration-500 group-hover:scale-110" />
             </div>
-            <div class="rounded-2xl overflow-hidden shadow-md">
-              <img src="/facilities/2.png" alt="Prosafe Quality Assurance" class="w-full h-52 object-cover hover:scale-105 transition" />
+            <div class="rounded-2xl overflow-hidden shadow-md group cursor-pointer">
+              <img src="/facilities/2.png" alt="Prosafe Quality Assurance" class="w-full h-52 object-cover transition-transform duration-500 group-hover:scale-110" />
             </div>
-            <div class="rounded-2xl overflow-hidden shadow-md">
-              <img src="/facilities/3.png" alt="Prosafe Manufacturing Plant" class="w-full h-52 object-cover hover:scale-105 transition" />
+            <div class="rounded-2xl overflow-hidden shadow-md group cursor-pointer">
+              <img src="/facilities/3.png" alt="Prosafe Manufacturing Plant" class="w-full h-52 object-cover transition-transform duration-500 group-hover:scale-110" />
             </div>
-            <div class="rounded-2xl overflow-hidden shadow-md">
-              <img src="/facilities/4.png" alt="Prosafe R&D" class="w-full h-52 object-cover hover:scale-105 transition" />
+            <div class="rounded-2xl overflow-hidden shadow-md group cursor-pointer">
+              <img src="/facilities/4.png" alt="Prosafe R&D" class="w-full h-52 object-cover transition-transform duration-500 group-hover:scale-110" />
             </div>
           </div>
         </div>
@@ -474,11 +481,49 @@
         </div>
       </div>
     </section>
+
+    <!-- Video Modal -->
+    <Teleport to="body">
+      <Transition name="modal">
+        <div
+          v-if="showVideoModal"
+          class="fixed inset-0 z-[9999] flex items-center justify-center p-4"
+          @click.self="showVideoModal = false"
+        >
+          <!-- Backdrop -->
+          <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" @click="showVideoModal = false"></div>
+
+          <!-- Modal Content -->
+          <div class="relative w-full max-w-4xl z-10">
+            <!-- Close Button -->
+            <button
+              @click="showVideoModal = false"
+              class="absolute -top-12 right-0 text-white hover:text-blue-300 transition flex items-center space-x-2 text-sm font-semibold"
+            >
+              <X class="w-5 h-5" />
+              <span>Close</span>
+            </button>
+
+            <!-- Video Frame -->
+            <div class="relative w-full aspect-video rounded-3xl overflow-hidden bg-black shadow-2xl">
+              <iframe
+                v-if="showVideoModal"
+                src="https://drive.google.com/file/d/14jIvtQXE3k_SNV7M0Fj72HgotUxFWcWx/preview?autoplay=1"
+                class="w-full h-full border-0"
+                allow="autoplay; encrypted-media; fullscreen"
+                allowfullscreen
+                title="Prosafe Biologicals Introduction Video"
+              ></iframe>
+            </div>
+          </div>
+        </div>
+      </Transition>
+    </Teleport>
   </div>
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, markRaw } from 'vue'
 import { products } from '../data/products'
 import {
   ArrowRight,
@@ -491,10 +536,210 @@ import {
   Fish,
   Sprout,
   Check,
-  Play
+  Play,
+  X,
+  Globe,
+  FlaskConical,
+  Stethoscope,
+  Tag
 } from 'lucide-vue-next'
 
 const isVideoPlaying = ref(false)
+const showVideoModal = ref(false)
 const featuredProducts = computed(() => products.slice(0, 6))
+
+const certifications = [
+  {
+    badge: 'WHO',
+    iconBg: 'bg-blue-600',
+    title: 'WHO-GMP Certified',
+    desc: 'Meets World Health Organization Good Manufacturing Practice standards for pharmaceutical production.'
+  },
+  {
+    badge: 'SCH M',
+    iconBg: 'bg-sky-600',
+    title: 'Schedule M Compliant',
+    desc: 'Full compliance with India\'s Schedule M revised GMP requirements under the Drugs & Cosmetics Act.'
+  },
+  {
+    badge: 'ISO',
+    iconBg: 'bg-indigo-600',
+    title: 'ISO 9001:2015',
+    desc: 'Quality management systems certified for consistent product quality and continuous improvement.'
+  },
+  {
+    badge: 'FSSAI',
+    iconBg: 'bg-emerald-600',
+    title: 'FSSAI Licensed',
+    desc: 'Food Safety and Standards Authority of India licence for nutraceutical and food supplement manufacturing.'
+  },
+  {
+    badge: 'BFS',
+    iconBg: 'bg-primary-600',
+    title: 'Aseptic BFS Technology',
+    desc: 'Blow-Fill-Seal Class 100 / Grade A aseptic filling — zero particulate contamination guaranteed.'
+  }
+]
+
+const categoryCards = [
+  {
+    key: 'Human Health',
+    label: 'Human Health',
+    description: 'Sterile Bacillus clausii oral vials, enteric capsules, synbiotics and therapeutic probiotics designed for clinical antibiotic recovery and gut restoration.',
+    icon: markRaw(Pill),
+    iconBg: 'bg-blue-100',
+    iconColor: 'text-blue-600',
+    btnColor: 'bg-blue-600 hover:bg-blue-700',
+    link: '/products?category=Human Health'
+  },
+  {
+    key: 'Animal Health',
+    label: 'Animal Health',
+    description: 'High-density spore solutions for poultry gut health, aquaculture water bioremediation, livestock digestion and milk yield improvement.',
+    icon: markRaw(Fish),
+    iconBg: 'bg-amber-100',
+    iconColor: 'text-amber-600',
+    btnColor: 'bg-amber-500 hover:bg-amber-600',
+    link: '/products?category=Animal Health'
+  },
+  {
+    key: 'Agriculture',
+    label: 'Agriculture',
+    description: 'Eco-safe nitrogen-fixing, phosphate-solubilizing biological soil conditioners that revive soil health and reduce chemical pesticide dependency.',
+    icon: markRaw(Sprout),
+    iconBg: 'bg-emerald-100',
+    iconColor: 'text-emerald-600',
+    btnColor: 'bg-emerald-600 hover:bg-emerald-700',
+    link: '/products?category=Agriculture'
+  },
+  {
+    key: 'Probiotics & Nutrition',
+    label: 'Probiotics & Nutrition',
+    description: 'Functional probiotic drops, effervescent sachets, synbiotic chewables and pediatric suspensions fortified with zinc, prebiotics and essential vitamins.',
+    icon: markRaw(HeartPulse),
+    iconBg: 'bg-purple-100',
+    iconColor: 'text-purple-600',
+    btnColor: 'bg-purple-600 hover:bg-purple-700',
+    link: '/products?category=Probiotics & Nutrition'
+  },
+  {
+    key: 'Healthcare & Medical Products',
+    label: 'Healthcare & Medical Products',
+    description: 'Specialised clinical formulations and regulated pharmaceutical products crafted for healthcare institutions, hospitals and prescription channels.',
+    icon: markRaw(Stethoscope),
+    iconBg: 'bg-red-100',
+    iconColor: 'text-red-600',
+    btnColor: 'bg-red-600 hover:bg-red-700',
+    link: '/products?category=Healthcare & Medical Products'
+  },
+  {
+    key: 'Other / Speciality',
+    label: 'Other / Speciality Products',
+    description: 'Custom contract manufacturing, private labelling, white-label probiotic solutions and bespoke formulation development for global pharma brands.',
+    icon: markRaw(Tag),
+    iconBg: 'bg-indigo-100',
+    iconColor: 'text-indigo-600',
+    btnColor: 'bg-indigo-600 hover:bg-indigo-700',
+    link: '/products?category=Other Products / Speciality Products'
+  }
+]
 </script>
 
+<style scoped>
+/* =============================================
+   Video Poster Animations (Logo Brand Colors)
+   Sky Blue #38BDF8, Dark Blue #024CC7, White
+   ============================================= */
+
+/* Animated gradient background */
+.video-bg-anim {
+  background: linear-gradient(135deg,
+    #0a1628 0%,
+    #0c2a5a 20%,
+    #024CC7 40%,
+    #0284c7 55%,
+    #38bdf8 70%,
+    #0284c7 82%,
+    #0c2a5a 92%,
+    #0a1628 100%
+  );
+  background-size: 300% 300%;
+  animation: gradientShift 8s ease infinite;
+}
+
+@keyframes gradientShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Orbiting decorative rings */
+.orbit-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1.5px solid rgba(56, 189, 248, 0.25);
+  animation: orbit 6s linear infinite;
+}
+.orbit-ring-1 {
+  width: 160px; height: 160px;
+  animation-duration: 5s;
+  border-color: rgba(56, 189, 248, 0.3);
+}
+.orbit-ring-2 {
+  width: 240px; height: 240px;
+  animation-duration: 8s;
+  animation-direction: reverse;
+  border-color: rgba(2, 76, 199, 0.3);
+}
+.orbit-ring-3 {
+  width: 340px; height: 340px;
+  animation-duration: 12s;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+@keyframes orbit {
+  from { transform: rotate(0deg) scaleY(0.4); }
+  to   { transform: rotate(360deg) scaleY(0.4); }
+}
+
+/* Logo gentle pulse */
+.logo-pulse {
+  animation: logoPulse 3s ease-in-out infinite;
+}
+@keyframes logoPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0); }
+  50%       { box-shadow: 0 0 20px 6px rgba(56, 189, 248, 0.25); }
+}
+
+/* Letter glow on tagline */
+.letter-glow {
+  text-shadow: 0 0 12px rgba(56, 189, 248, 0.6);
+}
+
+/* Play button outline glow */
+.play-btn-glow {
+  box-shadow: 0 0 0 0 rgba(56, 189, 248, 0);
+  animation: playGlow 2.5s ease-in-out infinite;
+}
+@keyframes playGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0); }
+  50%       { box-shadow: 0 0 14px 4px rgba(56, 189, 248, 0.35); }
+}
+
+/* Modal transition */
+.modal-enter-active,
+.modal-leave-active {
+  transition: opacity 0.3s ease;
+}
+.modal-enter-from,
+.modal-leave-to {
+  opacity: 0;
+}
+.modal-enter-active .relative,
+.modal-leave-active .relative {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.modal-enter-from .relative,
+.modal-leave-to .relative {
+  transform: scale(0.94);
+}
+</style>
