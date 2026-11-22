@@ -37,6 +37,11 @@ const routes = [
     component: ProductsView
   },
   {
+    path: '/products/category/:slug',
+    name: 'ProductCategory',
+    component: () => import('../views/CategoryView.vue')
+  },
+  {
     path: '/products/:id',
     name: 'ProductDetail',
     component: ProductDetailView

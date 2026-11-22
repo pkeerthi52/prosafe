@@ -83,39 +83,25 @@
             <!-- Dropdown Menu -->
             <div
               v-show="isProductDropdownOpen"
-              class="absolute left-0 mt-1 w-64 rounded-xl bg-white shadow-xl border border-slate-100 p-2 z-50 transform transition-all duration-200"
+              class="absolute left-0 mt-1 w-72 max-h-[70vh] overflow-y-auto rounded-xl bg-white shadow-xl border border-slate-100 p-2 z-50 transform transition-all duration-200"
             >
-              <div class="px-3 py-2 text-xs font-bold uppercase tracking-wider text-slate-400">Human Health</div>
+              <div class="px-3 py-2 text-xs font-bold uppercase tracking-wider text-slate-400">Product Categories</div>
               <router-link
-                to="/products?category=Drugs"
+                v-for="cat in productCategories"
+                :key="cat.key"
+                :to="`/products/category/${cat.slug}`"
                 class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-blue-50 hover:text-primary-600"
                 @click="isProductDropdownOpen = false"
               >
-                Drugs (Therapeutic Probiotics)
+                {{ cat.label }}
               </router-link>
-              <router-link
-                to="/products?category=Nutraceuticals"
-                class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-blue-50 hover:text-primary-600"
-                @click="isProductDropdownOpen = false"
-              >
-                Nutraceuticals & Prebiotics
-              </router-link>
-
               <div class="my-1 border-t border-slate-100"></div>
-              <div class="px-3 py-2 text-xs font-bold uppercase tracking-wider text-slate-400">Other Divisions</div>
               <router-link
-                to="/products?category=Animal Health"
-                class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-blue-50 hover:text-primary-600"
+                to="/products"
+                class="block px-3 py-2 rounded-lg text-sm font-bold text-primary-600 hover:bg-blue-50"
                 @click="isProductDropdownOpen = false"
               >
-                Animal Health (Aqua / Vet)
-              </router-link>
-              <router-link
-                to="/products?category=Agriculture"
-                class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-blue-50 hover:text-primary-600"
-                @click="isProductDropdownOpen = false"
-              >
-                Agriculture & Soil Probiotics
+                View All Products &rarr;
               </router-link>
             </div>
           </div>
@@ -271,6 +257,7 @@
 </template>
 
 <script setup>
+import { productCategories } from '../data/productCategories'
 import { ref } from 'vue'
 import { useRoute } from 'vue-router'
 import {
