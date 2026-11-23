@@ -1,73 +1,102 @@
 <template>
   <div>
     <!-- Hero Section -->
-    <section class="relative bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 text-white overflow-hidden py-16 sm:py-20 lg:py-24">
+    <section class="relative bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 text-white overflow-hidden py-10 sm:py-12 lg:py-14">
       <!-- Background decorative glow -->
-      <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_20%,rgba(2,76,199,0.28),transparent_65%)] pointer-events-none"></div>
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_75%_40%,rgba(2,76,199,0.28),transparent_60%)] pointer-events-none"></div>
       <div class="absolute -right-24 -bottom-24 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl pointer-events-none"></div>
       <div class="absolute -left-24 top-1/2 w-80 h-80 bg-sky-500/10 rounded-full blur-3xl pointer-events-none"></div>
 
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center space-y-7">
-        <div class="inline-flex items-center space-x-2 bg-blue-500/10 border border-blue-400/30 text-blue-300 px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider backdrop-blur-md">
-          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-          <span>Pioneering Probiotics Biotechnology</span>
-        </div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <!-- Left: Concise Responsive Copy & Actions -->
+          <div class="lg:col-span-7 text-left space-y-4 sm:space-y-5">
+            <div class="inline-flex items-center space-x-2 bg-blue-500/10 border border-blue-400/30 text-blue-300 px-3.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold uppercase tracking-wider backdrop-blur-md">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+              <span>Pioneering Probiotics Biotechnology</span>
+            </div>
 
-        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.12] text-white">
-          Science-Driven Probiotic Solutions for
-          <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-sky-300 to-indigo-200">
-            Better Health &amp; Wellness
-          </span>
-        </h1>
+            <h1 class="text-2xl sm:text-4xl lg:text-[2.6rem] xl:text-5xl font-extrabold tracking-tight leading-[1.14] text-white">
+              Science-Driven Probiotics
+              <span class="block text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-sky-300 to-indigo-200 mt-1">
+                for Better Health &amp; Wellness
+              </span>
+            </h1>
 
-        <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-3xl mx-auto">
-          Prosafe Biologicals specializes in developing and manufacturing quality probiotic products backed by scientific research. From strain selection and custom formulation to finished dosage forms, we partner with healthcare and wellness brands worldwide.
-        </p>
+            <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-xl">
+              Prosafe Biologicals develops and manufactures clinically backed probiotic formulations—from strain selection to finished dosage forms—for healthcare and wellness brands worldwide.
+            </p>
 
-        <!-- Key Highlights -->
-        <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 pt-1 text-xs sm:text-sm text-slate-200">
-          <div class="flex items-center space-x-2">
-            <CheckCircle2 class="w-4 h-4 text-emerald-400 shrink-0" />
-            <span>WHO-GMP &amp; ISO 9001:2015 Certified</span>
+            <!-- Key Highlights -->
+            <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm text-slate-200">
+              <div class="flex items-center space-x-1.5">
+                <CheckCircle2 class="w-4 h-4 text-emerald-400 shrink-0" />
+                <span>WHO-GMP &amp; ISO 9001:2015</span>
+              </div>
+              <div class="flex items-center space-x-1.5">
+                <CheckCircle2 class="w-4 h-4 text-emerald-400 shrink-0" />
+                <span>Aseptic BFS Facility</span>
+              </div>
+              <div class="flex items-center space-x-1.5">
+                <CheckCircle2 class="w-4 h-4 text-emerald-400 shrink-0" />
+                <span>Exports to 13+ Nations</span>
+              </div>
+            </div>
+
+            <!-- CTA Buttons -->
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <router-link
+                to="/products"
+                class="inline-flex items-center space-x-2 bg-blue-600 hover:bg-blue-500 text-white font-semibold px-5 py-2.5 sm:px-6 sm:py-3 rounded-xl shadow-lg shadow-blue-600/30 transition transform hover:-translate-y-0.5 text-xs sm:text-sm"
+              >
+                <span>Explore Formulations</span>
+                <ArrowRight class="w-4 h-4" />
+              </router-link>
+
+              <router-link
+                to="/contact"
+                class="inline-flex items-center space-x-2 bg-white/10 hover:bg-white/15 text-white border border-white/20 font-semibold px-5 py-2.5 sm:px-6 sm:py-3 rounded-xl backdrop-blur-md transition transform hover:-translate-y-0.5 text-xs sm:text-sm"
+              >
+                <span>Request Quote</span>
+              </router-link>
+
+              <button
+                type="button"
+                @click="showVideoModal = true"
+                class="inline-flex items-center space-x-2 bg-gradient-to-r from-sky-500/20 to-blue-600/20 hover:from-sky-500/35 hover:to-blue-600/35 text-sky-200 hover:text-white border border-sky-400/50 hover:border-sky-300 font-semibold px-4 py-2.5 sm:px-5 sm:py-3 rounded-xl backdrop-blur-md transition transform hover:-translate-y-0.5 text-xs sm:text-sm group shadow-lg shadow-sky-500/10"
+              >
+                <span class="relative flex h-5 w-5 sm:h-6 sm:w-6 items-center justify-center rounded-full bg-sky-400/20 group-hover:bg-sky-400/30 transition">
+                  <span class="absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-40 animate-ping"></span>
+                  <Play class="w-3 h-3 sm:w-3.5 sm:h-3.5 fill-sky-300 text-sky-300 relative z-10 ml-0.5" />
+                </span>
+                <span>Watch Video</span>
+              </button>
+            </div>
           </div>
-          <div class="flex items-center space-x-2">
-            <CheckCircle2 class="w-4 h-4 text-emerald-400 shrink-0" />
-            <span>Aseptic BFS &amp; Multi-Dosage Facility</span>
+
+          <!-- Right: Biotechnology Hero Visual -->
+          <div class="lg:col-span-5">
+            <div class="relative max-w-md lg:max-w-full mx-auto">
+              <!-- Soft ambient halo behind image -->
+              <div class="absolute -inset-2 bg-gradient-to-tr from-blue-600/25 via-sky-400/15 to-indigo-500/20 rounded-3xl blur-xl pointer-events-none"></div>
+
+              <div class="relative rounded-2xl overflow-hidden border border-sky-400/20 shadow-2xl shadow-blue-950/70 bg-slate-950/60">
+                <img
+                  src="/hero-biotech.jpg"
+                  alt="Prosafe Biologicals aseptic probiotic ampoules, capsules and laboratory formulations"
+                  loading="eager"
+                  fetchpriority="high"
+                  decoding="async"
+                  class="w-full aspect-[4/3] object-cover"
+                />
+                <!-- Subtle floating pill badge -->
+                <div class="absolute top-3 right-3 inline-flex items-center space-x-1.5 bg-slate-900/80 backdrop-blur-md border border-sky-400/30 text-sky-200 px-3 py-1 rounded-full text-[11px] font-semibold tracking-wide shadow-lg">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                  <span>WHO-GMP &bull; 100M+ Vials</span>
+                </div>
+              </div>
+            </div>
           </div>
-          <div class="flex items-center space-x-2">
-            <CheckCircle2 class="w-4 h-4 text-emerald-400 shrink-0" />
-            <span>Exports to 13+ Nations</span>
-          </div>
-        </div>
-
-        <!-- CTA Buttons -->
-        <div class="flex flex-wrap items-center justify-center gap-4 pt-3">
-          <router-link
-            to="/products"
-            class="inline-flex items-center space-x-2 bg-blue-600 hover:bg-blue-500 text-white font-semibold px-6 py-3.5 rounded-xl shadow-lg shadow-blue-600/30 transition transform hover:-translate-y-0.5 text-sm"
-          >
-            <span>Explore Formulations</span>
-            <ArrowRight class="w-4 h-4" />
-          </router-link>
-
-          <router-link
-            to="/contact"
-            class="inline-flex items-center space-x-2 bg-white/10 hover:bg-white/15 text-white border border-white/20 font-semibold px-6 py-3.5 rounded-xl backdrop-blur-md transition transform hover:-translate-y-0.5 text-sm"
-          >
-            <span>Request Quote</span>
-          </router-link>
-
-          <button
-            type="button"
-            @click="showVideoModal = true"
-            class="inline-flex items-center space-x-2.5 bg-gradient-to-r from-sky-500/20 to-blue-600/20 hover:from-sky-500/35 hover:to-blue-600/35 text-sky-200 hover:text-white border border-sky-400/50 hover:border-sky-300 font-semibold px-6 py-3.5 rounded-xl backdrop-blur-md transition transform hover:-translate-y-0.5 text-sm group shadow-lg shadow-sky-500/10"
-          >
-            <span class="relative flex h-6 w-6 items-center justify-center rounded-full bg-sky-400/20 group-hover:bg-sky-400/30 transition">
-              <span class="absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-40 animate-ping"></span>
-              <Play class="w-3.5 h-3.5 fill-sky-300 text-sky-300 relative z-10 ml-0.5" />
-            </span>
-            <span>Watch Corporate Video</span>
-          </button>
         </div>
       </div>
     </section>
@@ -542,6 +571,112 @@
       </div>
     </section>
 
+    <!-- Customer Reviews — Seamless 3-Card Auto-Advancing Carousel -->
+    <section
+      class="py-16 sm:py-20 bg-white border-t border-slate-200"
+      @mouseenter="pauseReviewAutoplay"
+      @mouseleave="startReviewAutoplay"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12 space-y-2">
+          <div class="inline-flex items-center px-3.5 py-1 rounded-full bg-blue-50 border border-blue-100 text-primary-600 text-xs font-bold uppercase tracking-widest">
+            Our Customers
+          </div>
+          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">
+            What Our Customers Say
+          </h2>
+          <p class="text-slate-500 text-sm">
+            Real experiences from customers trusting Prosafe Biologicals probiotics every day.
+          </p>
+        </div>
+
+        <div class="relative flex items-center">
+          <!-- Left Arrow -->
+          <button
+            type="button"
+            aria-label="Previous review"
+            @click="prevReview"
+            class="hidden sm:flex absolute -left-3 lg:-left-5 z-10 w-10 h-10 rounded-full bg-white hover:bg-primary-600 text-slate-600 hover:text-white border border-slate-200 hover:border-primary-600 items-center justify-center shadow-md transition"
+          >
+            <ChevronLeft class="w-5 h-5" />
+          </button>
+
+          <!-- Carousel Viewport -->
+          <div class="overflow-hidden w-full sm:mx-6 py-2">
+            <div
+              class="flex items-stretch"
+              :class="reviewTransition ? 'transition-transform duration-500 ease-in-out' : ''"
+              :style="{ transform: `translateX(-${reviewIndex * (100 / visibleReviews)}%)` }"
+            >
+              <div
+                v-for="(review, idx) in loopedReviews"
+                :key="`${review.name}-${idx}`"
+                class="shrink-0 px-3 flex flex-col"
+                :style="{ width: `${100 / visibleReviews}%` }"
+              >
+                <!-- Speech Bubble Card -->
+                <div class="relative bg-slate-50/70 hover:bg-white rounded-2xl border border-slate-200/80 shadow-[0_8px_28px_rgba(15,23,42,0.06)] hover:shadow-lg transition-all duration-300 p-7 flex-1 flex flex-col justify-between min-h-[210px]">
+                  <div>
+                    <div class="flex items-center justify-between mb-4">
+                      <div class="flex items-center space-x-1" aria-label="5 out of 5 stars">
+                        <Star
+                          v-for="n in 5"
+                          :key="n"
+                          class="w-4 h-4 fill-amber-400 text-amber-400"
+                        />
+                      </div>
+                      <Quote class="w-6 h-6 text-blue-100 shrink-0" />
+                    </div>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                      {{ review.text }}
+                    </p>
+                  </div>
+                  <!-- Speech bubble pointer tail -->
+                  <div class="w-4 h-4 bg-slate-50/90 border-r border-b border-slate-200/80 rotate-45 absolute -bottom-2 left-8"></div>
+                </div>
+
+                <!-- Reviewer Profile -->
+                <div class="flex items-center space-x-3.5 mt-6 pl-3">
+                  <div class="w-12 h-12 rounded-full bg-gradient-to-br from-blue-50 to-indigo-100 border-2 border-white shadow-md flex items-center justify-center text-primary-600 font-extrabold text-sm shrink-0">
+                    {{ review.initials }}
+                  </div>
+                  <div>
+                    <h4 class="text-base font-bold text-slate-900 leading-tight">{{ review.name }}</h4>
+                    <p class="text-xs font-medium text-slate-500 mt-0.5">{{ review.role }}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Arrow -->
+          <button
+            type="button"
+            aria-label="Next review"
+            @click="nextReview"
+            class="hidden sm:flex absolute -right-3 lg:-right-5 z-10 w-10 h-10 rounded-full bg-white hover:bg-primary-600 text-slate-600 hover:text-white border border-slate-200 hover:border-primary-600 items-center justify-center shadow-md transition"
+          >
+            <ChevronRight class="w-5 h-5" />
+          </button>
+        </div>
+
+        <!-- Dot Indicators -->
+        <div class="flex items-center justify-center space-x-2 mt-8">
+          <button
+            v-for="(review, idx) in customerReviews"
+            :key="review.name"
+            type="button"
+            :aria-label="`Go to review by ${review.name}`"
+            @click="goToReview(idx)"
+            class="h-2 rounded-full transition-all duration-300"
+            :class="(reviewIndex % customerReviews.length) === idx
+              ? 'w-7 bg-primary-600'
+              : 'w-2 bg-slate-300 hover:bg-slate-400'"
+          ></button>
+        </div>
+      </div>
+    </section>
+
     <!-- Video Modal -->
     <Teleport to="body">
       <Transition name="modal">
@@ -601,7 +736,9 @@ import {
   GraduationCap,
   ChevronLeft,
   ChevronRight,
-  Phone
+  Phone,
+  Star,
+  Quote
 } from 'lucide-vue-next'
 
 const showVideoModal = ref(false)
@@ -716,15 +853,121 @@ function pauseCertAutoplay() {
   }
 }
 
-onMounted(() => {
+// ---- Seamless Auto-Advancing Customer Reviews Carousel (shows 3 on desktop, 2 on tablet, 1 on mobile) ----
+const customerReviews = [
+  {
+    name: 'Balraju',
+    initials: 'BR',
+    role: 'Client',
+    text: 'I have been using different brands of probiotics and can say for sure that Prosafe probiotics is the best one with the best performance.'
+  },
+  {
+    name: 'K. Narayana',
+    initials: 'KN',
+    role: 'Client',
+    text: 'I have used Prosafe probiotics for about 3 months. I got rid of my seasonal allergies, which appear every year. It helped me with constipation, as well.'
+  },
+  {
+    name: 'Karthik',
+    initials: 'KT',
+    role: 'Client',
+    text: "I remember my mum's frustration when we couldn't find a probiotic that worked. She was skeptical of every manufacturer until we tried Prosafe—it was life changing!"
+  },
+  {
+    name: 'Rajesh Joshi',
+    initials: 'RJ',
+    role: 'Client',
+    text: 'We have been taking probiotics every day for more than two years. We are very happy with this way of supplements and recommend it to our relatives.'
+  }
+]
+
+const loopedReviews = [...customerReviews, ...customerReviews]
+const reviewIndex = ref(0)
+const reviewTransition = ref(true)
+const visibleReviews = ref(3)
+let reviewTimer = null
+let reviewResetTimeout = null
+
+function updateVisibleReviews() {
+  if (typeof window === 'undefined') return
+  const w = window.innerWidth
+  visibleReviews.value = w >= 1024 ? 3 : w >= 640 ? 2 : 1
+}
+
+function nextReview() {
+  if (reviewResetTimeout) {
+    clearTimeout(reviewResetTimeout)
+    reviewResetTimeout = null
+  }
+  reviewTransition.value = true
+  reviewIndex.value += 1
+  if (reviewIndex.value >= customerReviews.length) {
+    reviewResetTimeout = setTimeout(() => {
+      reviewTransition.value = false
+      reviewIndex.value = 0
+    }, 520)
+  }
+}
+
+function prevReview() {
+  if (reviewResetTimeout) {
+    clearTimeout(reviewResetTimeout)
+    reviewResetTimeout = null
+  }
+  if (reviewIndex.value <= 0) {
+    reviewTransition.value = false
+    reviewIndex.value = customerReviews.length
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        reviewTransition.value = true
+        reviewIndex.value -= 1
+      })
+    })
+  } else {
+    reviewTransition.value = true
+    reviewIndex.value -= 1
+  }
+}
+
+function goToReview(idx) {
+  if (reviewResetTimeout) {
+    clearTimeout(reviewResetTimeout)
+    reviewResetTimeout = null
+  }
+  reviewTransition.value = true
+  reviewIndex.value = idx
+}
+
+function startReviewAutoplay() {
+  pauseReviewAutoplay()
+  // Advance one card every 3 seconds; pauses on hover for comfortable reading
+  reviewTimer = setInterval(nextReview, 3000)
+}
+
+function pauseReviewAutoplay() {
+  if (reviewTimer) {
+    clearInterval(reviewTimer)
+    reviewTimer = null
+  }
+}
+
+function handleResize() {
   updateVisibleCerts()
-  window.addEventListener('resize', updateVisibleCerts)
+  updateVisibleReviews()
+}
+
+onMounted(() => {
+  handleResize()
+  window.addEventListener('resize', handleResize)
   startCertAutoplay()
+  startReviewAutoplay()
 })
 
 onBeforeUnmount(() => {
-  window.removeEventListener('resize', updateVisibleCerts)
+  window.removeEventListener('resize', handleResize)
   pauseCertAutoplay()
+  pauseReviewAutoplay()
+  if (reviewResetTimeout) clearTimeout(reviewResetTimeout)
 })
 
 const categoryCards = [

@@ -32,7 +32,7 @@
       <div class="flex items-center justify-between h-20">
         <!-- Logo -->
         <router-link to="/" class="flex items-center space-x-3 group">
-          <img src="/prosafelogo.png" alt="Prosafe Biologicals Logo" class="h-14 w-auto object-contain transition group-hover:scale-105" />
+          <img src="/prosafelogo.png" alt="Prosafe Biologicals Logo" class="h-20 w-auto object-contain transition group-hover:scale-105" />
         </router-link>
 
         <!-- Desktop Navigation Links -->

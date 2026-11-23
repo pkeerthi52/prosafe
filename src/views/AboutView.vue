@@ -22,9 +22,11 @@
           <div class="lg:col-span-5 relative">
             <div class="rounded-3xl overflow-hidden shadow-2xl bg-gradient-to-br from-blue-100 to-slate-100 p-3">
               <img
-                src="/faqimgs/about2.png"
-                alt="Prosafe Biologicals Clean Facility"
-                class="rounded-2xl w-full h-auto object-cover"
+                src="/faqimgs/about-lab.jpg"
+                alt="Prosafe Biologicals Probiotics Research Laboratory"
+                loading="lazy"
+                decoding="async"
+                class="rounded-2xl w-full aspect-square object-cover"
                 @error="(e) => e.target.src = '/facilities/1.png'"
               />
             </div>
@@ -74,13 +76,13 @@
     <section class="py-20 bg-slate-50 border-y border-slate-200">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <div class="lg:col-span-4 text-center">
-            <div class="relative inline-block">
-              <div class="w-64 h-64 sm:w-80 sm:h-80 mx-auto rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-white">
+          <div class="lg:col-span-5 text-center">
+            <div class="relative w-full max-w-md lg:max-w-full mx-auto">
+              <div class="w-full aspect-[4/3] mx-auto rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-white">
                 <img
-                  src="/chairman400.png"
+                  src="/chairman.jpg"
                   alt="Dr. Anil Babu Korrapati, Chairman of Prosafe Biologicals"
-                  class="w-full h-full object-cover object-top"
+                  class="w-full h-full object-cover object-center"
                 />
               </div>
             </div>
@@ -89,7 +91,7 @@
             <p class="text-xs text-slate-500 mt-1">Ph.D in Biotechnology & Microbiology</p>
           </div>
 
-          <div class="lg:col-span-8 space-y-6">
+          <div class="lg:col-span-7 space-y-6">
             <div class="inline-flex items-center space-x-2 text-primary-600 text-sm font-bold uppercase tracking-wider">
               <Quote class="w-4 h-4" />
               <span>Chairman's Vision</span>
