@@ -62,12 +62,33 @@
               leave-from-class="opacity-100 translate-y-0"
               leave-to-class="opacity-0 -translate-y-2"
             >
-              <div v-show="openIndices.includes(idx)" class="px-6 pb-6 pt-2 text-slate-600 text-sm leading-relaxed border-t border-slate-100 bg-slate-50/50">
-                <div class="pl-10">
-                  <span class="inline-block px-2 py-0.5 bg-blue-100 text-primary-700 text-[11px] font-bold rounded-md mb-2">
+              <div v-show="openIndices.includes(idx)" class="px-6 pb-6 pt-3 text-slate-600 text-sm leading-relaxed border-t border-slate-100 bg-slate-50/50">
+                <div class="pl-0 sm:pl-10 space-y-3">
+                  <span class="inline-block px-2.5 py-0.5 bg-blue-100 text-primary-700 text-[11px] font-bold rounded-md">
                     {{ faq.category }}
                   </span>
-                  <p>{{ faq.answer }}</p>
+
+                  <div v-if="faq.paragraphs && faq.paragraphs.length" class="space-y-3">
+                    <p v-for="(para, pIdx) in faq.paragraphs" :key="pIdx">
+                      {{ para }}
+                    </p>
+                  </div>
+                  <p v-else>{{ faq.answer }}</p>
+
+                  <!-- Structured Bullet Signs Grid -->
+                  <ul
+                    v-if="faq.bullets && faq.bullets.length"
+                    class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2"
+                  >
+                    <li
+                      v-for="(item, bIdx) in faq.bullets"
+                      :key="bIdx"
+                      class="flex items-center space-x-2.5 bg-white px-3.5 py-2 rounded-xl border border-slate-200/80 text-slate-700 font-medium text-xs sm:text-sm"
+                    >
+                      <span class="w-2 h-2 rounded-full bg-primary-600 shrink-0"></span>
+                      <span>{{ item }}</span>
+                    </li>
+                  </ul>
                 </div>
               </div>
             </transition>
@@ -124,7 +145,13 @@ const toggleFaq = (idx) => {
 const filteredFaqs = computed(() => {
   if (!searchQuery.value.trim()) return faqs
   const q = searchQuery.value.toLowerCase()
-  return faqs.filter(f => f.question.toLowerCase().includes(q) || f.answer.toLowerCase().includes(q))
+  return faqs.filter((f) => {
+    const inQuestion = f.question.toLowerCase().includes(q)
+    const inAnswer = (f.answer || '').toLowerCase().includes(q)
+    const inParagraphs = (f.paragraphs || []).some((p) => p.toLowerCase().includes(q))
+    const inBullets = (f.bullets || []).some((b) => b.toLowerCase().includes(q))
+    return inQuestion || inAnswer || inParagraphs || inBullets
+  })
 })
 </script>
 

@@ -2,22 +2,22 @@ export const services = [
   {
     id: 'contract-manufacturing',
     title: 'Contract / Third Party Manufacturing',
-    subtitle: 'End-to-End Biotech Manufacturing & Packaging',
+    subtitle: 'End-to-End Integration: From Formulation to Finished Product',
     icon: 'Factory',
-    image: '/services/1.png',
-    description: 'We help you curate your products with the added goodness of researched probiotics, giving attention to the minute details of your specifications. We assist you right from strain selection to final packaging, providing world-class equipment and modern production processes to meet all your needs.',
+    image: '/services/value-proposition.jpg',
+    imageFit: 'contain',
+    description: 'Backed by technical excellence, process optimization, and commercial scalability, we deliver seamless end-to-end turnaround — from custom formulation & R&D to state-of-the-art manufacturing, rapid finished packaging, and global distribution.',
     deliverables: [
-      'Oral Liquids & Suspensions in sterile BFS (Blow-Fill-Seal) mini-bottles',
-      'Dry powder suspensions with reconstitution vials',
-      'Probiotic capsules in Alu-Alu and blister packaging',
-      'Ready-to-use oral powder sachets with moisture-barrier laminate',
-      'Bulk concentrated probiotic strains & premixes'
+      'Custom formulation, R&D & process scale-up',
+      'Sterile BFS oral liquids, syrups & dry syrups',
+      'Alu-Alu capsules, tablets & moisture-barrier sachets',
+      'Rapid finished packaging & global delivery'
     ],
     features: [
-      'Researched & clinically documented probiotic strains',
-      'Innovative delivery technologies with enhanced shelf life',
-      'Dedicated facility exclusively built for probiotics',
-      'Turnkey solutions from batch trials to commercial scale'
+      'Proven track record & strategic collaborations',
+      'WHO-GMP quality assurance & regulatory compliance',
+      'Tailored probiotic solutions at commercial scale',
+      'Fastest concept-to-market product delivery mechanism'
     ]
   },
   {
@@ -61,19 +61,21 @@ export const services = [
   {
     id: 'global-exports',
     title: 'Global Export & Regulatory Support',
-    subtitle: 'Supplying Partners in Over 10+ Countries Worldwide',
+    subtitle: 'Supplying Partners Across 17+ Countries Worldwide',
     icon: 'Globe',
-    image: '/services/4.png',
-    description: 'Prosafe Biologicals is a recognized exporter extending footprints across the USA, New Zealand, Kazakhstan, Philippines, Vietnam, Nepal, Sri Lanka, and Bangladesh. We provide complete technical and regulatory assistance for smooth market entry.',
+    image: '/services/global-export.jpg',
+    description: 'Prosafe Biologicals is a trusted global exporter supplying WHO-GMP certified probiotic formulations across 17+ international markets — including the United States, Canada, Honduras, Peru, New Zealand, Ukraine, Turkey, Kenya, Oman, Kazakhstan, Uzbekistan, Nepal, Bangladesh, Sri Lanka, Myanmar, Vietnam, and the Philippines. From CTD/ACTD dossier compilation to temperature-controlled international freight, we deliver seamless regulatory approval and market entry.',
     deliverables: [
-      'Certificate of Analysis (COA), Free Sale Certificates, and GMP documentation',
-      'Real-time and accelerated stability study data packages',
-      'Custom shipping logistics ensuring temperature and humidity control'
+      'Complete CTD / ACTD registration dossiers & WHO-GMP documentation',
+      'Certificate of Analysis (COA), Free Sale & Halal / FSSAI certificates',
+      'Real-time & accelerated ICH Zone IVb stability study packages',
+      'Validated cold-chain & moisture-controlled global export logistics'
     ],
     features: [
-      'Experienced export regulatory documentation team',
-      'Multilingual product labeling capabilities',
-      'Reliable international cold-chain and dry freight network'
+      'Dedicated international regulatory affairs & filing specialists',
+      'Multilingual artwork & country-specific pharmacopeial labeling',
+      'Proven export network spanning Americas, Europe, Africa, Middle East & APAC',
+      'End-to-end customs, stability & batch traceability compliance'
     ]
   }
 ]

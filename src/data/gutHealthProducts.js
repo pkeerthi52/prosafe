@@ -300,6 +300,119 @@ export const gutHealthProducts = [
     ingredientsLabel: 'Each tablet contains',
     ingredients: ['Lactic acid bacillus – 100 million CFU'],
     dosage: ['Adults: 1–2 tablets per day']
+  }),
+  product({
+    id: 'bacilumax-suspension',
+    name: 'Bacilumax Suspension',
+    genericName: 'Bacillus clausii Oral Suspension (2 Billion CFU / 5 mL)',
+    tagline: 'Probiotic Oral Suspension – 10 Drinkable Ampoules',
+    form: 'Oral Ampoules (10 × 5 mL)',
+    badge: 'Oral Suspension',
+    image: '/products/popular/bacilumax-suspension.jpg',
+    description:
+      'BACILUMAX Oral Suspension delivers 2 billion (2000 million) polyantibiotic-resistant Bacillus clausii spores per 5 mL ready-to-drink BFS ampoule to restore intestinal microbiota and support gastrointestinal comfort.',
+    benefits: [
+      'Restores gut microflora during and after antibiotic therapy',
+      'Helps manage acute and chronic diarrhoea',
+      'Supports intestinal barrier and digestive comfort',
+      'Convenient sterile 5 mL drinkable Blow-Fill-Seal ampoules'
+    ],
+    ingredientsLabel: 'Each 5 mL oral ampoule contains',
+    ingredients: [
+      'Bacillus clausii spores – 2.0 billion CFU (2000 million CFU / 5 mL)',
+      'Pack of 10 drinkable 5 mL ampoules'
+    ],
+    dosage: ['Adults: 2–3 ampoules daily', 'Children: 1–2 ampoules daily or as directed by a physician']
+  }),
+  product({
+    id: 'verispore-syrup',
+    name: 'Verispore Syrup',
+    genericName: 'Bacillus subtilis Probiotic Syrup (2 Billion CFU / 5 mL)',
+    tagline: 'Mixed-Fruit Flavour Probiotic Syrup',
+    form: '30 mL Syrup',
+    badge: 'Probiotic Syrup',
+    image: '/products/popular/verispore-syrup.jpg',
+    description:
+      'VERISPORE Syrup combines 2 billion CFU of Bacillus subtilis spores per 5 mL with prebiotic inulin in a pleasant mixed-fruit flavoured 30 mL syrup to support healthy digestion and intestinal microflora balance.',
+    benefits: [
+      'Supports healthy gut microbiota and digestive balance',
+      'Helps relieve bloating, indigestion and gastrointestinal discomfort',
+      'Delicious mixed-fruit flavour for easy paediatric and adult compliance'
+    ],
+    ingredientsLabel: 'Each 5 mL contains',
+    ingredients: [
+      'Bacillus subtilis – 2.0 billion CFU / 5 mL',
+      'Prebiotic Inulin in 30 mL mixed-fruit flavoured syrup'
+    ],
+    dosage: ['5 mL once or twice daily, or as directed by a healthcare professional']
+  }),
+  product({
+    id: 'lee-biotic-forte',
+    name: 'Lee-Biotic Forte',
+    genericName: 'Probiotic & Prebiotic Delayed Response Capsules',
+    tagline: 'Synbiotic Delayed-Release Gut Support',
+    form: 'Capsules',
+    badge: 'Delayed Release',
+    image: '/products/popular/lee-biotic-forte.jpg',
+    description:
+      'LEE-BIOTIC FORTE is a synbiotic delayed-response capsule formulation combining carefully selected probiotic strains with prebiotic nourishment for targeted intestinal delivery and sustained gastrointestinal well-being.',
+    benefits: [
+      'Delayed-response delivery helps protect live probiotics from gastric acid',
+      'Restores balanced intestinal flora and digestive regularity',
+      'Supports immune health and post-antibiotic gut recovery'
+    ],
+    ingredientsLabel: 'Formulation highlights',
+    ingredients: [
+      'Probiotic & Prebiotic synbiotic blend (2 × 400 mg)',
+      'Delayed-response capsules in moisture-protective Alu-Alu blister pack'
+    ],
+    dosage: ['Adults: 1–2 capsules daily with water, or as directed by a physician'],
+    categories: [IMMUNITY]
+  }),
+  product({
+    id: 'floraguard',
+    name: 'FloraGuard',
+    genericName: 'Saccharomyces boulardii (Lyophilized) 250 mg – 5 Billion CFU',
+    tagline: 'Powder for Oral Suspension Sachets',
+    form: 'Sachets (10 × 1 g)',
+    badge: '5 Billion CFU',
+    image: '/products/popular/floraguard.jpg',
+    description:
+      'FLORAGUARD delivers 250 mg (5 billion CFU) of lyophilized Saccharomyces boulardii powder for oral suspension per 1 g sachet, resistant to gastric acid and antibiotics to support rapid restoration of healthy gut microflora.',
+    benefits: [
+      'Helps manage acute, infectious, traveller’s and antibiotic-associated diarrhoea',
+      'Acid- and antibiotic-resistant probiotic yeast reaches the intestine intact',
+      'Supports digestive comfort and restoration of beneficial gut flora'
+    ],
+    ingredientsLabel: 'Each 1 g sachet contains',
+    ingredients: [
+      'Saccharomyces boulardii (Lyophilized) – 250 mg (5 Billion CFU)',
+      'Powder for Oral Suspension — Pack of 10 × 1 g sachets'
+    ],
+    dosage: ['Mix 1 sachet in water or cool beverage, 1–2 times daily or as directed by a physician']
+  }),
+  product({
+    id: 'combiflora-gg-dry-syrup',
+    name: 'Combiflora-GG Dry Syrup',
+    genericName: 'Lactobacillus rhamnosus GG (PSB RS08) 15 mL Dry Suspension',
+    tagline: 'Paediatric Probiotic Drops – Orange Flavour',
+    form: '15 mL Dry Syrup',
+    badge: 'Paediatric Care',
+    image: '/products/popular/combiflora-gg-dry-syrup.jpg',
+    description:
+      'COMBIFLORA-GG Dry Syrup provides clinically researched Lactobacillus rhamnosus GG (PSB RS08) in a 15 mL orange-flavoured powder suspension supplied with sterile reconstitution water and a calibrated dropper for infants and children.',
+    benefits: [
+      'Supports paediatric digestive health and acute diarrhoea recovery',
+      'Helps restore gut microflora during and after antibiotic therapy',
+      'Child-friendly orange flavour with sterile water vial and calibrated dropper'
+    ],
+    ingredientsLabel: 'Pack & strain specifications',
+    ingredients: [
+      'Lactobacillus rhamnosus GG (PSB RS08) – 15 mL suspension in powder form',
+      'Includes sterile reconstitution water vial and calibrated oral dropper (Orange flavour)'
+    ],
+    dosage: ['Reconstitute with provided sterile water, shake well, and administer as directed by a paediatrician'],
+    categories: [WOMEN_CHILDREN]
   })
 ]
 

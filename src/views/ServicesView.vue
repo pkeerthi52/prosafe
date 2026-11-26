@@ -21,19 +21,25 @@
         <div
           v-for="(service, index) in services"
           :key="service.id"
-          class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center bg-white p-8 sm:p-12 rounded-3xl border border-slate-200 shadow-sm"
+          class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center bg-white p-7 sm:p-10 rounded-3xl border border-slate-200 shadow-sm"
         >
-          <!-- Alternating order for visual appeal -->
-          <div :class="index % 2 === 1 ? 'lg:col-span-6 lg:order-2' : 'lg:col-span-6'" class="space-y-6">
+          <!-- Content Column (~60% on desktop) -->
+          <div
+            :class="[
+              'lg:col-span-7',
+              index % 2 === 1 ? 'lg:order-2' : ''
+            ]"
+            class="space-y-5"
+          >
             <div class="inline-flex items-center space-x-2 bg-blue-50 text-primary-600 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">
               <span>Service 0{{ index + 1 }}</span>
             </div>
 
-            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">
               {{ service.title }}
             </h2>
 
-            <p class="text-base font-semibold text-primary-600">
+            <p class="text-sm sm:text-base font-semibold text-primary-600">
               {{ service.subtitle }}
             </p>
 
@@ -41,9 +47,9 @@
               {{ service.description }}
             </p>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-1">
               <div>
-                <h4 class="font-bold text-slate-900 text-sm mb-3">Key Deliverables:</h4>
+                <h4 class="font-bold text-slate-900 text-sm mb-2.5">Key Deliverables:</h4>
                 <ul class="space-y-2 text-xs sm:text-sm text-slate-600">
                   <li v-for="(del, dIdx) in service.deliverables" :key="dIdx" class="flex items-start space-x-2">
                     <CheckCircle2 class="w-4 h-4 text-primary-600 shrink-0 mt-0.5" />
@@ -53,7 +59,7 @@
               </div>
 
               <div>
-                <h4 class="font-bold text-slate-900 text-sm mb-3">Advantages:</h4>
+                <h4 class="font-bold text-slate-900 text-sm mb-2.5">Advantages:</h4>
                 <ul class="space-y-2 text-xs sm:text-sm text-slate-600">
                   <li v-for="(feat, fIdx) in service.features" :key="fIdx" class="flex items-start space-x-2">
                     <CheckCircle2 class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
@@ -63,7 +69,7 @@
               </div>
             </div>
 
-            <div class="pt-4">
+            <div class="pt-3">
               <router-link
                 to="/contact"
                 class="inline-flex items-center space-x-2 bg-primary-600 hover:bg-primary-700 text-white font-semibold px-6 py-3 rounded-xl shadow transition"
@@ -74,12 +80,24 @@
             </div>
           </div>
 
-          <div :class="index % 2 === 1 ? 'lg:col-span-6 lg:order-1' : 'lg:col-span-6'" class="flex items-center">
-            <div class="w-full rounded-2xl overflow-hidden shadow-xl bg-slate-100 border border-slate-200/80 group">
+          <!-- Image Column (~40% on desktop) -->
+          <div
+            :class="[
+              'lg:col-span-5',
+              index % 2 === 1 ? 'lg:order-1' : ''
+            ]"
+            class="flex items-center justify-center"
+          >
+            <div
+              class="w-full max-w-md lg:max-w-full rounded-2xl overflow-hidden shadow-lg border border-slate-200/80 group"
+              :class="service.imageFit === 'contain' ? 'bg-white p-3' : 'bg-slate-100'"
+            >
               <img
                 :src="service.image"
                 :alt="service.title"
-                class="w-full h-80 sm:h-96 lg:h-[420px] object-cover group-hover:scale-105 transition duration-500"
+                :class="service.imageFit === 'contain'
+                  ? 'w-full h-auto object-contain rounded-xl'
+                  : 'w-full h-72 sm:h-80 lg:h-96 object-cover group-hover:scale-105 transition duration-500'"
                 @error="(e) => e.target.src = '/facilities/3.png'"
               />
             </div>
