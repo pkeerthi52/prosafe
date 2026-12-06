@@ -1,11 +1,11 @@
 <template>
-  <div class="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm card-hover flex flex-col justify-between group">
+  <div class="product-card card-hover group">
     <div>
       <!-- Image -->
-      <div class="p-6 bg-slate-100/60 flex items-center justify-center h-60 relative overflow-hidden">
+      <div class="product-card-image">
         <span
           v-if="product.badge"
-          class="absolute top-4 right-4 text-xs font-medium text-slate-600 bg-white px-2 py-0.5 rounded-full border border-slate-200 z-10"
+          class="product-card-image-label"
         >
           {{ product.badge }}
         </span>
@@ -13,45 +13,45 @@
           :src="product.image"
           :alt="product.name"
           loading="lazy"
-          class="max-h-52 w-auto object-contain transition-all duration-500 group-hover:scale-110 group-hover:drop-shadow-xl"
+          class="product-card-image-img"
           @error="onImgError"
         />
       </div>
 
       <!-- Info -->
-      <div class="p-6 space-y-3">
-        <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">{{ product.category }}</p>
-        <h3 class="text-xl font-bold text-slate-900 group-hover:text-primary-700 transition-colors duration-200">
+      <div class="product-card-info">
+        <p class="product-card-info-text">{{ product.category }}</p>
+        <h3 class="product-card-info-title">
           {{ product.name }}
         </h3>
-        <p class="text-xs font-semibold text-primary-600 tracking-wide">{{ product.genericName }}</p>
-        <p class="text-slate-600 text-sm leading-relaxed line-clamp-2">{{ product.summary }}</p>
+        <p class="product-card-info-text-2">{{ product.genericName }}</p>
+        <p class="product-card-info-text-3">{{ product.summary }}</p>
 
-        <div class="pt-2 text-xs text-slate-500 space-y-1">
+        <div class="product-card-info-box">
           <div
             v-for="(spec, i) in (product.specs || []).slice(0, 2)"
             :key="i"
-            class="flex items-center space-x-1.5 truncate"
+            class="product-card-info-row"
           >
-            <span class="w-1.5 h-1.5 rounded-full bg-primary-600 shrink-0"></span>
-            <span class="truncate">{{ spec }}</span>
+            <span class="product-card-info-label"></span>
+            <span class="product-card-info-label-2">{{ spec }}</span>
           </div>
         </div>
       </div>
     </div>
 
     <!-- Footer -->
-    <div class="px-6 pb-6 pt-3 border-t border-slate-100 flex items-center justify-between">
+    <div class="product-card-footer">
       <router-link
         :to="`/products/${product.slug}`"
-        class="inline-flex items-center space-x-1.5 text-primary-600 hover:text-primary-700 font-bold text-sm group/link"
+        class="product-card-footer-link group/link"
       >
         <span>View Details</span>
-        <ArrowRight class="w-4 h-4 transition-transform duration-200 group-hover/link:translate-x-1" />
+        <ArrowRight class="product-card-footer-icon" />
       </router-link>
       <router-link
         to="/contact"
-        class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-primary-600 transition"
+        class="product-card-footer-link-2"
       >
         Inquire
       </router-link>
@@ -74,3 +74,203 @@ function onImgError(e) {
 }
 </script>
 
+<style lang="scss" scoped>
+.product-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  border-radius: 1rem;
+  border-width: 1px;
+  border-color: $slate-200;
+  background-color: $white;
+  box-shadow: 0 1px 2px 0 rgba($black, 0.05);
+}
+
+.product-card-image {
+  position: relative;
+  display: flex;
+  height: 15rem;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background-color: rgba($slate-100, 0.6);
+  padding: 1.5rem;
+}
+
+.product-card-image-label {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 10;
+  border-radius: 9999px;
+  border-width: 1px;
+  border-color: $slate-200;
+  background-color: $white;
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+  padding-top: 0.125rem;
+  padding-bottom: 0.125rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+  color: $slate-600;
+}
+
+.product-card-image-img {
+  max-height: 13rem;
+  width: auto;
+  object-fit: contain;
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 500ms;
+  .group:hover & {
+    transform: scale(1.1);
+    filter: drop-shadow(0 20px 13px rgba($black, 0.03)) drop-shadow(0 8px 5px rgba($black, 0.08));
+  }
+}
+
+.product-card-info {
+  padding: 1.5rem;
+  & > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 0.75rem;
+    margin-bottom: 0px;
+  }
+}
+
+.product-card-info-text {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: $slate-400;
+}
+
+.product-card-info-title {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  font-weight: 700;
+  color: $slate-900;
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 200ms;
+  .group:hover & {
+    color: $primary-700;
+  }
+}
+
+.product-card-info-text-2 {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  color: $primary-600;
+}
+
+.product-card-info-text-3 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  line-height: 1.625;
+  color: $slate-600;
+}
+
+.product-card-info-box {
+  padding-top: 0.5rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: $slate-500;
+  & > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 0.25rem;
+    margin-bottom: 0px;
+  }
+}
+
+.product-card-info-row {
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  & > :not([hidden]) ~ :not([hidden]) {
+    margin-right: 0px;
+    margin-left: 0.375rem;
+  }
+}
+
+.product-card-info-label {
+  height: 0.375rem;
+  width: 0.375rem;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  background-color: $primary-600;
+}
+
+.product-card-info-label-2 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.product-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top-width: 1px;
+  border-color: $slate-100;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+  padding-bottom: 1.5rem;
+  padding-top: 0.75rem;
+}
+
+.product-card-footer-link {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 700;
+  color: $primary-600;
+  & > :not([hidden]) ~ :not([hidden]) {
+    margin-right: 0px;
+    margin-left: 0.375rem;
+  }
+  &:hover {
+    color: $primary-700;
+  }
+}
+
+.product-card-footer-icon {
+  height: 1rem;
+  width: 1rem;
+  transition-property: transform;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 200ms;
+  .group\/link:hover & {
+    transform: translateX(0.25rem);
+  }
+}
+
+.product-card-footer-link-2 {
+  border-radius: 0.5rem;
+  background-color: $slate-100;
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
+  padding-top: 0.375rem;
+  padding-bottom: 0.375rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  color: $slate-700;
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+  &:hover {
+    background-color: $blue-50;
+    color: $primary-600;
+  }
+}
+</style>

@@ -1,47 +1,47 @@
 <template>
-  <section class="py-16 sm:py-20 bg-white border-y border-slate-100">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <section class="global-map">
+    <div class="global-map__box">
       <!-- Section Header -->
-      <div class="text-center max-w-2xl mx-auto mb-10 space-y-2">
-        <div class="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-blue-50 border border-blue-100 text-primary-600 text-xs font-bold uppercase tracking-widest">
-          <Globe class="w-3.5 h-3.5" />
+      <div class="global-map-header">
+        <div class="global-map-header-card">
+          <Globe class="global-map-header-icon" />
           <span>Global Presence</span>
         </div>
-        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">
+        <h2 class="global-map-header-title">
           For You, We Are Across the Globe
         </h2>
-        <p class="text-slate-600 text-sm sm:text-base">
+        <p class="global-map-header-text">
           Manufacturing in Telangana, India and exporting WHO-GMP certified probiotic formulations to 17+ partner nations worldwide.
         </p>
       </div>
 
       <!-- Vibrant Dark-Navy Interactive Map Card (matches Hero & CTA aesthetic) -->
-      <div class="relative rounded-3xl bg-gradient-to-br from-slate-900 via-[#0c1e42] to-slate-900 border border-blue-900/60 shadow-2xl shadow-blue-950/30 p-4 sm:p-7 overflow-hidden">
+      <div class="global-map-vibrant-dark-navy">
         <!-- Ambient Ocean & Radial Glows -->
-        <div class="absolute inset-0 bg-[radial-gradient(circle_at_68%_48%,rgba(14,165,233,0.18),transparent_55%),radial-gradient(circle_at_25%_35%,rgba(37,99,235,0.16),transparent_50%)] pointer-events-none"></div>
+        <div class="global-map-vibrant-dark-navy__ambient-ocean-radial"></div>
 
         <!-- Legend Bar -->
-        <div class="relative z-10 flex flex-wrap items-center justify-between gap-3 mb-4 px-1">
-          <div class="flex flex-wrap items-center gap-4 text-xs font-semibold text-slate-200">
-            <span class="inline-flex items-center space-x-2">
-              <span class="w-3 h-3 rounded-full bg-emerald-400 ring-2 ring-emerald-400/30"></span>
+        <div class="global-map-vibrant-dark-navy__legend-bar">
+          <div class="global-map-vibrant-dark-navy__legend-bar-row">
+            <span class="global-map-vibrant-dark-navy__legend-bar-label">
+              <span class="global-map-vibrant-dark-navy__legend-bar-label-2"></span>
               <span>India (Manufacturing HQ)</span>
             </span>
-            <span class="inline-flex items-center space-x-2">
-              <span class="w-3 h-3 rounded-full bg-rose-500 ring-2 ring-rose-500/30"></span>
+            <span class="global-map-vibrant-dark-navy__legend-bar-label-4">
+              <span class="global-map-vibrant-dark-navy__legend-bar-label-5"></span>
               <span>Export Partner Markets (17)</span>
             </span>
           </div>
-          <span class="text-[11px] font-medium text-sky-300/80 hidden sm:inline">
+          <span class="global-map-vibrant-dark-navy__legend-bar-label-7">
             Hover over any flagged country or pin for details
           </span>
         </div>
 
         <!-- SVG World Map Container -->
-        <div class="relative w-full select-none" @mouseleave="hoveredId = null">
+        <div class="global-map-vibrant-dark-navy__svg-world-map" @mouseleave="hoveredId = null">
           <svg
             :viewBox="`0 0 ${WIDTH} ${HEIGHT}`"
-            class="w-full h-auto block"
+            class="global-map-vibrant-dark-navy__svg-world-map-svg"
             role="img"
             aria-label="Interactive world map showing Prosafe Biologicals headquarters in India and 13 export markets"
           >
@@ -88,7 +88,7 @@
             </defs>
 
             <!-- Subtle Globe Latitude / Network Ellipses -->
-            <g class="pointer-events-none" opacity="0.22">
+            <g class="global-map-vibrant-dark-navy__svg-world-map__subtle-globe-latitude" opacity="0.22">
               <ellipse cx="500" cy="250" rx="465" ry="200" fill="none" stroke="#38bdf8" stroke-width="0.7" stroke-dasharray="3 6" />
               <ellipse cx="500" cy="250" rx="340" ry="145" fill="none" stroke="#38bdf8" stroke-width="0.7" stroke-dasharray="3 6" />
               <line x1="30" y1="250" x2="970" y2="250" stroke="#38bdf8" stroke-width="0.5" stroke-dasharray="2 6" />
@@ -117,14 +117,14 @@
                 :stroke-width="hoveredId === country.id ? 2 : (country.isHQ ? 1.3 : 0.9)"
                 :opacity="hoveredId && hoveredId !== country.id ? 0.72 : 1"
                 :filter="hoveredId === country.id ? 'url(#country-glow)' : undefined"
-                class="cursor-pointer transition-all duration-200"
+                class="global-map-vibrant-dark-navy__svg-world-map__highlighted-export-hq-path"
                 @mouseenter="hoveredId = country.id"
                 @click="toggleCountry(country.id)"
               />
             </g>
 
             <!-- Connecting Export Arcs from India HQ -->
-            <g class="pointer-events-none">
+            <g class="global-map-vibrant-dark-navy__svg-world-map__connecting-export-arcs">
               <path
                 v-for="arc in exportArcs"
                 :key="`arc-${arc.id}`"
@@ -134,7 +134,7 @@
                 :stroke-width="hoveredId === arc.id ? 2.2 : 1.05"
                 :stroke-opacity="hoveredId === arc.id ? 1 : 0.42"
                 stroke-dasharray="4 4"
-                class="export-arc transition-all duration-300"
+                class="global-map-vibrant-dark-navy__svg-world-map__connecting-export-arcs-path export-arc"
               />
             </g>
 
@@ -144,7 +144,7 @@
                 v-for="pin in marketPins"
                 :key="`pin-${pin.id}`"
                 :transform="`translate(${pin.x}, ${pin.y})`"
-                class="cursor-pointer"
+                class="global-map-vibrant-dark-navy__svg-world-map__pinpoint-accurate-location-group"
                 @mouseenter="hoveredId = pin.id"
                 @click="toggleCountry(pin.id)"
               >
@@ -177,29 +177,29 @@
           <Transition name="tooltip-fade">
             <div
               v-if="activePin"
-              class="pointer-events-none absolute z-20 -translate-x-1/2 -translate-y-full"
+              class="global-map-vibrant-dark-navy__svg-world-map__floating-hover-tooltip-box"
               :style="tooltipStyle"
             >
-              <div class="bg-white/95 backdrop-blur-md text-slate-900 rounded-xl px-3.5 py-2 shadow-2xl border border-sky-200 flex items-center space-x-2.5 whitespace-nowrap">
+              <div class="global-map-vibrant-dark-navy__svg-world-map__floating-hover-tooltip-card">
                 <img
                   :src="activePin.flagUrl"
                   :alt="`${activePin.name} flag`"
-                  class="w-6 h-4 rounded-[3px] object-cover border border-slate-200 shrink-0 shadow-xs"
+                  class="global-map-vibrant-dark-navy__svg-world-map__floating-hover-tooltip-img shadow-xs"
                 />
-                <div class="text-left">
-                  <div class="text-xs font-extrabold leading-tight text-slate-900">{{ activePin.name }}</div>
-                  <div class="text-[10px] font-bold" :class="activePin.isHQ ? 'text-emerald-600' : 'text-primary-600'">
+                <div class="global-map-vibrant-dark-navy__svg-world-map__floating-hover-tooltip-box-2">
+                  <div class="global-map-vibrant-dark-navy__svg-world-map__floating-hover-tooltip-box-3">{{ activePin.name }}</div>
+                  <div class="global-map-vibrant-dark-navy__svg-world-map__floating-hover-tooltip-box-4" :class="activePin.isHQ ? 'global-map-vibrant-dark-navy__svg-world-map__floating-hover-tooltip-box-4--m1' : 'global-map-vibrant-dark-navy__svg-world-map__floating-hover-tooltip-box-4--m2'">
                     {{ activePin.subtitle }}
                   </div>
                 </div>
               </div>
-              <div class="w-2.5 h-2.5 bg-white/95 border-r border-b border-sky-200 rotate-45 mx-auto -mt-1.5"></div>
+              <div class="global-map-vibrant-dark-navy__svg-world-map__floating-hover-tooltip-box-5"></div>
             </div>
           </Transition>
         </div>
 
         <!-- Interactive Country Pills Strip -->
-        <div class="relative z-10 mt-5 pt-4 border-t border-white/10 flex flex-wrap items-center justify-center gap-2">
+        <div class="global-map-vibrant-dark-navy__interactive-country-pills">
           <button
             v-for="market in markets"
             :key="`pill-${market.id}`"
@@ -207,18 +207,18 @@
             @mouseenter="hoveredId = market.id"
             @mouseleave="hoveredId = null"
             @click="toggleCountry(market.id)"
-            class="inline-flex items-center space-x-2 px-3 py-1.5 rounded-full text-xs font-semibold border transition-all duration-200"
+            class="global-map-vibrant-dark-navy__interactive-country-pills-btn"
             :class="hoveredId === market.id
               ? (market.isHQ
-                  ? 'bg-emerald-500 text-white border-emerald-400 shadow-lg shadow-emerald-500/30 -translate-y-0.5'
-                  : 'bg-sky-500 text-white border-sky-300 shadow-lg shadow-sky-500/30 -translate-y-0.5')
-              : 'bg-white/10 text-slate-100 border-white/15 hover:bg-white/20 hover:border-sky-300/50'"
+                  ? 'global-map-vibrant-dark-navy__interactive-country-pills-btn--m1'
+                  : 'global-map-vibrant-dark-navy__interactive-country-pills-btn--m2')
+              : 'global-map-vibrant-dark-navy__interactive-country-pills-btn--m3'"
           >
             <img
               :src="market.flagUrl"
               :alt="`${market.name} flag`"
               loading="lazy"
-              class="w-4 h-3 rounded-[2px] object-cover border border-white/20 shrink-0"
+              class="global-map-vibrant-dark-navy__interactive-country-pills-img"
             />
             <span>{{ market.name }}</span>
           </button>
@@ -351,7 +351,377 @@ const tooltipStyle = computed(() => {
 })
 </script>
 
-<style scoped>
+<style lang="scss" scoped>
+.global-map {
+  border-top-width: 1px;
+  border-bottom-width: 1px;
+  border-color: $slate-100;
+  background-color: $white;
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+  @include sm {
+    padding-top: 2.25rem;
+    padding-bottom: 2.25rem;
+  }
+}
+
+.global-map__box {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 80rem;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  @include sm {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+  @include lg {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+.global-map-header {
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 2.5rem;
+  max-width: 42rem;
+  text-align: center;
+  & > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 0.5rem;
+    margin-bottom: 0px;
+  }
+}
+
+.global-map-header-card {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9999px;
+  border-width: 1px;
+  border-color: $blue-100;
+  background-color: $blue-50;
+  padding-left: 0.875rem;
+  padding-right: 0.875rem;
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: $primary-600;
+  & > :not([hidden]) ~ :not([hidden]) {
+    margin-right: 0px;
+    margin-left: 0.5rem;
+  }
+}
+
+.global-map-header-icon {
+  height: 0.875rem;
+  width: 0.875rem;
+}
+
+.global-map-header-title {
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: $slate-900;
+  @include sm {
+    font-size: 1.875rem;
+    line-height: 2.25rem;
+  }
+  @include lg {
+    font-size: 2.25rem;
+    line-height: 2.5rem;
+  }
+}
+
+.global-map-header-text {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: $slate-600;
+  @include sm {
+    font-size: 1rem;
+    line-height: 1.5rem;
+  }
+}
+
+.global-map-vibrant-dark-navy {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  border-width: 1px;
+  border-color: rgba($blue-900, 0.6);
+  background-image: linear-gradient(to bottom right, $slate-900, #0c1e42, $slate-900 );
+  padding: 1rem;
+  box-shadow: 0 25px 50px -12px rgba($blue-950, 0.3);
+  @include sm {
+    padding: 1.75rem;
+  }
+}
+
+.global-map-vibrant-dark-navy__ambient-ocean-radial {
+  pointer-events: none;
+  position: absolute;
+  inset: 0px;
+  background-image: radial-gradient(circle at 68% 48%,rgba($sky-500, 0.18),transparent 55%),radial-gradient(circle at 25% 35%,rgba($blue-600, 0.16),transparent 50%);
+}
+
+.global-map-vibrant-dark-navy__legend-bar {
+  position: relative;
+  z-index: 10;
+  margin-bottom: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-left: 0.25rem;
+  padding-right: 0.25rem;
+}
+
+.global-map-vibrant-dark-navy__legend-bar-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  color: $slate-200;
+}
+
+.global-map-vibrant-dark-navy__legend-bar-label {
+  display: inline-flex;
+  align-items: center;
+  & > :not([hidden]) ~ :not([hidden]) {
+    margin-right: 0px;
+    margin-left: 0.5rem;
+  }
+}
+
+.global-map-vibrant-dark-navy__legend-bar-label-2 {
+  height: 0.75rem;
+  width: 0.75rem;
+  border-radius: 9999px;
+  background-color: $emerald-400;
+  box-shadow: 0 0 0 0px $white, 0 0 0 2px rgba($emerald-400, 0.3);
+}
+
+.global-map-vibrant-dark-navy__legend-bar-label-4 {
+  display: inline-flex;
+  align-items: center;
+  & > :not([hidden]) ~ :not([hidden]) {
+    margin-right: 0px;
+    margin-left: 0.5rem;
+  }
+}
+
+.global-map-vibrant-dark-navy__legend-bar-label-5 {
+  height: 0.75rem;
+  width: 0.75rem;
+  border-radius: 9999px;
+  background-color: $rose-500;
+  box-shadow: 0 0 0 0px $white, 0 0 0 2px rgba($rose-500, 0.3);
+}
+
+.global-map-vibrant-dark-navy__legend-bar-label-7 {
+  display: none;
+  font-size: 11px;
+  font-weight: 500;
+  color: rgba($sky-300, 0.8);
+  @include sm {
+    display: inline;
+  }
+}
+
+.global-map-vibrant-dark-navy__svg-world-map {
+  position: relative;
+  width: 100%;
+  user-select: none;
+}
+
+.global-map-vibrant-dark-navy__svg-world-map-svg {
+  display: block;
+  height: auto;
+  width: 100%;
+}
+
+.global-map-vibrant-dark-navy__svg-world-map__subtle-globe-latitude {
+  pointer-events: none;
+}
+
+.global-map-vibrant-dark-navy__svg-world-map__highlighted-export-hq-path {
+  cursor: pointer;
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 200ms;
+}
+
+.global-map-vibrant-dark-navy__svg-world-map__connecting-export-arcs {
+  pointer-events: none;
+}
+
+.global-map-vibrant-dark-navy__svg-world-map__connecting-export-arcs-path {
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 300ms;
+}
+
+.global-map-vibrant-dark-navy__svg-world-map__pinpoint-accurate-location-group {
+  cursor: pointer;
+}
+
+.global-map-vibrant-dark-navy__svg-world-map__floating-hover-tooltip-box {
+  pointer-events: none;
+  position: absolute;
+  z-index: 20;
+  transform: translate(-50%, -100%);
+}
+
+.global-map-vibrant-dark-navy__svg-world-map__floating-hover-tooltip-card {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  border-radius: 0.75rem;
+  border-width: 1px;
+  border-color: $sky-200;
+  background-color: rgba($white, 0.95);
+  padding-left: 0.875rem;
+  padding-right: 0.875rem;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+  color: $slate-900;
+  box-shadow: 0 25px 50px -12px rgba($black, 0.25);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  & > :not([hidden]) ~ :not([hidden]) {
+    margin-right: 0px;
+    margin-left: 0.625rem;
+  }
+}
+
+.global-map-vibrant-dark-navy__svg-world-map__floating-hover-tooltip-img {
+  height: 1rem;
+  width: 1.5rem;
+  flex-shrink: 0;
+  border-radius: 3px;
+  border-width: 1px;
+  border-color: $slate-200;
+  object-fit: cover;
+}
+
+.global-map-vibrant-dark-navy__svg-world-map__floating-hover-tooltip-box-2 {
+  text-align: left;
+}
+
+.global-map-vibrant-dark-navy__svg-world-map__floating-hover-tooltip-box-3 {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 800;
+  line-height: 1.25;
+  color: $slate-900;
+}
+
+.global-map-vibrant-dark-navy__svg-world-map__floating-hover-tooltip-box-4 {
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.global-map-vibrant-dark-navy__svg-world-map__floating-hover-tooltip-box-4--m1 {
+  color: $emerald-600;
+}
+
+.global-map-vibrant-dark-navy__svg-world-map__floating-hover-tooltip-box-4--m2 {
+  color: $primary-600;
+}
+
+.global-map-vibrant-dark-navy__svg-world-map__floating-hover-tooltip-box-5 {
+  margin-left: auto;
+  margin-right: auto;
+  margin-top: -0.375rem;
+  height: 0.625rem;
+  width: 0.625rem;
+  transform: rotate(45deg);
+  border-right-width: 1px;
+  border-bottom-width: 1px;
+  border-color: $sky-200;
+  background-color: rgba($white, 0.95);
+}
+
+.global-map-vibrant-dark-navy__interactive-country-pills {
+  position: relative;
+  z-index: 10;
+  margin-top: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-top-width: 1px;
+  border-color: rgba($white, 0.1);
+  padding-top: 1rem;
+}
+
+.global-map-vibrant-dark-navy__interactive-country-pills-btn {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9999px;
+  border-width: 1px;
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
+  padding-top: 0.375rem;
+  padding-bottom: 0.375rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 200ms;
+  & > :not([hidden]) ~ :not([hidden]) {
+    margin-right: 0px;
+    margin-left: 0.5rem;
+  }
+}
+
+.global-map-vibrant-dark-navy__interactive-country-pills-btn--m1 {
+  transform: translateY(-0.125rem);
+  border-color: $emerald-400;
+  background-color: $emerald-500;
+  color: $white;
+  box-shadow: 0 10px 15px -3px rgba($emerald-500, 0.3), 0 4px 6px -4px rgba($emerald-500, 0.3);
+}
+
+.global-map-vibrant-dark-navy__interactive-country-pills-btn--m2 {
+  transform: translateY(-0.125rem);
+  border-color: $sky-300;
+  background-color: $sky-500;
+  color: $white;
+  box-shadow: 0 10px 15px -3px rgba($sky-500, 0.3), 0 4px 6px -4px rgba($sky-500, 0.3);
+}
+
+.global-map-vibrant-dark-navy__interactive-country-pills-btn--m3 {
+  border-color: rgba($white, 0.15);
+  background-color: rgba($white, 0.1);
+  color: $slate-100;
+  &:hover {
+    border-color: rgba($sky-300, 0.5);
+    background-color: rgba($white, 0.2);
+  }
+}
+
+.global-map-vibrant-dark-navy__interactive-country-pills-img {
+  height: 0.75rem;
+  width: 1rem;
+  flex-shrink: 0;
+  border-radius: 2px;
+  border-width: 1px;
+  border-color: rgba($white, 0.2);
+  object-fit: cover;
+}
+
+// ---- component-specific styles (pre-existing) ----
 .tooltip-fade-enter-active,
 .tooltip-fade-leave-active {
   transition: opacity 0.18s ease, transform 0.18s ease;

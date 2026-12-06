@@ -14,7 +14,7 @@ export const productCategories = [
     label: 'Gut & Digestive Health',
     tags: ['Gut Health', 'Oral Rehydration'],
     image: '/categories/gut-digestive.jpg',
-    fallback: 'from-teal-700 to-emerald-500',
+    fallback: 'fallback--gut',
     description:
       'Clinically studied probiotics that restore gut flora, relieve diarrhoea, bloating and indigestion, and aid recovery after antibiotics.'
   },
@@ -24,7 +24,7 @@ export const productCategories = [
     label: 'Immunity & General Wellness',
     tags: ['Immunity', 'Wellness'],
     image: '/categories/immunity-wellness.jpg',
-    fallback: 'from-amber-600 to-yellow-400',
+    fallback: 'fallback--immunity',
     description:
       'Daily probiotic and nutraceutical support for natural immune defence and everyday vitality.'
   },
@@ -34,7 +34,7 @@ export const productCategories = [
     label: "Women's & Children's Health",
     tags: ["Women's Health", 'Children'],
     image: '/categories/women-children.jpg',
-    fallback: 'from-pink-600 to-rose-400',
+    fallback: 'fallback--women-children',
     description:
       'Gentle, age-appropriate formulations for women, infants and growing children.'
   },
@@ -44,7 +44,7 @@ export const productCategories = [
     label: 'Cardiovascular Health',
     tags: ['Cardiovascular'],
     image: '/categories/cardiovascular.jpg',
-    fallback: 'from-red-700 to-rose-500',
+    fallback: 'fallback--cardiovascular',
     description:
       'Probiotic and nutritional support for healthy cholesterol levels and heart function.'
   },
@@ -54,7 +54,7 @@ export const productCategories = [
     label: 'Bone & Joint Health',
     tags: ['Bone'],
     image: '/categories/bone-joint.jpg',
-    fallback: 'from-slate-600 to-sky-500',
+    fallback: 'fallback--bone-joint',
     description:
       'Formulations that support calcium absorption, bone density and joint mobility.'
   },
@@ -64,7 +64,7 @@ export const productCategories = [
     label: 'Metabolic & Weight Management',
     tags: ['Diabetes', 'Obesity'],
     image: '/categories/metabolic-weight.jpg',
-    fallback: 'from-lime-700 to-green-500',
+    fallback: 'fallback--metabolic',
     description:
       'Targeted strains that support healthy blood sugar, metabolism and weight management.'
   },
@@ -74,7 +74,7 @@ export const productCategories = [
     label: 'Brain & Cognitive Health',
     tags: ['Cognitive'],
     image: '/categories/brain-cognitive.jpg',
-    fallback: 'from-indigo-700 to-violet-500',
+    fallback: 'fallback--cognitive',
     description:
       'Gut–brain axis support for focus, memory, mood and stress balance.'
   },
@@ -84,7 +84,7 @@ export const productCategories = [
     label: 'Sports Nutrition & Performance',
     tags: ['Sports'],
     image: '/categories/sports-nutrition.jpg',
-    fallback: 'from-orange-600 to-amber-500',
+    fallback: 'fallback--sports',
     description:
       'Probiotic nutrition for endurance, nutrient absorption and faster recovery in active lifestyles.'
   },
@@ -94,7 +94,7 @@ export const productCategories = [
     label: 'Renal Health',
     tags: ['Renal'],
     image: '/categories/renal-health.jpg',
-    fallback: 'from-cyan-700 to-blue-500',
+    fallback: 'fallback--renal',
     description:
       'Specialised probiotics that help metabolise nitrogenous waste and support kidney health.'
   },
@@ -104,7 +104,7 @@ export const productCategories = [
     label: 'Oral Health, Hydration & Recovery',
     tags: ['Oral Health', 'Oral Hydration', 'Hangover'],
     image: '/categories/recovery-hydration.jpg',
-    fallback: 'from-sky-600 to-cyan-400',
+    fallback: 'fallback--recovery',
     description:
       'Oral microbiome probiotics, oral rehydration energy powders, and hangover recovery formulations to restore balance fast.'
   }

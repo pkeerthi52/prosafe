@@ -1,117 +1,135 @@
+export const galleryCategories = ['Manufacturing Plant', 'QC', 'R&D']
+
 export const galleryItems = [
+  // Manufacturing Plant
   {
     id: 1,
-    title: 'Industrial Fermentation Reactor 1',
+    title: 'BFS Machine',
     category: 'Manufacturing Plant',
-    image: '/gallery/fermenter1.png',
-    description: 'Precision automated bioreactor for optimal probiotic strain propagation.'
+    image: '/gallery/prosafe/bfs-machine.jpg'
   },
   {
     id: 2,
-    title: 'Industrial Fermentation Reactor 2',
+    title: 'Syrup Manufacturing',
     category: 'Manufacturing Plant',
-    image: '/gallery/fermenter2.png',
-    description: 'Continuous sterile fermentation line with computerized dissolved oxygen and pH controls.'
+    image: '/gallery/prosafe/syrup-manufacturing.jpg'
   },
   {
     id: 3,
-    title: 'Blow-Fill-Seal (BFS) Machine 1',
-    category: 'Equipments',
-    image: '/gallery/bfs machine1.png',
-    description: 'Sterile Blow-Fill-Seal automated machine forming, filling, and sealing oral suspension vials in a single operation.'
+    title: 'Syrup Complete Line',
+    category: 'Manufacturing Plant',
+    image: '/gallery/prosafe/syrup-complete-line.jpg'
   },
   {
     id: 4,
-    title: 'Blow-Fill-Seal (BFS) Machine 2',
-    category: 'Equipments',
-    image: '/gallery/bfs machine2.png',
-    description: 'High-speed aseptic packaging unit ensuring zero contamination and tamper resistance.'
+    title: 'Octagonal Blender',
+    category: 'Manufacturing Plant',
+    image: '/gallery/prosafe/octagonal-blender.jpg'
   },
   {
     id: 5,
-    title: 'Microbiology Bio Safety Cabinet 1',
-    category: 'R & D',
-    image: '/gallery/bio safety cabinet1.png',
-    description: 'Class II Type A2 Biosafety Cabinet providing HEPA filtered sterile workspace for pure culture handling.'
+    title: 'Capsule Automated Filling Machine',
+    category: 'Manufacturing Plant',
+    image: '/gallery/prosafe/capsule-automated-filling-machine.jpg'
   },
   {
     id: 6,
-    title: 'Microbiology Bio Safety Cabinet 2',
-    category: 'R & D',
-    image: '/gallery/bio safety cabinet2.png',
-    description: 'Clean zone isolation bench dedicated to pure strain inoculations and sub-culturing.'
+    title: 'Dry Powder Filling Machine',
+    category: 'Manufacturing Plant',
+    image: '/gallery/prosafe/dry-powder-filling-machine.jpg'
   },
   {
     id: 7,
-    title: 'High-Efficiency Spray Dryer 1',
+    title: 'Sachet Machine',
     category: 'Manufacturing Plant',
-    image: '/gallery/spray dryer1.png',
-    description: 'Gentle temperature spray drying unit preserving bacterial spore viability during powder formulation.'
+    image: '/gallery/prosafe/sachet-machine.jpg'
   },
   {
     id: 8,
-    title: 'High-Efficiency Spray Dryer 2',
+    title: 'Tablet Compression Machine',
     category: 'Manufacturing Plant',
-    image: '/gallery/spray dryer2.png',
-    description: 'Industrial spray drying chamber with sanitary dust collection and cyclone separators.'
+    image: '/gallery/prosafe/tablet-compression-machine.jpg'
   },
   {
     id: 9,
-    title: 'Continuous High-Speed Centrifuge 1',
-    category: 'Equipments',
-    image: '/gallery/continuous centifuge1.png',
-    description: 'High-speed tubular continuous centrifuge for effective cell biomass separation and harvesting.'
+    title: 'Alu-Alu Machine',
+    category: 'Manufacturing Plant',
+    image: '/gallery/prosafe/alu-alu-machine.jpg'
   },
   {
     id: 10,
-    title: 'Continuous High-Speed Centrifuge 2',
-    category: 'Equipments',
-    image: '/gallery/continuous centifuge2.png',
-    description: 'Sanitary disc-stack centrifuge optimizing cell concentrate recovery.'
+    title: '48 Tray Dryer',
+    category: 'Manufacturing Plant',
+    image: '/gallery/prosafe/48-tray-dryer.jpg'
   },
   {
     id: 11,
-    title: 'Digital B.O.D Incubator 1',
-    category: 'R & D',
-    image: '/gallery/bod incubator1.png',
-    description: 'Microprocessor-controlled environmental chamber for bacterial incubation and microbial limit testing.'
+    title: 'Mass Mixer',
+    category: 'Manufacturing Plant',
+    image: '/gallery/prosafe/mass-mixer.jpg'
   },
   {
     id: 12,
-    title: 'Digital B.O.D Incubator 2',
-    category: 'R & D',
-    image: '/gallery/bod incubator2.png',
-    description: 'Constant temperature incubation unit for microbial quality control and shelf life evaluation.'
+    title: 'Coating Machine',
+    category: 'Manufacturing Plant',
+    image: '/gallery/prosafe/coating-machine.jpg'
   },
   {
     id: 13,
-    title: 'ICH Stability Chamber 1',
-    category: 'R & D',
-    image: '/gallery/stability chamber1.png',
-    description: 'Zone IVb accelerated stability testing chamber with continuous RH and temperature monitoring.'
+    title: 'Automated Syrup Filling Machine',
+    category: 'Manufacturing Plant',
+    image: '/gallery/prosafe/automated-syrup-filling-machine.jpg'
   },
   {
     id: 14,
-    title: 'ICH Stability Chamber 2',
-    category: 'R & D',
-    image: '/gallery/stability chamber2.png',
-    description: 'Multi-tiered stability testing room for long-term product shelf-life validation.'
+    title: 'Dispensing Booth',
+    category: 'Manufacturing Plant',
+    image: '/gallery/prosafe/dispensing-booth.jpg'
   },
   {
     id: 15,
-    title: 'High-Pressure Horizontal Autoclave 1',
-    category: 'Equipments',
-    image: '/gallery/autoclave1.png',
-    description: 'Heavy-duty automatic steam sterilizer for media prep and equipment depyrogenation.'
+    title: 'Sampling Booth',
+    category: 'Manufacturing Plant',
+    image: '/gallery/prosafe/sampling-booth.jpg'
   },
+
+  // QC
   {
     id: 16,
-    title: 'High-Pressure Horizontal Autoclave 2',
-    category: 'Equipments',
-    image: '/gallery/autoclave2.png',
-    description: 'Digital PLC-controlled autoclave maintaining validated sterilization cycles.'
+    title: 'Microbial Colony Counter',
+    category: 'QC',
+    image: '/gallery/prosafe/qc-colony-counter.jpg'
+  },
+  {
+    id: 17,
+    title: 'pH & Analytical Calibration',
+    category: 'QC',
+    image: '/gallery/prosafe/qc-ph-calibration.jpg'
+  },
+  {
+    id: 18,
+    title: 'Volumetric Titration Analysis',
+    category: 'QC',
+    image: '/gallery/prosafe/qc-titration-analysis.jpg'
+  },
+  {
+    id: 19,
+    title: 'Centrifuge Operation',
+    category: 'QC',
+    image: '/gallery/prosafe/qc-centrifuge.jpg'
+  },
+
+  // R&D
+  {
+    id: 20,
+    title: 'Formulation & Sample Preparation',
+    category: 'R&D',
+    image: '/gallery/prosafe/rd-formulation-lab.jpg'
+  },
+  {
+    id: 21,
+    title: 'Biosafety Cabinet',
+    category: 'R&D',
+    image: '/gallery/prosafe/rd-biosafety-cabinet.jpg'
   }
 ]
-
-export const galleryCategories = ['All', 'Manufacturing Plant', 'Equipments', 'R & D']
-

@@ -1,43 +1,43 @@
 <template>
   <div>
     <!-- Page Header -->
-    <div class="bg-gradient-to-r from-slate-900 via-primary-900 to-slate-900 text-white py-14">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex items-center space-x-2 text-xs text-blue-300 font-semibold mb-2 uppercase tracking-wider">
-          <router-link to="/" class="hover:text-white transition">Home</router-link>
+    <div class="contact-page-header">
+      <div class="contact-page-header-box">
+        <div class="contact-page-header-row">
+          <router-link to="/" class="contact-page-header-link">Home</router-link>
           <span>/</span>
-          <span class="text-white">Contact</span>
+          <span class="contact-page-header-label-2">Contact</span>
         </div>
-        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight">Get in Touch With Us</h1>
-        <p class="text-slate-300 mt-2 max-w-2xl text-base">
+        <h1 class="contact-page-header-title">Get in Touch With Us</h1>
+        <p class="contact-page-header-text">
           Our team is here to assist you with contract manufacturing inquiries, sample requests, and regulatory documentation.
         </p>
       </div>
     </div>
 
     <!-- Contact & Form Section -->
-    <section class="py-20 bg-slate-50">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+    <section class="contact-contact-form">
+      <div class="contact-contact-form-box">
+        <div class="contact-contact-form-grid">
           <!-- Left: Contact Details -->
-          <div class="lg:col-span-5 space-y-8">
+          <div class="contact-contact-form__left">
             <div>
-              <span class="text-xs font-bold uppercase tracking-wider text-primary-600">Prosafe Biologicals LLP</span>
-              <h2 class="text-3xl font-extrabold text-slate-900 mt-1">We'd Love to Hear From You</h2>
-              <p class="text-slate-600 text-sm mt-3 leading-relaxed">
+              <span class="contact-contact-form__left-label">Prosafe Biologicals LLP</span>
+              <h2 class="contact-contact-form__left-title">We'd Love to Hear From You</h2>
+              <p class="contact-contact-form__left-text">
                 Whether you require third-party manufacturing, private label quotes, or custom spore formulation trials, our experts respond to all corporate inquiries within 24 business hours.
               </p>
             </div>
 
-            <div class="space-y-6">
+            <div class="contact-contact-form__left-box-2">
               <!-- Item 1: Plant Address -->
-              <div class="flex items-start space-x-4 bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
-                <div class="w-12 h-12 rounded-xl bg-blue-50 text-primary-600 flex items-center justify-center shrink-0">
-                  <MapPin class="w-6 h-6" />
+              <div class="contact-contact-form__left__item-1 shadow-xs">
+                <div class="contact-contact-form__left__item-1-row">
+                  <MapPin class="contact-contact-form__left__item-1-icon" />
                 </div>
                 <div>
-                  <h4 class="font-bold text-slate-900 text-sm">Manufacturing Plant & Corporate Office</h4>
-                  <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                  <h4 class="contact-contact-form__left__item-1-title">Manufacturing Plant & Corporate Office</h4>
+                  <p class="contact-contact-form__left__item-1-text">
                     Sy. No.: 237/EE/1, Mallepalle (V), G.P Kondapur (M),<br />
                     Sangareddy District, Telangana - 502295, India.
                   </p>
@@ -45,113 +45,125 @@
               </div>
 
               <!-- Item 2: Phone -->
-              <div class="flex items-start space-x-4 bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
-                <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
-                  <Phone class="w-6 h-6" />
+              <div class="contact-contact-form__left__item-2 shadow-xs">
+                <div class="contact-contact-form__left__item-2-row">
+                  <Phone class="contact-contact-form__left__item-2-icon" />
                 </div>
                 <div>
-                  <h4 class="font-bold text-slate-900 text-sm">Direct Phone & WhatsApp</h4>
-                  <p class="text-xs text-slate-600 mt-1">
-                    Call: <a href="tel:+918184855888" class="font-bold text-primary-600 hover:underline">+91 818 485 5888</a>
+                  <h4 class="contact-contact-form__left__item-2-title">Direct Phone & WhatsApp</h4>
+                  <p class="contact-contact-form__left__item-2-text">
+                    Call: <a href="tel:+918184855888" class="contact-contact-form__left__item-2-link">+91 818 485 5888</a>
                   </p>
-                  <p class="text-[11px] text-slate-400 mt-0.5">Monday to Saturday: 9:00 AM - 6:00 PM IST</p>
+                  <p class="contact-contact-form__left__item-2-text-2">Monday to Saturday: 9:00 AM - 6:00 PM IST</p>
                 </div>
               </div>
 
               <!-- Item 3: Email -->
-              <div class="flex items-start space-x-4 bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
-                <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
-                  <Mail class="w-6 h-6" />
+              <div class="contact-contact-form__left__item-3 shadow-xs">
+                <div class="contact-contact-form__left__item-3-row">
+                  <Mail class="contact-contact-form__left__item-3-icon" />
                 </div>
                 <div>
-                  <h4 class="font-bold text-slate-900 text-sm">Email Inquiries</h4>
-                  <p class="text-xs text-slate-600 mt-1">
-                    General: <a href="mailto:info@prosafebiologicals.com" class="font-bold text-primary-600 hover:underline">info@prosafebiologicals.com</a>
+                  <h4 class="contact-contact-form__left__item-3-title">Email Inquiries</h4>
+                  <p class="contact-contact-form__left__item-3-text">
+                    General: <a href="mailto:info@prosafebiologicals.com" class="contact-contact-form__left__item-3-link">info@prosafebiologicals.com</a>
                   </p>
                 </div>
               </div>
             </div>
 
             <!-- Global Export Notice -->
-            <div class="p-5 bg-gradient-to-r from-blue-900 to-indigo-900 text-white rounded-2xl shadow-md">
-              <h4 class="text-sm font-bold flex items-center space-x-2">
-                <Globe class="w-4 h-4 text-blue-300" />
+            <div class="contact-contact-form__left__global-export-notice">
+              <h4 class="contact-contact-form__left__global-export-notice-title">
+                <Globe class="contact-contact-form__left__global-export-notice-icon" />
                 <span>International Regulatory Support</span>
               </h4>
-              <p class="text-xs text-blue-200 mt-1.5 leading-relaxed">
+              <p class="contact-contact-form__left__global-export-notice-text">
                 Export dossiers available in CTD/ACTD format for partners across the US, Southeast Asia, CIS, and Middle East.
               </p>
             </div>
           </div>
 
           <!-- Right: Interactive Inquiry Form -->
-          <div class="lg:col-span-7">
-            <div class="bg-white p-8 sm:p-10 rounded-3xl border border-slate-200 shadow-sm">
-              <div class="mb-6">
-                <h3 class="text-2xl font-extrabold text-slate-900">Request a Formulation Quote</h3>
-                <p class="text-xs text-slate-500 mt-1">Fill out the details below and our technical director will get in touch.</p>
+          <div class="contact-contact-form__right">
+            <div class="contact-contact-form__right-card">
+              <div class="contact-contact-form__right-box">
+                <h3 class="contact-contact-form__right-title">Request a Formulation Quote</h3>
+                <p class="contact-contact-form__right-text">Fill out the details below and our technical director will get in touch.</p>
               </div>
 
               <!-- Success Alert -->
-              <div v-if="submitted" class="mb-6 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm flex items-start space-x-3">
-                <CheckCircle2 class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
+              <div v-if="submitted" class="contact-contact-form__right__success-alert">
+                <CheckCircle2 class="contact-contact-form__right__success-alert-icon" />
                 <div>
-                  <p class="font-bold">Thank you for contacting Prosafe Biologicals!</p>
-                  <p class="text-xs mt-0.5">Your inquiry has been logged. Our representative will follow up via email or phone shortly.</p>
+                  <p class="contact-contact-form__right__success-alert-text">Thank you for contacting Prosafe Biologicals!</p>
+                  <p class="contact-contact-form__right__success-alert-text-2">Your inquiry has been logged. Our representative will follow up via email or phone shortly.</p>
                 </div>
               </div>
 
-              <form v-else @submit.prevent="handleSubmit" class="space-y-4">
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <form v-else novalidate @submit.prevent="handleSubmit" class="contact-contact-form__right-form">
+                <div class="contact-contact-form__right-grid">
                   <div>
-                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Your Name *</label>
+                    <label class="contact-contact-form__right-label">Your Name <span class="required-asterisk">*</span></label>
                     <input
                       type="text"
                       v-model="form.name"
                       required
                       placeholder="e.g. Dr. Ramesh Kumar"
-                      class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-primary-600 text-sm"
+                      class="contact-contact-form__right-field"
+                      :class="{ 'input-invalid': errors.name }"
+                      :aria-invalid="Boolean(errors.name)"
+                      @input="clearError('name')"
                     />
+                    <p v-if="errors.name" class="field-error">{{ errors.name }}</p>
                   </div>
                   <div>
-                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Work Email *</label>
+                    <label class="contact-contact-form__right-label-2">Work Email <span class="required-asterisk">*</span></label>
                     <input
                       type="email"
                       v-model="form.email"
                       required
                       placeholder="name@company.com"
-                      class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-primary-600 text-sm"
+                      class="contact-contact-form__right-field-2"
+                      :class="{ 'input-invalid': errors.email }"
+                      :aria-invalid="Boolean(errors.email)"
+                      @input="clearError('email')"
                     />
+                    <p v-if="errors.email" class="field-error">{{ errors.email }}</p>
                   </div>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="contact-contact-form__right-grid-2">
                   <div>
-                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Phone / WhatsApp Number *</label>
+                    <label class="contact-contact-form__right-label-3">Phone / WhatsApp Number <span class="required-asterisk">*</span></label>
                     <input
                       type="tel"
                       v-model="form.phone"
                       required
                       placeholder="+91 98765 43210"
-                      class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-primary-600 text-sm"
+                      class="contact-contact-form__right-field-3"
+                      :class="{ 'input-invalid': errors.phone }"
+                      :aria-invalid="Boolean(errors.phone)"
+                      @input="clearError('phone')"
                     />
+                    <p v-if="errors.phone" class="field-error">{{ errors.phone }}</p>
                   </div>
                   <div>
-                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Company / Organization</label>
+                    <label class="contact-contact-form__right-label-4">Company / Organization</label>
                     <input
                       type="text"
                       v-model="form.company"
                       placeholder="Pharma / Nutraceutical Brand"
-                      class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-primary-600 text-sm"
+                      class="contact-contact-form__right-field-4"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Service / Division of Interest</label>
+                  <label class="contact-contact-form__right-label-5">Service / Division of Interest</label>
                   <select
                     v-model="form.interest"
-                    class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-primary-600 text-sm bg-white"
+                    class="contact-contact-form__right-field-5"
                   >
                     <option value="Contract Manufacturing">Contract / Third Party Manufacturing</option>
                     <option value="Private Labelling">Private Labelling & OEM</option>
@@ -165,25 +177,24 @@
                 </div>
 
                 <div>
-                  <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Detailed Requirements / Message</label>
+                  <label class="contact-contact-form__right-label-6">Detailed Requirements / Message</label>
                   <textarea
                     rows="4"
                     v-model="form.message"
-                    required
                     placeholder="Specify batch size, format (BFS liquid, capsule, powder sachet), target CFU potency, and packaging preferences..."
-                    class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-primary-600 text-sm"
+                    class="contact-contact-form__right-field-6"
                   ></textarea>
                 </div>
 
-                <div class="pt-2">
+                <div class="contact-contact-form__right-box-8">
                   <button
                     type="submit"
                     :disabled="isSubmitting"
-                    class="w-full py-3.5 px-6 rounded-xl bg-primary-600 hover:bg-primary-700 text-white font-bold text-sm shadow-md transition disabled:opacity-50 flex items-center justify-center space-x-2"
+                    class="contact-contact-form__right-btn"
                   >
                     <span v-if="!isSubmitting">Submit Inquiry</span>
                     <span v-else>Processing Request...</span>
-                    <ArrowRight v-if="!isSubmitting" class="w-4 h-4" />
+                    <ArrowRight v-if="!isSubmitting" class="contact-contact-form__right-icon" />
                   </button>
                 </div>
               </form>
@@ -217,8 +228,46 @@ const form = ref({
 
 const isSubmitting = ref(false)
 const submitted = ref(false)
+const errors = ref({
+  name: '',
+  email: '',
+  phone: ''
+})
+
+const clearError = (field) => {
+  if (errors.value[field]) {
+    errors.value[field] = ''
+  }
+}
+
+const validateForm = () => {
+  const nextErrors = { name: '', email: '', phone: '' }
+  const nameVal = form.value.name.trim()
+  const emailVal = form.value.email.trim()
+  const phoneVal = form.value.phone.trim()
+
+  if (!nameVal) {
+    nextErrors.name = 'This field is required.'
+  }
+
+  if (!emailVal) {
+    nextErrors.email = 'This field is required.'
+  } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+    nextErrors.email = 'Please enter a valid work email address.'
+  }
+
+  if (!phoneVal) {
+    nextErrors.phone = 'This field is required.'
+  } else if (phoneVal.replace(/\D/g, '').length < 7) {
+    nextErrors.phone = 'Please enter a valid phone or WhatsApp number.'
+  }
+
+  errors.value = nextErrors
+  return !nextErrors.name && !nextErrors.email && !nextErrors.phone
+}
 
 const handleSubmit = () => {
+  if (!validateForm()) return
   isSubmitting.value = true
   setTimeout(() => {
     isSubmitting.value = false
@@ -227,3 +276,668 @@ const handleSubmit = () => {
 }
 </script>
 
+<style lang="scss" scoped>
+.contact-page-header {
+  background-color: $primary-600;
+  background-image: $brand-header-bg;
+  padding-top: 1.75rem;
+  padding-bottom: 1.75rem;
+  color: $white;
+}
+
+.contact-page-header-box {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 80rem;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  @include sm {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+  @include lg {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+.contact-page-header-row {
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: $sky-200;
+  & > :not([hidden]) ~ :not([hidden]) {
+    margin-right: 0px;
+    margin-left: 0.5rem;
+  }
+}
+
+.contact-page-header-link {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+  &:hover {
+    color: $white;
+  }
+}
+
+.contact-page-header-label-2 {
+  color: $white;
+}
+
+.contact-page-header-title {
+  font-size: 1.875rem;
+  line-height: 2.25rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  @include sm {
+    font-size: 3rem;
+    line-height: 1;
+  }
+}
+
+.contact-page-header-text {
+  margin-top: 0.5rem;
+  max-width: 42rem;
+  font-size: 1rem;
+  line-height: 1.5rem;
+  color: rgba($white, 0.86);
+}
+
+.contact-contact-form {
+  background-color: $slate-50;
+  padding-top: 2.25rem;
+  padding-bottom: 2.25rem;
+}
+
+.contact-contact-form-box {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 80rem;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  @include sm {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+  @include lg {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+.contact-contact-form-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 3rem;
+  @include lg {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+}
+
+.contact-contact-form__left {
+  & > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 2rem;
+    margin-bottom: 0px;
+  }
+  @include lg {
+    grid-column: span 5 / span 5;
+  }
+}
+
+.contact-contact-form__left-label {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: $primary-600;
+}
+
+.contact-contact-form__left-title {
+  margin-top: 0.25rem;
+  font-size: 1.875rem;
+  line-height: 2.25rem;
+  font-weight: 800;
+  color: $slate-900;
+}
+
+.contact-contact-form__left-text {
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  line-height: 1.625;
+  color: $slate-600;
+}
+
+.contact-contact-form__left-box-2 {
+  & > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 1.5rem;
+    margin-bottom: 0px;
+  }
+}
+
+.contact-contact-form__left__item-1 {
+  display: flex;
+  align-items: flex-start;
+  border-radius: 1rem;
+  border-width: 1px;
+  border-color: $slate-200;
+  background-color: $white;
+  padding: 1.25rem;
+  & > :not([hidden]) ~ :not([hidden]) {
+    margin-right: 0px;
+    margin-left: 1rem;
+  }
+}
+
+.contact-contact-form__left__item-1-row {
+  display: flex;
+  height: 3rem;
+  width: 3rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.75rem;
+  background-color: $blue-50;
+  color: $primary-600;
+}
+
+.contact-contact-form__left__item-1-icon {
+  height: 1.5rem;
+  width: 1.5rem;
+}
+
+.contact-contact-form__left__item-1-title {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 700;
+  color: $slate-900;
+}
+
+.contact-contact-form__left__item-1-text {
+  margin-top: 0.25rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  line-height: 1.625;
+  color: $slate-600;
+}
+
+.contact-contact-form__left__item-2 {
+  display: flex;
+  align-items: flex-start;
+  border-radius: 1rem;
+  border-width: 1px;
+  border-color: $slate-200;
+  background-color: $white;
+  padding: 1.25rem;
+  & > :not([hidden]) ~ :not([hidden]) {
+    margin-right: 0px;
+    margin-left: 1rem;
+  }
+}
+
+.contact-contact-form__left__item-2-row {
+  display: flex;
+  height: 3rem;
+  width: 3rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.75rem;
+  background-color: $emerald-50;
+  color: $emerald-600;
+}
+
+.contact-contact-form__left__item-2-icon {
+  height: 1.5rem;
+  width: 1.5rem;
+}
+
+.contact-contact-form__left__item-2-title {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 700;
+  color: $slate-900;
+}
+
+.contact-contact-form__left__item-2-text {
+  margin-top: 0.25rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: $slate-600;
+}
+
+.contact-contact-form__left__item-2-link {
+  font-weight: 700;
+  color: $primary-600;
+  &:hover {
+    text-decoration-line: underline;
+  }
+}
+
+.contact-contact-form__left__item-2-text-2 {
+  margin-top: 0.125rem;
+  font-size: 11px;
+  color: $slate-400;
+}
+
+.contact-contact-form__left__item-3 {
+  display: flex;
+  align-items: flex-start;
+  border-radius: 1rem;
+  border-width: 1px;
+  border-color: $slate-200;
+  background-color: $white;
+  padding: 1.25rem;
+  & > :not([hidden]) ~ :not([hidden]) {
+    margin-right: 0px;
+    margin-left: 1rem;
+  }
+}
+
+.contact-contact-form__left__item-3-row {
+  display: flex;
+  height: 3rem;
+  width: 3rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.75rem;
+  background-color: $indigo-50;
+  color: $indigo-600;
+}
+
+.contact-contact-form__left__item-3-icon {
+  height: 1.5rem;
+  width: 1.5rem;
+}
+
+.contact-contact-form__left__item-3-title {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 700;
+  color: $slate-900;
+}
+
+.contact-contact-form__left__item-3-text {
+  margin-top: 0.25rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: $slate-600;
+}
+
+.contact-contact-form__left__item-3-link {
+  font-weight: 700;
+  color: $primary-600;
+  &:hover {
+    text-decoration-line: underline;
+  }
+}
+
+.contact-contact-form__left__global-export-notice {
+  border-radius: 1rem;
+  background-image: linear-gradient(to right, $blue-900, $indigo-900 );
+  padding: 1.25rem;
+  color: $white;
+  box-shadow: 0 4px 6px -1px rgba($black, 0.1), 0 2px 4px -2px rgba($black, 0.1);
+}
+
+.contact-contact-form__left__global-export-notice-title {
+  display: flex;
+  align-items: center;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 700;
+  & > :not([hidden]) ~ :not([hidden]) {
+    margin-right: 0px;
+    margin-left: 0.5rem;
+  }
+}
+
+.contact-contact-form__left__global-export-notice-icon {
+  height: 1rem;
+  width: 1rem;
+  color: $blue-300;
+}
+
+.contact-contact-form__left__global-export-notice-text {
+  margin-top: 0.375rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  line-height: 1.625;
+  color: $blue-200;
+}
+
+.contact-contact-form__right {
+  @include lg {
+    grid-column: span 7 / span 7;
+  }
+}
+
+.contact-contact-form__right-card {
+  border-radius: 1.5rem;
+  border-width: 1px;
+  border-color: $slate-200;
+  background-color: $white;
+  padding: 2rem;
+  box-shadow: 0 1px 2px 0 rgba($black, 0.05);
+  @include sm {
+    padding: 2.5rem;
+  }
+}
+
+.contact-contact-form__right-box {
+  margin-bottom: 1.5rem;
+}
+
+.contact-contact-form__right-title {
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 800;
+  color: $slate-900;
+}
+
+.contact-contact-form__right-text {
+  margin-top: 0.25rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: $slate-500;
+}
+
+.contact-contact-form__right__success-alert {
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: flex-start;
+  border-radius: 0.75rem;
+  border-width: 1px;
+  border-color: $emerald-200;
+  background-color: $emerald-50;
+  padding: 1rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: $emerald-800;
+  & > :not([hidden]) ~ :not([hidden]) {
+    margin-right: 0px;
+    margin-left: 0.75rem;
+  }
+}
+
+.contact-contact-form__right__success-alert-icon {
+  margin-top: 0.125rem;
+  height: 1.25rem;
+  width: 1.25rem;
+  flex-shrink: 0;
+  color: $emerald-600;
+}
+
+.contact-contact-form__right__success-alert-text {
+  font-weight: 700;
+}
+
+.contact-contact-form__right__success-alert-text-2 {
+  margin-top: 0.125rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+.contact-contact-form__right-form {
+  & > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 1rem;
+    margin-bottom: 0px;
+  }
+}
+
+.contact-contact-form__right-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 1rem;
+  @include sm {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.contact-contact-form__right-label {
+  margin-bottom: 0.25rem;
+  display: block;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: $slate-700;
+}
+
+.contact-contact-form__right-field {
+  width: 100%;
+  border-radius: 0.75rem;
+  border-width: 1px;
+  border-color: $slate-200;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  padding-top: 0.625rem;
+  padding-bottom: 0.625rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  &:focus {
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 0px $white, 0 0 0 2px $primary-600;
+  }
+}
+
+.contact-contact-form__right-label-2 {
+  margin-bottom: 0.25rem;
+  display: block;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: $slate-700;
+}
+
+.contact-contact-form__right-field-2 {
+  width: 100%;
+  border-radius: 0.75rem;
+  border-width: 1px;
+  border-color: $slate-200;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  padding-top: 0.625rem;
+  padding-bottom: 0.625rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  &:focus {
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 0px $white, 0 0 0 2px $primary-600;
+  }
+}
+
+.contact-contact-form__right-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 1rem;
+  @include sm {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.contact-contact-form__right-label-3 {
+  margin-bottom: 0.25rem;
+  display: block;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: $slate-700;
+}
+
+.contact-contact-form__right-field-3 {
+  width: 100%;
+  border-radius: 0.75rem;
+  border-width: 1px;
+  border-color: $slate-200;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  padding-top: 0.625rem;
+  padding-bottom: 0.625rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  &:focus {
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 0px $white, 0 0 0 2px $primary-600;
+  }
+}
+
+.contact-contact-form__right-label-4 {
+  margin-bottom: 0.25rem;
+  display: block;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: $slate-700;
+}
+
+.contact-contact-form__right-field-4 {
+  width: 100%;
+  border-radius: 0.75rem;
+  border-width: 1px;
+  border-color: $slate-200;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  padding-top: 0.625rem;
+  padding-bottom: 0.625rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  &:focus {
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 0px $white, 0 0 0 2px $primary-600;
+  }
+}
+
+.contact-contact-form__right-label-5 {
+  margin-bottom: 0.25rem;
+  display: block;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: $slate-700;
+}
+
+.contact-contact-form__right-field-5 {
+  width: 100%;
+  border-radius: 0.75rem;
+  border-width: 1px;
+  border-color: $slate-200;
+  background-color: $white;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  padding-top: 0.625rem;
+  padding-bottom: 0.625rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  &:focus {
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 0px $white, 0 0 0 2px $primary-600;
+  }
+}
+
+.contact-contact-form__right-label-6 {
+  margin-bottom: 0.25rem;
+  display: block;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: $slate-700;
+}
+
+.contact-contact-form__right-field-6 {
+  width: 100%;
+  border-radius: 0.75rem;
+  border-width: 1px;
+  border-color: $slate-200;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  padding-top: 0.625rem;
+  padding-bottom: 0.625rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  &:focus {
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 0px $white, 0 0 0 2px $primary-600;
+  }
+}
+
+.contact-contact-form__right-box-8 {
+  padding-top: 0.5rem;
+}
+
+.contact-contact-form__right-btn {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.75rem;
+  background-color: $primary-600;
+  padding-top: 0.875rem;
+  padding-bottom: 0.875rem;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 700;
+  color: $white;
+  box-shadow: 0 4px 6px -1px rgba($black, 0.1), 0 2px 4px -2px rgba($black, 0.1);
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+  & > :not([hidden]) ~ :not([hidden]) {
+    margin-right: 0px;
+    margin-left: 0.5rem;
+  }
+  &:hover {
+    background-color: $primary-700;
+  }
+  &:disabled {
+    opacity: 0.5;
+  }
+}
+
+.contact-contact-form__right-icon {
+  height: 1rem;
+  width: 1rem;
+}
+
+.required-asterisk {
+  color: #dc2626;
+  font-weight: 700;
+}
+
+.input-invalid {
+  border-color: #dc2626 !important;
+  background-color: #fef2f2;
+  &:focus {
+    box-shadow: 0 0 0 0px $white, 0 0 0 2px #dc2626 !important;
+  }
+}
+
+.field-error {
+  margin-top: 0.35rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  color: #dc2626;
+}
+</style>

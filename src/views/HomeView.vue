@@ -1,167 +1,153 @@
 <template>
   <div>
-    <!-- Hero Section -->
-    <section class="relative bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 text-white overflow-hidden py-10 sm:py-12 lg:py-14">
-      <!-- Background decorative glow -->
-      <div class="absolute inset-0 bg-[radial-gradient(circle_at_75%_40%,rgba(2,76,199,0.28),transparent_60%)] pointer-events-none"></div>
-      <div class="absolute -right-24 -bottom-24 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl pointer-events-none"></div>
-      <div class="absolute -left-24 top-1/2 w-80 h-80 bg-sky-500/10 rounded-full blur-3xl pointer-events-none"></div>
+    <!-- Hero Section — light sky-blue banner with clear, uncropped product showcase -->
+    <section class="home-hero-sky-blue hero-sky">
+      <!-- Soft light glows (bokeh feel) -->
+      <div class="home-hero-sky-blue__soft-light-glows"></div>
+      <div class="home-hero-sky-blue-circle"></div>
 
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div class="grid grid-cols-1 min-[700px]:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 items-center">
-          <!-- Left: Concise Responsive Copy & Actions -->
-          <div class="min-[700px]:col-span-7 text-left space-y-4 sm:space-y-5">
-            <div class="inline-flex items-center space-x-2 bg-blue-500/10 border border-blue-400/30 text-blue-300 px-3.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold uppercase tracking-wider backdrop-blur-md">
-              <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
-              <span>Pioneering Probiotics Biotechnology</span>
+      <div class="home-hero-sky-blue__inner">
+        <!-- Left: Copy & Actions -->
+        <div class="home-hero-sky-blue__left-box">
+          <div class="home-hero-sky-blue__left-card">
+            <span class="home-hero-sky-blue__left-label"></span>
+            <span>Pioneering Probiotics Biotechnology</span>
+          </div>
+
+          <h1 class="home-hero-sky-blue__left-title">
+            Next Generation Probiotics
+            <span class="home-hero-sky-blue__left-label-3">
+              for the Overall Human Health
+            </span>
+          </h1>
+
+          <p class="home-hero-sky-blue__left-text">
+            Prosafe Biologicals develops and manufactures clinically backed probiotic formulations—from strain selection to finished dosage forms—for healthcare and wellness brands worldwide.
+          </p>
+
+          <!-- Key Highlights -->
+          <div class="home-hero-sky-blue__left__key-highlights">
+            <div class="home-hero-sky-blue__left__key-highlights-row">
+              <CheckCircle2 class="home-hero-sky-blue__left__key-highlights-icon" />
+              <span>WHO-GMP &amp; ISO 9001:2015</span>
             </div>
+            <div class="home-hero-sky-blue__left__key-highlights-row-2">
+              <CheckCircle2 class="home-hero-sky-blue__left__key-highlights-icon-2" />
+              <span>Aseptic BFS Facility</span>
+            </div>
+            <div class="home-hero-sky-blue__left__key-highlights-row-3">
+              <CheckCircle2 class="home-hero-sky-blue__left__key-highlights-icon-3" />
+              <span>Exports to 17+ Nations</span>
+            </div>
+          </div>
 
-            <h1 class="text-2xl sm:text-3xl md:text-[2rem] lg:text-[2.6rem] xl:text-5xl font-extrabold tracking-tight leading-[1.14] text-white">
-              Next Generation Probiotics
-              <span class="block text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-sky-300 to-indigo-200 mt-1">
-                for the Overall Human Health
+          <!-- CTA Buttons (3 distinct brand colors, consistent icons) -->
+          <div class="home-hero-sky-blue__left__cta-buttons">
+            <router-link
+              to="/products"
+              class="home-hero-sky-blue__left__cta-buttons-link"
+            >
+              <span>Explore Formulations</span>
+              <ArrowRight class="home-hero-sky-blue__left__cta-buttons-icon" />
+            </router-link>
+
+            <router-link
+              to="/contact"
+              class="home-hero-sky-blue__left__cta-buttons-link-2"
+            >
+              <FileText class="home-hero-sky-blue__left__cta-buttons-icon" />
+              <span>Request Quote</span>
+            </router-link>
+
+            <button
+              type="button"
+              @click="showVideoModal = true"
+              class="home-hero-sky-blue__left__cta-buttons-btn group"
+            >
+              <span class="home-hero-sky-blue__left__cta-buttons-label-3">
+                <Play class="home-hero-sky-blue__left__cta-buttons-icon-2" />
               </span>
-            </h1>
-
-            <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-xl">
-              Prosafe Biologicals develops and manufactures clinically backed probiotic formulations—from strain selection to finished dosage forms—for healthcare and wellness brands worldwide.
-            </p>
-
-            <!-- Key Highlights -->
-            <div class="flex flex-wrap items-center gap-x-4 lg:gap-x-5 gap-y-2 text-xs sm:text-sm text-slate-200">
-              <div class="flex items-center space-x-1.5">
-                <CheckCircle2 class="w-4 h-4 text-emerald-400 shrink-0" />
-                <span>WHO-GMP &amp; ISO 9001:2015</span>
-              </div>
-              <div class="flex items-center space-x-1.5">
-                <CheckCircle2 class="w-4 h-4 text-emerald-400 shrink-0" />
-                <span>Aseptic BFS Facility</span>
-              </div>
-              <div class="flex items-center space-x-1.5">
-                <CheckCircle2 class="w-4 h-4 text-emerald-400 shrink-0" />
-                <span>Exports to 17+ Nations</span>
-              </div>
-            </div>
-
-            <!-- CTA Buttons -->
-            <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-1">
-              <router-link
-                to="/products"
-                class="inline-flex items-center space-x-2 bg-blue-600 hover:bg-blue-500 text-white font-semibold px-4 py-2.5 sm:px-6 sm:py-3 rounded-xl shadow-lg shadow-blue-600/30 transition transform hover:-translate-y-0.5 text-xs sm:text-sm"
-              >
-                <span>Explore Formulations</span>
-                <ArrowRight class="w-4 h-4" />
-              </router-link>
-
-              <router-link
-                to="/contact"
-                class="inline-flex items-center space-x-2 bg-white/10 hover:bg-white/15 text-white border border-white/20 font-semibold px-4 py-2.5 sm:px-6 sm:py-3 rounded-xl backdrop-blur-md transition transform hover:-translate-y-0.5 text-xs sm:text-sm"
-              >
-                <span>Request Quote</span>
-              </router-link>
-
-              <button
-                type="button"
-                @click="showVideoModal = true"
-                class="inline-flex items-center space-x-2 bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-semibold px-4 py-2.5 sm:px-5 sm:py-3 rounded-xl shadow-lg shadow-sky-500/30 transition transform hover:-translate-y-0.5 text-xs sm:text-sm group"
-              >
-                <span class="flex h-5 w-5 sm:h-6 sm:w-6 items-center justify-center rounded-full bg-white/20 group-hover:bg-white/30 transition">
-                  <Play class="w-3 h-3 sm:w-3.5 sm:h-3.5 fill-white text-white ml-0.5" />
-                </span>
-                <span>Watch Video</span>
-              </button>
-            </div>
+              <span>Watch Video</span>
+            </button>
           </div>
+        </div>
 
-          <!-- Right: Biotechnology Hero Visual -->
-          <div class="min-[700px]:col-span-5">
-            <div class="relative max-w-md min-[700px]:max-w-full mx-auto">
-              <!-- Soft ambient halo behind image -->
-              <div class="absolute -inset-2 bg-gradient-to-tr from-blue-600/25 via-sky-400/15 to-indigo-500/20 rounded-3xl blur-xl pointer-events-none"></div>
-
-              <div class="relative rounded-2xl overflow-hidden border border-sky-400/20 shadow-2xl shadow-blue-950/70 bg-slate-950/60">
-                <img
-                  src="/hero-products.jpg"
-                  alt="Prosafe Biologicals probiotic formulations and product range"
-                  loading="eager"
-                  fetchpriority="high"
-                  decoding="async"
-                  class="w-full aspect-video object-cover"
-                />
-                <!-- Subtle floating pill badge -->
-                <div class="absolute top-3 right-3 inline-flex items-center space-x-1.5 bg-slate-900/80 backdrop-blur-md border border-sky-400/30 text-sky-200 px-3 py-1 rounded-full text-[11px] font-semibold tracking-wide shadow-lg">
-                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                  <span>WHO-GMP &bull; 100M+ Vials</span>
-                </div>
-              </div>
-            </div>
-          </div>
+        <!-- Right: Full, clear, uncropped product range -->
+        <div class="home-hero-sky-blue__right">
+          <img
+            src="/hero-products.jpg"
+            alt="Prosafe Biologicals probiotic formulations and product range"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+            class="home-hero-sky-blue__right-img"
+          />
         </div>
       </div>
     </section>
 
     <!-- Key Metrics Ribbon -->
-    <section class="bg-white border-b border-slate-100 py-10">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center divide-y lg:divide-y-0 lg:divide-x divide-slate-100">
-          <div class="pt-4 lg:pt-0">
-            <div class="text-3xl sm:text-4xl font-extrabold text-primary-600 tracking-tight">100M+</div>
-            <p class="text-sm font-medium text-slate-600 mt-1">Single-Dose Vials Produced</p>
+    <section class="home-key-metrics-ribbon">
+      <div class="home-key-metrics-ribbon-box">
+        <div class="home-key-metrics-ribbon-grid">
+          <div class="home-key-metrics-ribbon-box-2">
+            <div class="home-key-metrics-ribbon-box-3">100M+</div>
+            <p class="home-key-metrics-ribbon-text">Single-Dose Vials Produced</p>
           </div>
-          <div class="pt-4 lg:pt-0">
-            <div class="text-3xl sm:text-4xl font-extrabold text-primary-600 tracking-tight">17+</div>
-            <p class="text-sm font-medium text-slate-600 mt-1">Export Partner Countries</p>
+          <div class="home-key-metrics-ribbon-box-4">
+            <div class="home-key-metrics-ribbon-box-5">17+</div>
+            <p class="home-key-metrics-ribbon-text-2">Export Partner Countries</p>
           </div>
-          <div class="pt-4 lg:pt-0">
-            <div class="text-3xl sm:text-4xl font-extrabold text-primary-600 tracking-tight">6+</div>
-            <p class="text-sm font-medium text-slate-600 mt-1">Probiotic Dosage Forms</p>
+          <div class="home-key-metrics-ribbon-box-6">
+            <div class="home-key-metrics-ribbon-box-7">6+</div>
+            <p class="home-key-metrics-ribbon-text-3">Probiotic Dosage Forms</p>
           </div>
-          <div class="pt-4 lg:pt-0">
-            <div class="text-3xl sm:text-4xl font-extrabold text-primary-600 tracking-tight">100%</div>
-            <p class="text-sm font-medium text-slate-600 mt-1">Viability &amp; Stability Tested</p>
+          <div class="home-key-metrics-ribbon-box-8">
+            <div class="home-key-metrics-ribbon-box-9">100%</div>
+            <p class="home-key-metrics-ribbon-text-4">Viability &amp; Stability Tested</p>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Core Divisions Overview (4 Active Divisions) -->
-    <section class="py-20 bg-[#f5f2ec]">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-2xl mx-auto mb-14 space-y-3">
-          <div class="text-primary-600 text-xs font-bold uppercase tracking-widest">Our Capabilities</div>
-          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+    <section class="home-core-divisions-overview">
+      <div class="home-core-divisions-overview-box">
+        <div class="home-core-divisions-overview-box-2">
+          <div class="home-core-divisions-overview-box-3">Our Capabilities</div>
+          <h2 class="home-core-divisions-overview-title">
             What We Formulate &amp; Manufacture
           </h2>
-          <p class="text-slate-600 text-sm leading-relaxed">
+          <p class="home-core-divisions-overview-text">
             Prosafe engineers live probiotic solutions across four specialised divisions — from clinical formulations to custom private-label manufacturing.
           </p>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="home-core-divisions-overview-grid">
           <div
             v-for="cat in categoryCards"
             :key="cat.key"
-            class="bg-white rounded-3xl p-7 border border-slate-100 shadow-sm card-hover group flex flex-col space-y-4" v-reveal="'fade-up'"
+            class="home-core-divisions-overview-stack card-hover group" v-reveal="'fade-up'"
           >
-            <div :class="cat.iconBg" class="w-14 h-14 rounded-full flex items-center justify-center shrink-0 shadow-sm group-hover:scale-110 transition-transform duration-300">
-              <component :is="cat.icon" class="w-7 h-7" :class="cat.iconColor" />
+            <div :class="cat.iconBg" class="home-core-divisions-overview-circle">
+              <component :is="cat.icon" class="home-core-divisions-overview-box-4" :class="cat.iconColor" />
             </div>
 
-            <h3 class="text-lg font-bold text-slate-900 group-hover:text-primary-600 transition-colors leading-snug">
+            <h3 class="home-core-divisions-overview-title-2">
               {{ cat.label }}
             </h3>
 
-            <p class="text-slate-600 text-sm leading-relaxed flex-1">
+            <p class="home-core-divisions-overview-text-2">
               {{ cat.description }}
             </p>
 
             <router-link
               :to="cat.link"
               :class="cat.btnColor"
-              class="inline-flex items-center justify-center space-x-2 text-white text-sm font-bold px-5 py-2.5 rounded-full transition-all duration-300 hover:opacity-90 hover:-translate-y-0.5 shadow-sm w-fit mt-1"
+              class="home-core-divisions-overview-link"
             >
               <span>Learn More</span>
-              <ArrowRight class="w-3.5 h-3.5" />
+              <ArrowRight class="home-core-divisions-overview-icon" />
             </router-link>
           </div>
         </div>
@@ -169,66 +155,66 @@
     </section>
 
     <!-- Featured Products Showcase -->
-    <section class="py-12 sm:py-14 bg-slate-50">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+    <section class="home-featured-products-showcase">
+      <div class="home-featured-products-showcase-box">
+        <div class="home-featured-products-showcase-stack">
           <div>
-            <div class="text-primary-600 text-sm font-bold uppercase tracking-wider">Product Showcase</div>
-            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mt-1">
+            <div class="home-featured-products-showcase-box-3">Product Showcase</div>
+            <h2 class="home-featured-products-showcase-title">
               Popular Formulations &amp; Pack Shots
             </h2>
           </div>
           <router-link
             to="/products"
-            class="mt-4 md:mt-0 inline-flex items-center space-x-2 text-primary-600 hover:text-primary-700 font-bold text-sm"
+            class="home-featured-products-showcase-link"
           >
             <span>View All {{ products.length }} Formulations</span>
-            <ArrowRight class="w-4 h-4" />
+            <ArrowRight class="home-featured-products-showcase-icon" />
           </router-link>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="home-featured-products-showcase-grid">
           <div
             v-for="product in featuredProducts"
             :key="product.id"
-            class="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm card-hover flex flex-col justify-between"
+            class="home-featured-products-showcase-stack-2 card-hover"
           >
             <div>
-              <div class="p-6 bg-slate-100/60 flex items-center justify-center h-60 relative">
-                <span class="absolute top-4 left-4 px-2.5 py-1 bg-blue-600 text-white text-xs font-semibold rounded-md shadow-sm">
+              <div class="home-featured-products-showcase-row">
+                <span class="home-featured-products-showcase-label-2">
                   {{ product.category }}
                 </span>
-                <span class="absolute top-4 right-4 text-xs font-medium text-slate-500 bg-white px-2 py-0.5 rounded-full border border-slate-200">
+                <span class="home-featured-products-showcase-label-3">
                   {{ product.badge }}
                 </span>
                 <img
                   :src="product.image"
                   :alt="product.name"
-                  class="max-h-52 w-auto object-contain transition duration-300 hover:scale-105"
+                  class="home-featured-products-showcase-img"
                   @error="(e) => e.target.src = '/newprod/1.png'"
                 />
               </div>
 
-              <div class="p-6 space-y-3">
-                <h3 class="text-xl font-bold text-slate-900">{{ product.name }}</h3>
-                <p class="text-xs font-semibold text-primary-600">{{ product.genericName }}</p>
-                <p class="text-slate-600 text-sm line-clamp-2 leading-relaxed">
+              <div class="home-featured-products-showcase-box-5">
+                <h3 class="home-featured-products-showcase-title-2">{{ product.name }}</h3>
+                <p class="home-featured-products-showcase-text">{{ product.genericName }}</p>
+                <p class="home-featured-products-showcase-text-2">
                   {{ product.summary }}
                 </p>
               </div>
             </div>
 
-            <div class="px-6 pb-6 pt-2 border-t border-slate-100 flex items-center justify-between">
+            <div class="home-featured-products-showcase-row-2">
               <router-link
                 :to="`/products/${product.slug}`"
-                class="inline-flex items-center space-x-1.5 text-primary-600 hover:text-primary-700 font-bold text-sm"
+                class="home-featured-products-showcase-link-2"
               >
                 <span>Full Specifications</span>
-                <ArrowRight class="w-4 h-4" />
+                <ArrowRight class="home-featured-products-showcase-icon-2" />
               </router-link>
               <router-link
                 to="/contact"
-                class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-primary-600 transition"
+                class="home-featured-products-showcase-link-3"
               >
                 Inquire
               </router-link>
@@ -238,128 +224,59 @@
       </div>
     </section>
 
-    <!-- Facilities & Technological Edge -->
-    <section class="py-12 sm:py-14 bg-white">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <div class="lg:col-span-6 space-y-6">
-            <div class="text-primary-600 text-sm font-bold uppercase tracking-wider">Manufacturing Superiority</div>
-            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-              State-of-the-Art Aseptic Blow-Fill-Seal (BFS) Infrastructure
-            </h2>
-            <p class="text-slate-600 leading-relaxed">
-              Our purpose-built facility in Telangana operates automated Blow-Fill-Seal (BFS), syrup-filling, sachet, capsule, and tablet lines under strict Class 100 / Grade A aseptic controls — delivering shelf-stable probiotic formulations across multiple dosage forms under one roof.
-            </p>
-
-            <ul class="space-y-3 text-slate-700 text-sm">
-              <li class="flex items-center space-x-3">
-                <div class="w-6 h-6 rounded-full bg-blue-100 text-primary-600 flex items-center justify-center shrink-0">
-                  <Check class="w-3.5 h-3.5" />
-                </div>
-                <span>Zero particulate contamination with Grade A continuous laminar airflow</span>
-              </li>
-              <li class="flex items-center space-x-3">
-                <div class="w-6 h-6 rounded-full bg-blue-100 text-primary-600 flex items-center justify-center shrink-0">
-                  <Check class="w-3.5 h-3.5" />
-                </div>
-                <span>Thermal stability profiling under stringent ICH Zone IVb conditions</span>
-              </li>
-              <li class="flex items-center space-x-3">
-                <div class="w-6 h-6 rounded-full bg-blue-100 text-primary-600 flex items-center justify-center shrink-0">
-                  <Check class="w-3.5 h-3.5" />
-                </div>
-                <span>Automated oral liquid, syrup, sachet, capsule &amp; tablet manufacturing lines</span>
-              </li>
-            </ul>
-
-            <div class="pt-4 flex items-center space-x-4">
-              <router-link
-                to="/facilities"
-                class="inline-flex items-center space-x-2 bg-primary-600 hover:bg-primary-700 text-white font-semibold px-6 py-3 rounded-xl shadow transition"
-              >
-                <span>Tour Our Facilities</span>
-                <ArrowRight class="w-4 h-4" />
-              </router-link>
-              <router-link
-                to="/gallery"
-                class="inline-flex items-center space-x-2 text-slate-700 hover:text-primary-600 font-semibold px-4 py-3 rounded-xl transition"
-              >
-                <span>View Equipment Gallery</span>
-              </router-link>
-            </div>
-          </div>
-
-          <div class="lg:col-span-6 grid grid-cols-2 gap-4">
-            <div class="rounded-2xl overflow-hidden shadow-md group cursor-pointer">
-              <img src="/facilities/1.png" alt="Prosafe Quality Control" class="w-full h-52 object-cover transition-transform duration-500 group-hover:scale-110" />
-            </div>
-            <div class="rounded-2xl overflow-hidden shadow-md group cursor-pointer">
-              <img src="/facilities/2.png" alt="Prosafe Quality Assurance" class="w-full h-52 object-cover transition-transform duration-500 group-hover:scale-110" />
-            </div>
-            <div class="rounded-2xl overflow-hidden shadow-md group cursor-pointer">
-              <img src="/facilities/3.png" alt="Prosafe Manufacturing Plant" class="w-full h-52 object-cover transition-transform duration-500 group-hover:scale-110" />
-            </div>
-            <div class="rounded-2xl overflow-hidden shadow-md group cursor-pointer">
-              <img src="/facilities/4.png" alt="Prosafe R&D" class="w-full h-52 object-cover transition-transform duration-500 group-hover:scale-110" />
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- We Deal With — Different Dosage Forms (Movable Left/Right Carousel) -->
     <section
-      class="pt-8 pb-12 bg-gradient-to-b from-blue-50/50 via-white to-blue-50/40 border-t border-slate-200"
+      class="home-we-deal-different"
       @mouseenter="pauseDosageAutoplay"
       @mouseleave="startDosageAutoplay"
     >
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-2xl mx-auto mb-6 space-y-1.5">
-          <div class="inline-flex items-center px-3.5 py-1 rounded-full bg-blue-50 border border-blue-100 text-primary-600 text-xs font-bold uppercase tracking-widest">
+      <div class="home-we-deal-different-box">
+        <div class="home-we-deal-different-box-2">
+          <div class="home-we-deal-different-card">
             Different Dosage Forms
           </div>
-          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">
+          <h2 class="home-we-deal-different-title">
             We Deal With
           </h2>
-          <p class="text-slate-600 text-sm">
+          <p class="home-we-deal-different-text">
             Versatile probiotic manufacturing across eight specialized dosage formats — engineered for stability and easy administration.
           </p>
         </div>
 
-        <div class="relative flex items-center">
+        <div class="home-we-deal-different-row">
           <!-- Left Arrow -->
           <button
             type="button"
             aria-label="Previous dosage form"
             @click="prevDosage"
-            class="absolute left-0 sm:-left-3 z-10 w-10 h-10 rounded-full bg-slate-800/85 hover:bg-primary-600 text-white flex items-center justify-center shadow-md transition"
+            class="home-we-deal-different__left-arrow"
           >
-            <ChevronLeft class="w-5 h-5" />
+            <ChevronLeft class="home-we-deal-different__left-arrow-icon" />
           </button>
 
           <!-- Movable Dosage Forms Track -->
-          <div class="overflow-hidden w-full mx-10 sm:mx-12 py-3">
+          <div class="home-we-deal-different__movable-dosage-forms">
             <div
-              class="flex items-start"
-              :class="dosageTransition ? 'transition-transform duration-500 ease-in-out' : ''"
+              class="home-we-deal-different__movable-dosage-forms-row"
+              :class="dosageTransition ? 'home-we-deal-different__movable-dosage-forms-row--m1' : ''"
               :style="{ transform: `translateX(-${dosageIndex * (100 / visibleDosages)}%)` }"
             >
               <div
                 v-for="(item, idx) in loopedDosageForms"
                 :key="`${item.label}-${idx}`"
-                class="shrink-0 flex flex-col items-center text-center px-3 group"
+                class="home-we-deal-different__movable-dosage-forms-stack group"
                 :style="{ width: `${100 / visibleDosages}%` }"
               >
-                <router-link to="/products" class="flex flex-col items-center space-y-3 focus:outline-none">
-                  <div class="w-36 h-36 sm:w-44 sm:h-44 rounded-full bg-white border-2 border-blue-100 group-hover:border-primary-500 shadow-[0_8px_24px_rgba(15,23,42,0.08)] group-hover:shadow-lg group-hover:-translate-y-1 transition-all duration-300 flex items-center justify-center p-2 overflow-hidden">
+                <router-link to="/products" class="home-we-deal-different__movable-dosage-forms-link">
+                  <div class="home-we-deal-different__movable-dosage-forms-circle">
                     <img
                       :src="item.image"
                       :alt="item.label"
                       loading="lazy"
-                      class="w-full h-full object-contain transition-transform duration-300 group-hover:scale-110"
+                      class="home-we-deal-different__movable-dosage-forms-img"
                     />
                   </div>
-                  <span class="text-sm sm:text-base font-bold text-slate-800 group-hover:text-primary-600 transition-colors leading-tight">
+                  <span class="home-we-deal-different__movable-dosage-forms-label">
                     {{ item.label }}
                   </span>
                 </router-link>
@@ -372,32 +289,35 @@
             type="button"
             aria-label="Next dosage form"
             @click="nextDosage"
-            class="absolute right-0 sm:-right-3 z-10 w-10 h-10 rounded-full bg-slate-800/85 hover:bg-primary-600 text-white flex items-center justify-center shadow-md transition"
+            class="home-we-deal-different__right-arrow"
           >
-            <ChevronRight class="w-5 h-5" />
+            <ChevronRight class="home-we-deal-different__right-arrow-icon" />
           </button>
         </div>
       </div>
     </section>
 
-    <!-- Client Trust Section (Always Full Color) -->
-    <section class="py-16 bg-slate-50 border-t border-slate-200">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <h3 class="text-xs font-bold uppercase tracking-widest text-slate-500 mb-8">
+    <!-- Client Trust Section (All 51 Partner Companies — Full Color) -->
+    <section class="home-client-trust">
+      <div class="home-client-trust-box">
+        <p class="home-client-trust-eyebrow">National &amp; International Tie-Ups</p>
+        <h3 class="home-client-trust-title">
           Trusted By Leading Pharmaceutical &amp; Healthcare Brands Globally
         </h3>
 
-        <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-4 items-center justify-center">
+        <div class="home-client-trust-grid">
           <div
-            v-for="i in 16"
-            :key="i"
-            class="bg-white p-3 rounded-xl border border-slate-200/80 shadow-xs hover:shadow-md hover:-translate-y-0.5 flex items-center justify-center h-16 transition-all duration-300"
+            v-for="partner in partnerLogos"
+            :key="partner.src"
+            :title="partner.name"
+            class="home-client-trust-card shadow-xs"
           >
             <img
-              :src="`/clients/${i}.PNG`"
-              :alt="`Client Partner ${i}`"
-              class="max-h-10 w-auto object-contain transition-transform duration-300 hover:scale-105"
-              @error="(e) => e.target.style.display = 'none'"
+              :src="partner.src"
+              :alt="partner.name"
+              loading="lazy"
+              decoding="async"
+              class="home-client-trust-img"
             />
           </div>
         </div>
@@ -406,49 +326,49 @@
 
     <!-- Our Certifications — Clean Badge Medallion Carousel (Bottom of Home Page) -->
     <section
-      class="py-14 sm:py-16 bg-white border-t border-slate-200"
+      class="home-certifications-clean-badge"
       @mouseenter="pauseCertAutoplay"
       @mouseleave="startCertAutoplay"
     >
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-10">
-          <p class="text-primary-600 text-xs font-bold uppercase tracking-widest mb-1">Quality &amp; Regulatory Standards</p>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Our Certifications</h2>
+      <div class="home-certifications-clean-badge-box">
+        <div class="home-certifications-clean-badge-box-2">
+          <p class="home-certifications-clean-badge-text">Quality &amp; Regulatory Standards</p>
+          <h2 class="home-certifications-clean-badge-title">Our Certifications</h2>
         </div>
 
-        <div class="relative flex items-center">
+        <div class="home-certifications-clean-badge-row">
           <!-- Left Arrow -->
           <button
             type="button"
             aria-label="Previous certification"
             @click="prevCert"
-            class="absolute left-0 sm:-left-3 z-10 w-10 h-10 rounded-full bg-slate-700/80 hover:bg-primary-600 text-white flex items-center justify-center shadow-md transition"
+            class="home-certifications-clean-badge__left-arrow"
           >
-            <ChevronLeft class="w-5 h-5" />
+            <ChevronLeft class="home-certifications-clean-badge__left-arrow-icon" />
           </button>
 
           <!-- Carousel Viewport -->
-          <div class="overflow-hidden w-full mx-8 sm:mx-10 py-3">
+          <div class="home-certifications-clean-badge__carousel-viewport">
             <div
-              class="flex items-center"
-              :class="certTransition ? 'transition-transform duration-700 ease-in-out' : ''"
+              class="home-certifications-clean-badge__carousel-viewport-row"
+              :class="certTransition ? 'home-certifications-clean-badge__carousel-viewport-row--m1' : ''"
               :style="{ transform: `translateX(-${certIndex * (100 / visibleCerts)}%)` }"
             >
               <div
                 v-for="(cert, idx) in loopedCertifications"
                 :key="`${cert.title}-${idx}`"
-                class="shrink-0 flex items-center justify-center px-3 sm:px-4"
+                class="home-certifications-clean-badge__carousel-viewport-row-2"
                 :style="{ width: `${100 / visibleCerts}%` }"
               >
                 <div
-                  class="w-36 h-36 sm:w-40 sm:h-40 rounded-full bg-white border-4 border-white shadow-[0_8px_28px_rgba(15,23,42,0.12)] flex items-center justify-center p-1.5 overflow-hidden hover:scale-105 transition-transform duration-300"
+                  class="home-certifications-clean-badge__carousel-viewport-circle"
                   :title="cert.title"
                 >
                   <img
                     :src="cert.image"
                     :alt="cert.title"
                     loading="lazy"
-                    class="w-full h-full object-contain rounded-full"
+                    class="home-certifications-clean-badge__carousel-viewport-img"
                   />
                 </div>
               </div>
@@ -460,9 +380,9 @@
             type="button"
             aria-label="Next certification"
             @click="nextCert"
-            class="absolute right-0 sm:-right-3 z-10 w-10 h-10 rounded-full bg-slate-400/80 hover:bg-primary-600 text-white flex items-center justify-center shadow-md transition"
+            class="home-certifications-clean-badge__right-arrow"
           >
-            <ChevronRight class="w-5 h-5" />
+            <ChevronRight class="home-certifications-clean-badge__right-arrow-icon" />
           </button>
         </div>
       </div>
@@ -470,76 +390,76 @@
 
     <!-- Customer Reviews — Seamless 3-Card Auto-Advancing Carousel -->
     <section
-      class="py-16 sm:py-20 bg-slate-50 border-t border-slate-200"
+      class="home-customer-reviews-seamless"
       @mouseenter="pauseReviewAutoplay"
       @mouseleave="startReviewAutoplay"
     >
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-2xl mx-auto mb-12 space-y-2">
-          <div class="inline-flex items-center px-3.5 py-1 rounded-full bg-blue-50 border border-blue-100 text-primary-600 text-xs font-bold uppercase tracking-widest">
+      <div class="home-customer-reviews-seamless-box">
+        <div class="home-customer-reviews-seamless-box-2">
+          <div class="home-customer-reviews-seamless-card">
             Our Customers
           </div>
-          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">
+          <h2 class="home-customer-reviews-seamless-title">
             What Our Customers Say
           </h2>
-          <p class="text-slate-500 text-sm">
+          <p class="home-customer-reviews-seamless-text">
             Real experiences from customers trusting Prosafe Biologicals probiotics every day.
           </p>
         </div>
 
-        <div class="relative flex items-center">
+        <div class="home-customer-reviews-seamless-row">
           <!-- Left Arrow -->
           <button
             type="button"
             aria-label="Previous review"
             @click="prevReview"
-            class="hidden sm:flex absolute -left-3 lg:-left-5 z-10 w-10 h-10 rounded-full bg-white hover:bg-primary-600 text-slate-600 hover:text-white border border-slate-200 hover:border-primary-600 items-center justify-center shadow-md transition"
+            class="home-customer-reviews-seamless__left-arrow"
           >
-            <ChevronLeft class="w-5 h-5" />
+            <ChevronLeft class="home-customer-reviews-seamless__left-arrow-icon" />
           </button>
 
           <!-- Carousel Viewport -->
-          <div class="overflow-hidden w-full sm:mx-6 py-2">
+          <div class="home-customer-reviews-seamless__carousel-viewport">
             <div
-              class="flex items-stretch"
-              :class="reviewTransition ? 'transition-transform duration-500 ease-in-out' : ''"
+              class="home-customer-reviews-seamless__carousel-viewport-row"
+              :class="reviewTransition ? 'home-customer-reviews-seamless__carousel-viewport-row--m1' : ''"
               :style="{ transform: `translateX(-${reviewIndex * (100 / visibleReviews)}%)` }"
             >
               <div
                 v-for="(review, idx) in loopedReviews"
                 :key="`${review.name}-${idx}`"
-                class="shrink-0 px-3 flex flex-col"
+                class="home-customer-reviews-seamless__carousel-viewport-stack"
                 :style="{ width: `${100 / visibleReviews}%` }"
               >
                 <!-- Speech Bubble Card -->
-                <div class="relative bg-white rounded-2xl border border-slate-200/80 shadow-[0_8px_28px_rgba(15,23,42,0.06)] hover:shadow-lg transition-all duration-300 p-7 flex-1 flex flex-col justify-between min-h-[210px]">
+                <div class="home-customer-reviews-seamless__carousel-viewport__speech-bubble-card">
                   <div>
-                    <div class="flex items-center justify-between mb-4">
-                      <div class="flex items-center space-x-1" aria-label="5 out of 5 stars">
+                    <div class="home-customer-reviews-seamless__carousel-viewport__speech-bubble-card-row">
+                      <div class="home-customer-reviews-seamless__carousel-viewport__speech-bubble-card-row-2" aria-label="5 out of 5 stars">
                         <Star
                           v-for="n in 5"
                           :key="n"
-                          class="w-4 h-4 fill-amber-400 text-amber-400"
+                          class="home-customer-reviews-seamless__carousel-viewport__speech-bubble-card-icon"
                         />
                       </div>
-                      <Quote class="w-6 h-6 text-blue-100 shrink-0" />
+                      <Quote class="home-customer-reviews-seamless__carousel-viewport__speech-bubble-card-icon-2" />
                     </div>
-                    <p class="text-slate-600 text-sm leading-relaxed">
+                    <p class="home-customer-reviews-seamless__carousel-viewport__speech-bubble-card-text">
                       {{ review.text }}
                     </p>
                   </div>
                   <!-- Speech bubble pointer tail -->
-                  <div class="w-4 h-4 bg-white border-r border-b border-slate-200/80 rotate-45 absolute -bottom-2 left-8"></div>
+                  <div class="home-customer-reviews-seamless__carousel-viewport__speech-bubble-card__speech-bubble-pointer"></div>
                 </div>
 
                 <!-- Reviewer Profile -->
-                <div class="flex items-center space-x-3.5 mt-6 pl-3">
-                  <div class="w-12 h-12 rounded-full bg-gradient-to-br from-blue-50 to-indigo-100 border-2 border-white shadow-md flex items-center justify-center text-primary-600 font-extrabold text-sm shrink-0">
+                <div class="home-customer-reviews-seamless__carousel-viewport__reviewer-profile">
+                  <div class="home-customer-reviews-seamless__carousel-viewport__reviewer-profile-circle">
                     {{ review.initials }}
                   </div>
                   <div>
-                    <h4 class="text-base font-bold text-slate-900 leading-tight">{{ review.name }}</h4>
-                    <p class="text-xs font-medium text-slate-500 mt-0.5">{{ review.role }}</p>
+                    <h4 class="home-customer-reviews-seamless__carousel-viewport__reviewer-profile-title">{{ review.name }}</h4>
+                    <p class="home-customer-reviews-seamless__carousel-viewport__reviewer-profile-text">{{ review.role }}</p>
                   </div>
                 </div>
               </div>
@@ -551,24 +471,24 @@
             type="button"
             aria-label="Next review"
             @click="nextReview"
-            class="hidden sm:flex absolute -right-3 lg:-right-5 z-10 w-10 h-10 rounded-full bg-white hover:bg-primary-600 text-slate-600 hover:text-white border border-slate-200 hover:border-primary-600 items-center justify-center shadow-md transition"
+            class="home-customer-reviews-seamless__right-arrow"
           >
-            <ChevronRight class="w-5 h-5" />
+            <ChevronRight class="home-customer-reviews-seamless__right-arrow-icon" />
           </button>
         </div>
 
         <!-- Dot Indicators -->
-        <div class="flex items-center justify-center space-x-2 mt-8">
+        <div class="home-customer-reviews-seamless__dot-indicators">
           <button
             v-for="(review, idx) in customerReviews"
             :key="review.name"
             type="button"
             :aria-label="`Go to review by ${review.name}`"
             @click="goToReview(idx)"
-            class="h-2 rounded-full transition-all duration-300"
+            class="home-customer-reviews-seamless__dot-indicators-btn"
             :class="(reviewIndex % customerReviews.length) === idx
-              ? 'w-7 bg-primary-600'
-              : 'w-2 bg-slate-300 hover:bg-slate-400'"
+              ? 'home-customer-reviews-seamless__dot-indicators-btn--m1'
+              : 'home-customer-reviews-seamless__dot-indicators-btn--m2'"
           ></button>
         </div>
       </div>
@@ -579,44 +499,44 @@
       <Transition name="modal">
         <div
           v-if="showVideoModal"
-          class="fixed inset-0 z-[9999] flex items-center justify-center p-3 sm:p-6"
+          class="home-video-modal-row"
           @click.self="showVideoModal = false"
         >
-          <div class="absolute inset-0 bg-slate-950/90 backdrop-blur-md" @click="showVideoModal = false"></div>
+          <div class="home-video-modal-overlay" @click="showVideoModal = false"></div>
 
-          <div class="relative w-full max-w-4xl z-10 rounded-2xl overflow-hidden border border-white/15 bg-slate-950 shadow-2xl">
+          <div class="home-video-modal-card">
             <!-- Modal Header -->
-            <div class="flex items-center justify-between px-4 py-3 bg-slate-900 border-b border-white/10 gap-3">
-              <span class="text-white text-xs sm:text-sm font-semibold truncate">
+            <div class="home-video-modal__modal-header">
+              <span class="home-video-modal__modal-header-label">
                 Prosafe Biologicals — Corporate Video
               </span>
-              <div class="flex items-center space-x-2 shrink-0">
+              <div class="home-video-modal__modal-header-row">
                 <a
                   href="https://drive.google.com/file/d/14jIvtQXE3k_SNV7M0Fj72HgotUxFWcWx/view"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="inline-flex items-center space-x-1.5 text-sky-300 hover:text-white bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/30 px-2.5 py-1.5 rounded-lg transition text-xs font-semibold"
+                  class="home-video-modal__modal-header-link"
                 >
-                  <ExternalLink class="w-3.5 h-3.5" />
+                  <ExternalLink class="home-video-modal__modal-header-icon" />
                   <span>Open Fullscreen</span>
                 </a>
                 <button
                   type="button"
                   @click="showVideoModal = false"
-                  class="inline-flex items-center space-x-1 text-slate-300 hover:text-white bg-white/10 hover:bg-white/20 px-2.5 py-1.5 rounded-lg transition text-xs font-semibold"
+                  class="home-video-modal__modal-header-btn"
                 >
-                  <X class="w-4 h-4" />
+                  <X class="home-video-modal__modal-header-icon-2" />
                   <span>Close</span>
                 </button>
               </div>
             </div>
 
             <!-- Responsive 16:9 Video Iframe (removed ?autoplay=1 so mobile browsers don't freeze playback) -->
-            <div class="relative w-full aspect-video min-h-[220px] sm:min-h-[380px] bg-black">
+            <div class="home-video-modal__responsive-16">
               <iframe
                 v-if="showVideoModal"
                 src="https://drive.google.com/file/d/14jIvtQXE3k_SNV7M0Fj72HgotUxFWcWx/preview"
-                class="absolute inset-0 w-full h-full border-0"
+                class="home-video-modal__responsive-16-frame"
                 allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
                 allowfullscreen
                 title="Prosafe Biologicals Introduction Video"
@@ -637,8 +557,8 @@ import {
   CheckCircle2,
   Pill,
   HeartPulse,
-  Check,
   Play,
+  FileText,
   ExternalLink,
   X,
   Stethoscope,
@@ -667,6 +587,60 @@ const featuredProducts = computed(() => {
   const byId = new Map(products.map((p) => [p.id, p]))
   return popularProductIds.map((id) => byId.get(id)).filter(Boolean)
 })
+
+const partnerLogos = [
+  { name: 'Aurobindo', src: '/clients/partners/01.png' },
+  { name: 'MedPlus+', src: '/clients/partners/02.png' },
+  { name: 'Leeford Healthcare', src: '/clients/partners/03.png' },
+  { name: 'Medopharm', src: '/clients/partners/04.png' },
+  { name: 'Med Manor Organics', src: '/clients/partners/05.png' },
+  { name: 'Delmerck', src: '/clients/partners/06.png' },
+  { name: 'Junixa Pharmaceuticals', src: '/clients/partners/07.png' },
+  { name: 'Keshmac', src: '/clients/partners/08.png' },
+  { name: 'CSP Lifesciences', src: '/clients/partners/09.png' },
+  { name: 'Regalia', src: '/clients/partners/10.png' },
+  { name: 'Humaniqe Biopharmaceuticals', src: '/clients/partners/11.png' },
+  { name: 'SH Pharmaceuticals', src: '/clients/partners/12.png' },
+  { name: 'Vepragus', src: '/clients/partners/13.png' },
+  { name: 'UVB Lifesciences Pvt. Ltd.', src: '/clients/partners/14.png' },
+  { name: 'Starmed Company Limited', src: '/clients/partners/15.png' },
+  { name: 'Curonics Pharma', src: '/clients/partners/16.png' },
+  { name: 'Resinno Biotech Pvt. Ltd.', src: '/clients/partners/17.png' },
+  { name: 'Kirthi Biotech', src: '/clients/partners/18.png' },
+  { name: 'Hamstar Group of ZAK', src: '/clients/partners/19.png' },
+  { name: 'Iora Lifecare Pvt. Ltd.', src: '/clients/partners/20.png' },
+  { name: 'London Pharma', src: '/clients/partners/21.png' },
+  { name: 'AditiAarya Enterprises (Bactolac USA)', src: '/clients/partners/22.png' },
+  { name: 'Spinova Pharmaceuticals LLP', src: '/clients/partners/23.png' },
+  { name: 'Glennsun Labs Private Limited', src: '/clients/partners/24.png' },
+  { name: 'Emani Pharma', src: '/clients/partners/25.png' },
+  { name: 'Synkorp Labs Limited', src: '/clients/partners/26.png' },
+  { name: 'Strengthia Health Care LLP', src: '/clients/partners/27.png' },
+  { name: 'Nest Pharma', src: '/clients/partners/28.png' },
+  { name: 'Medvihas Healthcare', src: '/clients/partners/29.png' },
+  { name: 'Sparlife Healthcare', src: '/clients/partners/30.png' },
+  { name: 'Medcure Healthcare Pvt. Ltd.', src: '/clients/partners/31.png' },
+  { name: 'STG Life Sciences Pvt. Ltd.', src: '/clients/partners/32.png' },
+  { name: 'Melstar Healthcare', src: '/clients/partners/33.png' },
+  { name: 'Traumafine Pharmaceuticals', src: '/clients/partners/34.png' },
+  { name: 'Litax Life Care / Suraksha Pharma Pvt. Ltd.', src: '/clients/partners/35.png' },
+  { name: 'Khriz Pharma Trading, Inc.', src: '/clients/partners/36.png' },
+  { name: 'Madhav Labs', src: '/clients/partners/37.png' },
+  { name: 'Vensat Bio', src: '/clients/partners/38.png' },
+  { name: 'Trillest Health Care / SV Pharmaceuticals', src: '/clients/partners/39.png' },
+  { name: 'Ten Square Life Sciences', src: '/clients/partners/40.png' },
+  { name: 'Pollard Pharmaceuticals', src: '/clients/partners/41.png' },
+  { name: 'VNH Pharmaceuticals Pvt. Ltd.', src: '/clients/partners/42.png' },
+  { name: 'Cronies Pharma & Bio Sciences LLC', src: '/clients/partners/43.png' },
+  { name: 'UVB Healthcare Pvt. Ltd.', src: '/clients/partners/44.png' },
+  { name: 'Veritaz Healthcare Limited', src: '/clients/partners/45.png' },
+  { name: 'Biopil', src: '/clients/partners/46.png' },
+  { name: 'Aescul Pharma', src: '/clients/partners/47.png' },
+  { name: 'Alapati Pharma', src: '/clients/partners/48.png' },
+  { name: 'Styris Pharma Pvt. Ltd.', src: '/clients/partners/49.png' },
+  { name: 'Lyon Pharma', src: '/clients/partners/50.png' },
+  { name: 'Anwita Drugs and Chemicals Pvt. Ltd.', src: '/clients/partners/51.png' }
+]
 
 const certifications = [
   { image: '/certifications/fssai.jpg', title: 'FSSAI Licensed' },
@@ -937,9 +911,9 @@ const categoryCards = [
     label: 'Human Health',
     description: 'Sterile Bacillus clausii oral vials, enteric capsules, synbiotics and therapeutic probiotics designed for clinical antibiotic recovery and gut restoration.',
     icon: markRaw(Pill),
-    iconBg: 'bg-blue-100',
-    iconColor: 'text-blue-600',
-    btnColor: 'bg-blue-600 hover:bg-blue-700',
+    iconBg: 'division-icon-bg--blue',
+    iconColor: 'division-icon--blue',
+    btnColor: 'division-btn--blue',
     link: '/products'
   },
   {
@@ -947,9 +921,9 @@ const categoryCards = [
     label: 'Probiotics & Nutrition',
     description: 'Functional probiotic drops, effervescent sachets, synbiotic chewables and pediatric suspensions fortified with zinc, prebiotics and essential vitamins.',
     icon: markRaw(HeartPulse),
-    iconBg: 'bg-purple-100',
-    iconColor: 'text-purple-600',
-    btnColor: 'bg-purple-600 hover:bg-purple-700',
+    iconBg: 'division-icon-bg--purple',
+    iconColor: 'division-icon--purple',
+    btnColor: 'division-btn--purple',
     link: '/products'
   },
   {
@@ -957,9 +931,9 @@ const categoryCards = [
     label: 'Healthcare & Medical Products',
     description: 'Specialised clinical formulations and regulated pharmaceutical products crafted for healthcare institutions, hospitals and prescription channels.',
     icon: markRaw(Stethoscope),
-    iconBg: 'bg-red-100',
-    iconColor: 'text-red-600',
-    btnColor: 'bg-red-600 hover:bg-red-700',
+    iconBg: 'division-icon-bg--red',
+    iconColor: 'division-icon--red',
+    btnColor: 'division-btn--red',
     link: '/products'
   },
   {
@@ -967,15 +941,2047 @@ const categoryCards = [
     label: 'Other / Speciality Products',
     description: 'Custom contract manufacturing, private labelling, white-label probiotic solutions and bespoke formulation development for global pharma brands.',
     icon: markRaw(Tag),
-    iconBg: 'bg-indigo-100',
-    iconColor: 'text-indigo-600',
-    btnColor: 'bg-indigo-600 hover:bg-indigo-700',
+    iconBg: 'division-icon-bg--indigo',
+    iconColor: 'division-icon--indigo',
+    btnColor: 'division-btn--indigo',
     link: '/products'
   }
 ]
 </script>
 
-<style scoped>
+<style lang="scss" scoped>
+.home-hero-sky-blue {
+  position: relative;
+  overflow: hidden;
+  padding-top: 1.75rem;
+  padding-bottom: 1.75rem;
+  @include sm {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+  }
+  @include lg {
+    padding-top: 2.25rem;
+    padding-bottom: 2.25rem;
+  }
+}
+
+.home-hero-sky-blue__soft-light-glows {
+  pointer-events: none;
+  position: absolute;
+  left: -6rem;
+  top: -6rem;
+  height: 28rem;
+  width: 28rem;
+  border-radius: 9999px;
+  background-color: rgba($white, 0.5);
+  filter: blur(64px);
+}
+
+.home-hero-sky-blue-circle {
+  pointer-events: none;
+  position: absolute;
+  left: 33.333333%;
+  bottom: 0px;
+  height: 18rem;
+  width: 18rem;
+  border-radius: 9999px;
+  background-color: rgba($white, 0.3);
+  filter: blur(64px);
+}
+
+.home-hero-sky-blue__inner {
+  position: relative;
+  z-index: 10;
+  margin-left: auto;
+  margin-right: auto;
+  display: grid;
+  width: 100%;
+  max-width: 80rem;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: 2rem;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  @include sm {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+  @include md {
+    grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
+    gap: 1.5rem;
+  }
+  @include lg {
+    grid-template-columns: minmax(0, 54fr) minmax(0, 46fr);
+    gap: 2rem;
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+.home-hero-sky-blue__left-box {
+  text-align: left;
+  & > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 1rem;
+    margin-bottom: 0px;
+  }
+  @include sm {
+    & > :not([hidden]) ~ :not([hidden]) {
+      margin-top: 1.25rem;
+      margin-bottom: 0px;
+    }
+  }
+}
+
+.home-hero-sky-blue__left-card {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9999px;
+  border: 1px solid rgba($white, 0.3);
+  background-color: $primary-600;
+  padding: 0.375rem 1rem;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: $white;
+  box-shadow: 0 6px 16px -4px rgba($primary-700, 0.35);
+  & > :not([hidden]) ~ :not([hidden]) {
+    margin-right: 0px;
+    margin-left: 0.5rem;
+  }
+  @include sm {
+    font-size: 0.75rem;
+    line-height: 1rem;
+  }
+}
+
+.home-hero-sky-blue__left-label {
+  height: 0.5rem;
+  width: 0.5rem;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  background-color: $emerald-400;
+  box-shadow: 0 0 0 3px rgba($emerald-400, 0.25);
+}
+
+.home-hero-sky-blue__left-title {
+  font-size: 1.875rem;
+  line-height: 2.25rem;
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: $slate-900;
+  @include sm {
+    font-size: 2.25rem;
+    line-height: 2.5rem;
+  }
+  @include lg {
+    font-size: 2.75rem;
+  }
+  @include xl {
+    font-size: 3rem;
+    line-height: 1;
+  }
+}
+
+.home-hero-sky-blue__left-label-3 {
+  margin-top: 0.25rem;
+  display: block;
+  color: $primary-700;
+}
+
+.home-hero-sky-blue__left-text {
+  max-width: 36rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  line-height: 1.625;
+  color: $slate-800;
+  @include sm {
+    font-size: 1rem;
+    line-height: 1.5rem;
+  }
+}
+
+.home-hero-sky-blue__left__key-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 1rem;
+  row-gap: 0.5rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+  color: $slate-800;
+  @include sm {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+  @include lg {
+    column-gap: 1.25rem;
+  }
+}
+
+.home-hero-sky-blue__left__key-highlights-row {
+  display: flex;
+  align-items: center;
+  & > :not([hidden]) ~ :not([hidden]) {
+    margin-right: 0px;
+    margin-left: 0.375rem;
+  }
+}
+
+.home-hero-sky-blue__left__key-highlights-icon {
+  height: 1rem;
+  width: 1rem;
+  flex-shrink: 0;
+  color: $emerald-600;
+}
+
+.home-hero-sky-blue__left__key-highlights-row-2 {
+  display: flex;
+  align-items: center;
+  & > :not([hidden]) ~ :not([hidden]) {
+    margin-right: 0px;
+    margin-left: 0.375rem;
+  }
+}
+
+.home-hero-sky-blue__left__key-highlights-icon-2 {
+  height: 1rem;
+  width: 1rem;
+  flex-shrink: 0;
+  color: $emerald-600;
+}
+
+.home-hero-sky-blue__left__key-highlights-row-3 {
+  display: flex;
+  align-items: center;
+  & > :not([hidden]) ~ :not([hidden]) {
+    margin-right: 0px;
+    margin-left: 0.375rem;
+  }
+}
+
+.home-hero-sky-blue__left__key-highlights-icon-3 {
+  height: 1rem;
+  width: 1rem;
+  flex-shrink: 0;
+  color: $emerald-600;
+}
+
+.home-hero-sky-blue__left__cta-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.625rem;
+  padding-top: 0.25rem;
+  @include sm {
+    gap: 0.75rem;
+  }
+}
+
+.home-hero-sky-blue__left__cta-buttons-link {
+  display: inline-flex;
+  transform: none;
+  align-items: center;
+  border-radius: 0.75rem;
+  background-color: $primary-600;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  padding-top: 0.625rem;
+  padding-bottom: 0.625rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  color: $white;
+  box-shadow: 0 10px 15px -3px rgba($primary-600, 0.3), 0 4px 6px -4px rgba($primary-600, 0.3);
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+  & > :not([hidden]) ~ :not([hidden]) {
+    margin-right: 0px;
+    margin-left: 0.5rem;
+  }
+  &:hover {
+    transform: translateY(-0.125rem);
+    background-color: $primary-700;
+  }
+  @include sm {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+}
+
+.home-hero-sky-blue__left__cta-buttons-icon {
+  height: 1rem;
+  width: 1rem;
+}
+
+.home-hero-sky-blue__left__cta-buttons-link-2 {
+  display: inline-flex;
+  transform: none;
+  align-items: center;
+  border-radius: 0.75rem;
+  border-width: 0px;
+  background-color: $emerald-600;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  padding-top: 0.625rem;
+  padding-bottom: 0.625rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  color: $white;
+  box-shadow: 0 10px 15px -3px rgba($emerald-600, 0.3), 0 4px 6px -4px rgba($emerald-600, 0.3);
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+  & > :not([hidden]) ~ :not([hidden]) {
+    margin-right: 0px;
+    margin-left: 0.5rem;
+  }
+  &:hover {
+    transform: translateY(-0.125rem);
+    background-color: $emerald-700;
+  }
+  @include sm {
+    padding-left: 1.35rem;
+    padding-right: 1.35rem;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+}
+
+.home-hero-sky-blue__left__cta-buttons-btn {
+  display: inline-flex;
+  transform: none;
+  align-items: center;
+  border-radius: 0.75rem;
+  background-image: linear-gradient(135deg, $sky-500, $blue-600);
+  padding-left: 1rem;
+  padding-right: 1rem;
+  padding-top: 0.625rem;
+  padding-bottom: 0.625rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  color: $white;
+  box-shadow: 0 10px 15px -3px rgba($blue-600, 0.3), 0 4px 6px -4px rgba($sky-500, 0.3);
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+  & > :not([hidden]) ~ :not([hidden]) {
+    margin-right: 0px;
+    margin-left: 0.5rem;
+  }
+  &:hover {
+    transform: translateY(-0.125rem);
+    background-image: linear-gradient(135deg, $sky-400, $blue-500);
+  }
+  @include sm {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+}
+
+.home-hero-sky-blue__left__cta-buttons-label-3 {
+  display: flex;
+  height: 1.25rem;
+  width: 1.25rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background-color: rgba($white, 0.22);
+  transition-property: background-color;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+  .group:hover & {
+    background-color: rgba($white, 0.35);
+  }
+  @include sm {
+    height: 1.375rem;
+    width: 1.375rem;
+  }
+}
+
+.home-hero-sky-blue__left__cta-buttons-icon-2 {
+  margin-left: 0.125rem;
+  height: 0.75rem;
+  width: 0.75rem;
+  fill: $white;
+  color: $white;
+  @include sm {
+    height: 0.875rem;
+    width: 0.875rem;
+  }
+}
+
+.home-hero-sky-blue__right {
+  position: relative;
+  width: 100%;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  border: 3px solid rgba($white, 0.88);
+  box-shadow:
+    0 24px 48px -12px rgba($primary-900, 0.22),
+    0 8px 20px -6px rgba($sky-600, 0.2);
+  background-color: $white;
+  user-select: none;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      0 28px 56px -12px rgba($primary-900, 0.26),
+      0 10px 24px -6px rgba($sky-600, 0.24);
+  }
+}
+
+.home-hero-sky-blue__right-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.home-key-metrics-ribbon {
+  border-bottom-width: 1px;
+  border-color: $slate-100;
+  background-color: $white;
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
+}
+
+.home-key-metrics-ribbon-box {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 80rem;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  @include sm {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+  @include lg {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+.home-key-metrics-ribbon-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+  text-align: center;
+  & > :not([hidden]) ~ :not([hidden]) {
+    border-top-width: 1px;
+    border-bottom-width: 0px;
+    border-color: $slate-100;
+  }
+  @include lg {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  @include lg {
+    & > :not([hidden]) ~ :not([hidden]) {
+      border-top-width: 0px;
+      border-bottom-width: 0px;
+      border-right-width: 0px;
+      border-left-width: 1px;
+    }
+  }
+}
+
+.home-key-metrics-ribbon-box-2 {
+  padding-top: 1rem;
+  @include lg {
+    padding-top: 0px;
+  }
+}
+
+.home-key-metrics-ribbon-box-3 {
+  font-size: 1.875rem;
+  line-height: 2.25rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: $primary-600;
+  @include sm {
+    font-size: 2.25rem;
+    line-height: 2.5rem;
+  }
+}
+
+.home-key-metrics-ribbon-text {
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+  color: $slate-600;
+}
+
+.home-key-metrics-ribbon-box-4 {
+  padding-top: 1rem;
+  @include lg {
+    padding-top: 0px;
+  }
+}
+
+.home-key-metrics-ribbon-box-5 {
+  font-size: 1.875rem;
+  line-height: 2.25rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: $primary-600;
+  @include sm {
+    font-size: 2.25rem;
+    line-height: 2.5rem;
+  }
+}
+
+.home-key-metrics-ribbon-text-2 {
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+  color: $slate-600;
+}
+
+.home-key-metrics-ribbon-box-6 {
+  padding-top: 1rem;
+  @include lg {
+    padding-top: 0px;
+  }
+}
+
+.home-key-metrics-ribbon-box-7 {
+  font-size: 1.875rem;
+  line-height: 2.25rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: $primary-600;
+  @include sm {
+    font-size: 2.25rem;
+    line-height: 2.5rem;
+  }
+}
+
+.home-key-metrics-ribbon-text-3 {
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+  color: $slate-600;
+}
+
+.home-key-metrics-ribbon-box-8 {
+  padding-top: 1rem;
+  @include lg {
+    padding-top: 0px;
+  }
+}
+
+.home-key-metrics-ribbon-box-9 {
+  font-size: 1.875rem;
+  line-height: 2.25rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: $primary-600;
+  @include sm {
+    font-size: 2.25rem;
+    line-height: 2.5rem;
+  }
+}
+
+.home-key-metrics-ribbon-text-4 {
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+  color: $slate-600;
+}
+
+.home-core-divisions-overview {
+  background-color: rgb(245 242 236 / 1);
+  padding-top: 2.25rem;
+  padding-bottom: 2.25rem;
+}
+
+.home-core-divisions-overview-box {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 80rem;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  @include sm {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+  @include lg {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+.home-core-divisions-overview-box-2 {
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 3.5rem;
+  max-width: 42rem;
+  text-align: center;
+  & > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 0.75rem;
+    margin-bottom: 0px;
+  }
+}
+
+.home-core-divisions-overview-box-3 {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: $primary-600;
+}
+
+.home-core-divisions-overview-title {
+  font-size: 1.875rem;
+  line-height: 2.25rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: $slate-900;
+  @include sm {
+    font-size: 2.25rem;
+    line-height: 2.5rem;
+  }
+}
+
+.home-core-divisions-overview-text {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  line-height: 1.625;
+  color: $slate-600;
+}
+
+.home-core-divisions-overview-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 1.5rem;
+  @include sm {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  @include lg {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.home-core-divisions-overview-stack {
+  display: flex;
+  flex-direction: column;
+  border-radius: 1.5rem;
+  border-width: 1px;
+  border-color: $slate-100;
+  background-color: $white;
+  padding: 1.75rem;
+  box-shadow: 0 1px 2px 0 rgba($black, 0.05);
+  & > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 1rem;
+    margin-bottom: 0px;
+  }
+}
+
+.home-core-divisions-overview-circle {
+  display: flex;
+  height: 3.5rem;
+  width: 3.5rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  box-shadow: 0 1px 2px 0 rgba($black, 0.05);
+  transition-property: transform;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 300ms;
+  .group:hover & {
+    transform: scale(1.1);
+  }
+}
+
+.home-core-divisions-overview-box-4 {
+  height: 1.75rem;
+  width: 1.75rem;
+}
+
+.home-core-divisions-overview-title-2 {
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+  font-weight: 700;
+  line-height: 1.375;
+  color: $slate-900;
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+  .group:hover & {
+    color: $primary-600;
+  }
+}
+
+.home-core-divisions-overview-text-2 {
+  flex: 1 1 0%;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  line-height: 1.625;
+  color: $slate-600;
+}
+
+.home-core-divisions-overview-link {
+  margin-top: 0.25rem;
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+  padding-top: 0.625rem;
+  padding-bottom: 0.625rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 700;
+  color: $white;
+  box-shadow: 0 1px 2px 0 rgba($black, 0.05);
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 300ms;
+  & > :not([hidden]) ~ :not([hidden]) {
+    margin-right: 0px;
+    margin-left: 0.5rem;
+  }
+  &:hover {
+    transform: translateY(-0.125rem);
+    opacity: 0.9;
+  }
+}
+
+.home-core-divisions-overview-icon {
+  height: 0.875rem;
+  width: 0.875rem;
+}
+
+.home-featured-products-showcase {
+  background-color: $slate-50;
+  padding-top: 1.75rem;
+  padding-bottom: 1.75rem;
+  @include sm {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+  }
+}
+
+.home-featured-products-showcase-box {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 80rem;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  @include sm {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+  @include lg {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+.home-featured-products-showcase-stack {
+  margin-bottom: 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  @include md {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+}
+
+.home-featured-products-showcase-box-3 {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: $primary-600;
+}
+
+.home-featured-products-showcase-title {
+  margin-top: 0.25rem;
+  font-size: 1.875rem;
+  line-height: 2.25rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: $slate-900;
+  @include sm {
+    font-size: 2.25rem;
+    line-height: 2.5rem;
+  }
+}
+
+.home-featured-products-showcase-link {
+  margin-top: 1rem;
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 700;
+  color: $primary-600;
+  & > :not([hidden]) ~ :not([hidden]) {
+    margin-right: 0px;
+    margin-left: 0.5rem;
+  }
+  &:hover {
+    color: $primary-700;
+  }
+  @include md {
+    margin-top: 0px;
+  }
+}
+
+.home-featured-products-showcase-icon {
+  height: 1rem;
+  width: 1rem;
+}
+
+.home-featured-products-showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 2rem;
+  @include sm {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  @include lg {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.home-featured-products-showcase-stack-2 {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  border-radius: 1rem;
+  border-width: 1px;
+  border-color: $slate-200;
+  background-color: $white;
+  box-shadow: 0 1px 2px 0 rgba($black, 0.05);
+}
+
+.home-featured-products-showcase-row {
+  position: relative;
+  display: flex;
+  height: 15rem;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba($slate-100, 0.6);
+  padding: 4rem 1.5rem 1.5rem;
+  overflow: hidden;
+  box-sizing: border-box;
+
+}
+
+.home-featured-products-showcase-label-2 {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  z-index: 2;
+  border-radius: 0.375rem;
+  background-color: $blue-600;
+  padding: 0.25rem 0.625rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  color: $white;
+  box-shadow: 0 1px 2px 0 rgba($black, 0.05);
+}
+
+.home-featured-products-showcase-label-3 {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 2;
+  border-radius: 9999px;
+  border: 1px solid $slate-200;
+  background-color: $white;
+  padding: 0.125rem 0.5rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+  color: $slate-500;
+}
+
+.home-featured-products-showcase-img {
+  display: block;
+  max-height: 10.5rem;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  object-position: center;
+  transform: none;
+  transition: none;
+  flex-shrink: 0;
+}
+
+.home-featured-products-showcase-box-5 {
+  padding: 1.5rem;
+  & > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 0.75rem;
+    margin-bottom: 0px;
+  }
+}
+
+.home-featured-products-showcase-title-2 {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  font-weight: 700;
+  color: $slate-900;
+}
+
+.home-featured-products-showcase-text {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  color: $primary-600;
+}
+
+.home-featured-products-showcase-text-2 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  line-height: 1.625;
+  color: $slate-600;
+}
+
+.home-featured-products-showcase-row-2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top-width: 1px;
+  border-color: $slate-100;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+  padding-bottom: 1.5rem;
+  padding-top: 0.5rem;
+}
+
+.home-featured-products-showcase-link-2 {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 700;
+  color: $primary-600;
+  & > :not([hidden]) ~ :not([hidden]) {
+    margin-right: 0px;
+    margin-left: 0.375rem;
+  }
+  &:hover {
+    color: $primary-700;
+  }
+}
+
+.home-featured-products-showcase-icon-2 {
+  height: 1rem;
+  width: 1rem;
+}
+
+.home-featured-products-showcase-link-3 {
+  border-radius: 0.5rem;
+  background-color: $slate-100;
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
+  padding-top: 0.375rem;
+  padding-bottom: 0.375rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  color: $slate-700;
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+  &:hover {
+    background-color: $blue-50;
+    color: $primary-600;
+  }
+}
+
+.home-we-deal-different {
+  border-top-width: 1px;
+  border-color: $slate-200;
+  background-image: linear-gradient(to bottom, rgba($blue-50, 0.5), $white, rgba($blue-50, 0.4) );
+  padding-top: 1.5rem;
+  padding-bottom: 2rem;
+}
+
+.home-we-deal-different-box {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 80rem;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  @include sm {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+  @include lg {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+.home-we-deal-different-box-2 {
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 1.5rem;
+  max-width: 42rem;
+  text-align: center;
+  & > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 0.375rem;
+    margin-bottom: 0px;
+  }
+}
+
+.home-we-deal-different-card {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9999px;
+  border-width: 1px;
+  border-color: $blue-100;
+  background-color: $blue-50;
+  padding-left: 0.875rem;
+  padding-right: 0.875rem;
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: $primary-600;
+}
+
+.home-we-deal-different-title {
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: $slate-900;
+  @include sm {
+    font-size: 1.875rem;
+    line-height: 2.25rem;
+  }
+  @include lg {
+    font-size: 2.25rem;
+    line-height: 2.5rem;
+  }
+}
+
+.home-we-deal-different-text {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: $slate-600;
+}
+
+.home-we-deal-different-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.home-we-deal-different__left-arrow {
+  position: absolute;
+  left: 0px;
+  z-index: 10;
+  display: flex;
+  height: 2.5rem;
+  width: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background-color: rgba($slate-800, 0.85);
+  color: $white;
+  box-shadow: 0 4px 6px -1px rgba($black, 0.1), 0 2px 4px -2px rgba($black, 0.1);
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+  &:hover {
+    background-color: $primary-600;
+  }
+  @include sm {
+    left: -0.75rem;
+  }
+}
+
+.home-we-deal-different__left-arrow-icon {
+  height: 1.25rem;
+  width: 1.25rem;
+}
+
+.home-we-deal-different__movable-dosage-forms {
+  margin-left: 2.5rem;
+  margin-right: 2.5rem;
+  width: 100%;
+  overflow: hidden;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+  @include sm {
+    margin-left: 3rem;
+    margin-right: 3rem;
+  }
+}
+
+.home-we-deal-different__movable-dosage-forms-row {
+  display: flex;
+  align-items: flex-start;
+}
+
+.home-we-deal-different__movable-dosage-forms-row--m1 {
+  transition-property: transform;
+  transition-duration: 500ms;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.home-we-deal-different__movable-dosage-forms-stack {
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  align-items: center;
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
+  text-align: center;
+}
+
+.home-we-deal-different__movable-dosage-forms-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  & > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 0.75rem;
+    margin-bottom: 0px;
+  }
+  &:focus {
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+  }
+}
+
+.home-we-deal-different__movable-dosage-forms-circle {
+  display: flex;
+  height: 9rem;
+  width: 9rem;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 9999px;
+  border-width: 2px;
+  border-color: $blue-100;
+  background-color: $white;
+  padding: 0.5rem;
+  box-shadow: 0 8px 24px rgba($slate-900, 0.08);
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 300ms;
+  .group:hover & {
+    transform: translateY(-0.25rem);
+    border-color: $primary-500;
+    box-shadow: 0 10px 15px -3px rgba($black, 0.1), 0 4px 6px -4px rgba($black, 0.1);
+  }
+  @include sm {
+    height: 11rem;
+    width: 11rem;
+  }
+}
+
+.home-we-deal-different__movable-dosage-forms-img {
+  height: 100%;
+  width: 100%;
+  object-fit: contain;
+  transition-property: transform;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 300ms;
+  .group:hover & {
+    transform: scale(1.1);
+  }
+}
+
+.home-we-deal-different__movable-dosage-forms-label {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: $slate-800;
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+  .group:hover & {
+    color: $primary-600;
+  }
+  @include sm {
+    font-size: 1rem;
+    line-height: 1.5rem;
+  }
+}
+
+.home-we-deal-different__right-arrow {
+  position: absolute;
+  right: 0px;
+  z-index: 10;
+  display: flex;
+  height: 2.5rem;
+  width: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background-color: rgba($slate-800, 0.85);
+  color: $white;
+  box-shadow: 0 4px 6px -1px rgba($black, 0.1), 0 2px 4px -2px rgba($black, 0.1);
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+  &:hover {
+    background-color: $primary-600;
+  }
+  @include sm {
+    right: -0.75rem;
+  }
+}
+
+.home-we-deal-different__right-arrow-icon {
+  height: 1.25rem;
+  width: 1.25rem;
+}
+
+.home-client-trust {
+  border-top-width: 1px;
+  border-color: $slate-200;
+  background-color: $slate-50;
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+}
+
+.home-client-trust-box {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 80rem;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  text-align: center;
+  @include sm {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+  @include lg {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+.home-client-trust-eyebrow {
+  margin-bottom: 0.375rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: $primary-600;
+}
+
+.home-client-trust-title {
+  margin-bottom: 2rem;
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: $slate-900;
+  @include sm {
+    font-size: 1.875rem;
+    line-height: 2.25rem;
+  }
+}
+
+.home-client-trust-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  justify-content: center;
+  gap: 0.875rem;
+  @include sm {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  @include md {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  @include lg {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  @include xl {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+}
+
+.home-client-trust-card {
+  display: flex;
+  height: 4.75rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.75rem;
+  border-width: 1px;
+  border-color: rgba($slate-200, 0.85);
+  background-color: $white;
+  padding: 0.625rem 0.75rem;
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 300ms;
+  &:hover {
+    transform: translateY(-0.125rem);
+    border-color: rgba($primary-500, 0.3);
+    box-shadow: 0 6px 14px -3px rgba($primary-900, 0.1), 0 2px 4px -2px rgba($black, 0.06);
+  }
+}
+
+.home-client-trust-img {
+  max-height: 3.1rem;
+  max-width: 100%;
+  width: auto;
+  object-fit: contain;
+  transition-property: transform;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 300ms;
+  &:hover {
+    transform: scale(1.06);
+  }
+}
+
+.home-certifications-clean-badge {
+  border-top-width: 1px;
+  border-color: $slate-200;
+  background-color: $white;
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+  @include sm {
+    padding-top: 2.25rem;
+    padding-bottom: 2.25rem;
+  }
+}
+
+.home-certifications-clean-badge-box {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 80rem;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  @include sm {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+  @include lg {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+.home-certifications-clean-badge-box-2 {
+  margin-bottom: 2.5rem;
+  text-align: center;
+}
+
+.home-certifications-clean-badge-text {
+  margin-bottom: 0.25rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: $primary-600;
+}
+
+.home-certifications-clean-badge-title {
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: $slate-900;
+  @include sm {
+    font-size: 1.875rem;
+    line-height: 2.25rem;
+  }
+}
+
+.home-certifications-clean-badge-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.home-certifications-clean-badge__left-arrow {
+  position: absolute;
+  left: 0px;
+  z-index: 10;
+  display: flex;
+  height: 2.5rem;
+  width: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background-color: rgba($slate-700, 0.8);
+  color: $white;
+  box-shadow: 0 4px 6px -1px rgba($black, 0.1), 0 2px 4px -2px rgba($black, 0.1);
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+  &:hover {
+    background-color: $primary-600;
+  }
+  @include sm {
+    left: -0.75rem;
+  }
+}
+
+.home-certifications-clean-badge__left-arrow-icon {
+  height: 1.25rem;
+  width: 1.25rem;
+}
+
+.home-certifications-clean-badge__carousel-viewport {
+  margin-left: 2rem;
+  margin-right: 2rem;
+  width: 100%;
+  overflow: hidden;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+  @include sm {
+    margin-left: 2.5rem;
+    margin-right: 2.5rem;
+  }
+}
+
+.home-certifications-clean-badge__carousel-viewport-row {
+  display: flex;
+  align-items: center;
+}
+
+.home-certifications-clean-badge__carousel-viewport-row--m1 {
+  transition-property: transform;
+  transition-duration: 700ms;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.home-certifications-clean-badge__carousel-viewport-row-2 {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
+  @include sm {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+
+.home-certifications-clean-badge__carousel-viewport-circle {
+  display: flex;
+  height: 9rem;
+  width: 9rem;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 9999px;
+  border-width: 4px;
+  border-color: $white;
+  background-color: $white;
+  padding: 0.375rem;
+  box-shadow: 0 8px 28px rgba($slate-900, 0.12);
+  transition-property: transform;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 300ms;
+  &:hover {
+    transform: scale(1.05);
+  }
+  @include sm {
+    height: 10rem;
+    width: 10rem;
+  }
+}
+
+.home-certifications-clean-badge__carousel-viewport-img {
+  height: 100%;
+  width: 100%;
+  border-radius: 9999px;
+  object-fit: contain;
+}
+
+.home-certifications-clean-badge__right-arrow {
+  position: absolute;
+  right: 0px;
+  z-index: 10;
+  display: flex;
+  height: 2.5rem;
+  width: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background-color: rgba($slate-400, 0.8);
+  color: $white;
+  box-shadow: 0 4px 6px -1px rgba($black, 0.1), 0 2px 4px -2px rgba($black, 0.1);
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+  &:hover {
+    background-color: $primary-600;
+  }
+  @include sm {
+    right: -0.75rem;
+  }
+}
+
+.home-certifications-clean-badge__right-arrow-icon {
+  height: 1.25rem;
+  width: 1.25rem;
+}
+
+.home-customer-reviews-seamless {
+  border-top-width: 1px;
+  border-color: $slate-200;
+  background-color: $slate-50;
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+  @include sm {
+    padding-top: 2.25rem;
+    padding-bottom: 2.25rem;
+  }
+}
+
+.home-customer-reviews-seamless-box {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 80rem;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  @include sm {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+  @include lg {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+.home-customer-reviews-seamless-box-2 {
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 3rem;
+  max-width: 42rem;
+  text-align: center;
+  & > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 0.5rem;
+    margin-bottom: 0px;
+  }
+}
+
+.home-customer-reviews-seamless-card {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9999px;
+  border-width: 1px;
+  border-color: $blue-100;
+  background-color: $blue-50;
+  padding-left: 0.875rem;
+  padding-right: 0.875rem;
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: $primary-600;
+}
+
+.home-customer-reviews-seamless-title {
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: $slate-900;
+  @include sm {
+    font-size: 1.875rem;
+    line-height: 2.25rem;
+  }
+  @include lg {
+    font-size: 2.25rem;
+    line-height: 2.5rem;
+  }
+}
+
+.home-customer-reviews-seamless-text {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: $slate-500;
+}
+
+.home-customer-reviews-seamless-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.home-customer-reviews-seamless__left-arrow {
+  position: absolute;
+  left: -0.75rem;
+  z-index: 10;
+  display: none;
+  height: 2.5rem;
+  width: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border-width: 1px;
+  border-color: $slate-200;
+  background-color: $white;
+  color: $slate-600;
+  box-shadow: 0 4px 6px -1px rgba($black, 0.1), 0 2px 4px -2px rgba($black, 0.1);
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+  &:hover {
+    border-color: $primary-600;
+    background-color: $primary-600;
+    color: $white;
+  }
+  @include sm {
+    display: flex;
+  }
+  @include lg {
+    left: -1.25rem;
+  }
+}
+
+.home-customer-reviews-seamless__left-arrow-icon {
+  height: 1.25rem;
+  width: 1.25rem;
+}
+
+.home-customer-reviews-seamless__carousel-viewport {
+  width: 100%;
+  overflow: hidden;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+  @include sm {
+    margin-left: 1.5rem;
+    margin-right: 1.5rem;
+  }
+}
+
+.home-customer-reviews-seamless__carousel-viewport-row {
+  display: flex;
+  align-items: stretch;
+}
+
+.home-customer-reviews-seamless__carousel-viewport-row--m1 {
+  transition-property: transform;
+  transition-duration: 500ms;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.home-customer-reviews-seamless__carousel-viewport-stack {
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
+}
+
+.home-customer-reviews-seamless__carousel-viewport__speech-bubble-card {
+  position: relative;
+  display: flex;
+  min-height: 210px;
+  flex: 1 1 0%;
+  flex-direction: column;
+  justify-content: space-between;
+  border-radius: 1rem;
+  border-width: 1px;
+  border-color: rgba($slate-200, 0.8);
+  background-color: $white;
+  padding: 1.75rem;
+  box-shadow: 0 8px 28px rgba($slate-900, 0.06);
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 300ms;
+  &:hover {
+    box-shadow: 0 10px 15px -3px rgba($black, 0.1), 0 4px 6px -4px rgba($black, 0.1);
+  }
+}
+
+.home-customer-reviews-seamless__carousel-viewport__speech-bubble-card-row {
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.home-customer-reviews-seamless__carousel-viewport__speech-bubble-card-row-2 {
+  display: flex;
+  align-items: center;
+  & > :not([hidden]) ~ :not([hidden]) {
+    margin-right: 0px;
+    margin-left: 0.25rem;
+  }
+}
+
+.home-customer-reviews-seamless__carousel-viewport__speech-bubble-card-icon {
+  height: 1rem;
+  width: 1rem;
+  fill: $amber-400;
+  color: $amber-400;
+}
+
+.home-customer-reviews-seamless__carousel-viewport__speech-bubble-card-icon-2 {
+  height: 1.5rem;
+  width: 1.5rem;
+  flex-shrink: 0;
+  color: $blue-100;
+}
+
+.home-customer-reviews-seamless__carousel-viewport__speech-bubble-card-text {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  line-height: 1.625;
+  color: $slate-600;
+}
+
+.home-customer-reviews-seamless__carousel-viewport__speech-bubble-card__speech-bubble-pointer {
+  position: absolute;
+  bottom: -0.5rem;
+  left: 2rem;
+  height: 1rem;
+  width: 1rem;
+  transform: rotate(45deg);
+  border-right-width: 1px;
+  border-bottom-width: 1px;
+  border-color: rgba($slate-200, 0.8);
+  background-color: $white;
+}
+
+.home-customer-reviews-seamless__carousel-viewport__reviewer-profile {
+  margin-top: 1.5rem;
+  display: flex;
+  align-items: center;
+  padding-left: 0.75rem;
+  & > :not([hidden]) ~ :not([hidden]) {
+    margin-right: 0px;
+    margin-left: 0.875rem;
+  }
+}
+
+.home-customer-reviews-seamless__carousel-viewport__reviewer-profile-circle {
+  display: flex;
+  height: 3rem;
+  width: 3rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border-width: 2px;
+  border-color: $white;
+  background-image: linear-gradient(to bottom right, $blue-50, $indigo-100 );
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 800;
+  color: $primary-600;
+  box-shadow: 0 4px 6px -1px rgba($black, 0.1), 0 2px 4px -2px rgba($black, 0.1);
+}
+
+.home-customer-reviews-seamless__carousel-viewport__reviewer-profile-title {
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: $slate-900;
+}
+
+.home-customer-reviews-seamless__carousel-viewport__reviewer-profile-text {
+  margin-top: 0.125rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+  color: $slate-500;
+}
+
+.home-customer-reviews-seamless__right-arrow {
+  position: absolute;
+  right: -0.75rem;
+  z-index: 10;
+  display: none;
+  height: 2.5rem;
+  width: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border-width: 1px;
+  border-color: $slate-200;
+  background-color: $white;
+  color: $slate-600;
+  box-shadow: 0 4px 6px -1px rgba($black, 0.1), 0 2px 4px -2px rgba($black, 0.1);
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+  &:hover {
+    border-color: $primary-600;
+    background-color: $primary-600;
+    color: $white;
+  }
+  @include sm {
+    display: flex;
+  }
+  @include lg {
+    right: -1.25rem;
+  }
+}
+
+.home-customer-reviews-seamless__right-arrow-icon {
+  height: 1.25rem;
+  width: 1.25rem;
+}
+
+.home-customer-reviews-seamless__dot-indicators {
+  margin-top: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  & > :not([hidden]) ~ :not([hidden]) {
+    margin-right: 0px;
+    margin-left: 0.5rem;
+  }
+}
+
+.home-customer-reviews-seamless__dot-indicators-btn {
+  height: 0.5rem;
+  border-radius: 9999px;
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 300ms;
+}
+
+.home-customer-reviews-seamless__dot-indicators-btn--m1 {
+  width: 1.75rem;
+  background-color: $primary-600;
+}
+
+.home-customer-reviews-seamless__dot-indicators-btn--m2 {
+  width: 0.5rem;
+  background-color: $slate-300;
+  &:hover {
+    background-color: $slate-400;
+  }
+}
+
+.home-video-modal-row {
+  position: fixed;
+  inset: 0px;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem;
+  @include sm {
+    padding: 1.5rem;
+  }
+}
+
+.home-video-modal-overlay {
+  position: absolute;
+  inset: 0px;
+  background-color: rgba($slate-950, 0.9);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.home-video-modal-card {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 56rem;
+  overflow: hidden;
+  border-radius: 1rem;
+  border-width: 1px;
+  border-color: rgba($white, 0.15);
+  background-color: $slate-950;
+  box-shadow: 0 25px 50px -12px rgba($black, 0.25);
+}
+
+.home-video-modal__modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border-bottom-width: 1px;
+  border-color: rgba($white, 0.1);
+  background-color: $slate-900;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.home-video-modal__modal-header-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  color: $white;
+  @include sm {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+}
+
+.home-video-modal__modal-header-row {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  & > :not([hidden]) ~ :not([hidden]) {
+    margin-right: 0px;
+    margin-left: 0.5rem;
+  }
+}
+
+.home-video-modal__modal-header-link {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 0.5rem;
+  border-width: 1px;
+  border-color: rgba($sky-400, 0.3);
+  background-color: rgba($sky-500, 0.15);
+  padding-left: 0.625rem;
+  padding-right: 0.625rem;
+  padding-top: 0.375rem;
+  padding-bottom: 0.375rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  color: $sky-300;
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+  & > :not([hidden]) ~ :not([hidden]) {
+    margin-right: 0px;
+    margin-left: 0.375rem;
+  }
+  &:hover {
+    background-color: rgba($sky-500, 0.25);
+    color: $white;
+  }
+}
+
+.home-video-modal__modal-header-icon {
+  height: 0.875rem;
+  width: 0.875rem;
+}
+
+.home-video-modal__modal-header-btn {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 0.5rem;
+  background-color: rgba($white, 0.1);
+  padding-left: 0.625rem;
+  padding-right: 0.625rem;
+  padding-top: 0.375rem;
+  padding-bottom: 0.375rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  color: $slate-300;
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+  & > :not([hidden]) ~ :not([hidden]) {
+    margin-right: 0px;
+    margin-left: 0.25rem;
+  }
+  &:hover {
+    background-color: rgba($white, 0.2);
+    color: $white;
+  }
+}
+
+.home-video-modal__modal-header-icon-2 {
+  height: 1rem;
+  width: 1rem;
+}
+
+.home-video-modal__responsive-16 {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  min-height: 220px;
+  width: 100%;
+  background-color: $black;
+  @include sm {
+    min-height: 380px;
+  }
+}
+
+.home-video-modal__responsive-16-frame {
+  position: absolute;
+  inset: 0px;
+  height: 100%;
+  width: 100%;
+  border-width: 0px;
+}
+
+// ---- division card colour themes ----
+.division-icon-bg--blue { background-color: $blue-100; }
+.division-icon-bg--purple { background-color: $purple-100; }
+.division-icon-bg--red { background-color: $red-100; }
+.division-icon-bg--indigo { background-color: $indigo-100; }
+
+.division-icon--blue { color: $blue-600; }
+.division-icon--purple { color: $purple-600; }
+.division-icon--red { color: $red-600; }
+.division-icon--indigo { color: $indigo-600; }
+
+.division-btn--blue {
+  background-color: $blue-600;
+  &:hover { background-color: $blue-700; }
+}
+.division-btn--purple {
+  background-color: $purple-600;
+  &:hover { background-color: $purple-700; }
+}
+.division-btn--red {
+  background-color: $red-600;
+  &:hover { background-color: $red-700; }
+}
+.division-btn--indigo {
+  background-color: $indigo-600;
+  &:hover { background-color: $indigo-700; }
+}
+
+// ---- component-specific styles (pre-existing) ----
 .modal-enter-active,
 .modal-leave-active {
   transition: opacity 0.3s ease;
@@ -991,5 +2997,10 @@ const categoryCards = [
 .modal-enter-from .relative,
 .modal-leave-to .relative {
   transform: scale(0.94);
+}
+
+/* Hero: light sky-blue banner matching the product photo's sky theme */
+.hero-sky {
+  background: linear-gradient(105deg, #e8f6ff 0%, #c6e8fc 38%, #83cbf5 72%, #4fb0ee 100%);
 }
 </style>

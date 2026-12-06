@@ -1,5 +1,5 @@
 import { createApp } from 'vue'
-import './style.css'
+import './styles/main.scss'
 import reveal from './directives/reveal.js'
 
 import App from './App.vue'

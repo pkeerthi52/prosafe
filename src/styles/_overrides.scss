@@ -1,0 +1,19 @@
+@use './globalVariables' as *;
+
+// =============================================================================
+// Global Overrides
+// Place project-wide or third-party style overrides here so component styles
+// stay cleanly scoped and maintainable.
+// =============================================================================
+
+// Ensure Lucide SVG icons inherit stroke cleanly and never shrink inside flex rows
+svg.lucide {
+  flex-shrink: 0;
+}
+
+// Smooth focus-visible ring override for keyboard accessibility
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid rgba($primary-500, 0.5);
+  outline-offset: 2px;
+}

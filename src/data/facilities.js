@@ -31,7 +31,7 @@ export const facilities = [
     id: 'manufacturing-plant',
     name: 'State-of-the-Art Manufacturing Plant',
     subtitle: 'Aseptic BFS & Formulations Processing',
-    image: '/facilities/3.png',
+    image: '/facilities/4.png',
     badge: 'Advanced Technology',
     description: 'Located in Mallepalle, Sangareddy District, Telangana, our manufacturing facility is custom-designed specifically for probiotics fermentation and sterile packaging. Equipped with Blow-Fill-Seal (BFS) technology, our unit produces millions of tamper-proof, single-dose vials per month with zero human intervention during filling.',
     points: [
@@ -45,7 +45,7 @@ export const facilities = [
     id: 'research-development',
     name: 'Research & Development (R&D)',
     subtitle: 'Pioneering Next-Generation Probiotics',
-    image: '/facilities/4.png',
+    image: '/facilities/3.png',
     badge: 'Innovation Driven',
     description: 'Driven by scientific inquiry, our R&D wing develops tailored probiotic strains with enhanced survival against gastric acid and bile salts. Our dedicated microbiologists collaborate with academic and clinical institutions to invent novel synbiotics and functional applications for both human and veterinary health.',
     points: [

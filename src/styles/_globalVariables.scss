@@ -1,0 +1,171 @@
+// =============================================================================
+// Global SCSS Variables, Design Tokens & Responsive Breakpoint Mixins
+// Auto-injected into every component's <style lang="scss" scoped> via vite.config.js
+// =============================================================================
+
+// Brand & Primary Palette
+$primary-50: #eff6ff;
+$primary-100: #dbeafe;
+$primary-200: #bfdbfe;
+$primary-500: #024cc7;
+$primary-600: #003e84;
+$primary-700: #002f65;
+$primary-800: #002047;
+$primary-900: #00132b;
+
+$brand-blue: #024cc7;
+$brand-dark: #0a192f;
+$brand-accent: #00c0f3;
+$brand-light: #f8fafc;
+$brand-navy: #003366;
+$brand-green: #10b981;
+
+// Neutrals
+$white: #ffffff;
+$black: #000000;
+
+$slate-50: #f8fafc;
+$slate-100: #f1f5f9;
+$slate-200: #e2e8f0;
+$slate-300: #cbd5e1;
+$slate-400: #94a3b8;
+$slate-500: #64748b;
+$slate-600: #475569;
+$slate-700: #334155;
+$slate-800: #1e293b;
+$slate-900: #0f172a;
+$slate-950: #020617;
+
+$gray-200: #e5e7eb;
+
+// Extended Color Scales
+$blue-50: #eff6ff;
+$blue-100: #dbeafe;
+$blue-200: #bfdbfe;
+$blue-300: #93c5fd;
+$blue-400: #60a5fa;
+$blue-500: #3b82f6;
+$blue-600: #2563eb;
+$blue-700: #1d4ed8;
+$blue-900: #1e3a8a;
+$blue-950: #172554;
+
+$sky-50: #f0f9ff;
+$sky-200: #bae6fd;
+$sky-300: #7dd3fc;
+$sky-400: #38bdf8;
+$sky-500: #0ea5e9;
+$sky-600: #0284c7;
+
+$cyan-400: #22d3ee;
+$cyan-700: #0e7490;
+
+$teal-700: #0f766e;
+
+$emerald-50: #ecfdf5;
+$emerald-100: #d1fae5;
+$emerald-200: #a7f3d0;
+$emerald-300: #6ee7b7;
+$emerald-400: #34d399;
+$emerald-500: #10b981;
+$emerald-600: #059669;
+$emerald-700: #047857;
+$emerald-800: #065f46;
+
+$green-500: #22c55e;
+$lime-700: #4d7c0f;
+
+$yellow-400: #facc15;
+$amber-100: #fef3c7;
+$amber-400: #fbbf24;
+$amber-500: #f59e0b;
+$amber-600: #d97706;
+$amber-800: #92400e;
+
+$orange-600: #ea580c;
+
+$red-100: #fee2e2;
+$red-600: #dc2626;
+$red-700: #b91c1c;
+
+$rose-400: #fb7185;
+$rose-500: #f43f5e;
+$pink-600: #db2777;
+
+$purple-100: #f3e8ff;
+$purple-600: #9333ea;
+$purple-700: #7e22ce;
+
+$violet-500: #8b5cf6;
+
+$indigo-50: #eef2ff;
+$indigo-100: #e0e7ff;
+$indigo-500: #6366f1;
+$indigo-600: #4f46e5;
+$indigo-700: #4338ca;
+$indigo-900: #312e81;
+
+// Typography
+$font-sans: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+$font-inter: 'Inter', system-ui, sans-serif;
+
+// Breakpoints
+$bp-sm: 640px;
+$bp-md: 768px;
+$bp-lg: 1024px;
+$bp-xl: 1280px;
+$bp-xxl: 1536px;
+
+// Layout & Elevation
+$container-max-width: 80rem; // 1280px
+$transition-base: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+$shadow-brand: 0 10px 30px -10px rgba(2, 76, 199, 0.15);
+$shadow-card-hover: 0 24px 40px -12px rgba(2, 76, 199, 0.22);
+
+// Brand Royal Navy Surfaces (matches logo & hero badge #003e84)
+$brand-bar-bg: linear-gradient(90deg, $primary-700 0%, $primary-600 50%, $primary-700 100%);
+$brand-header-bg: linear-gradient(105deg, $primary-700 0%, $primary-600 55%, #004ea8 100%);
+$brand-footer-bg: linear-gradient(160deg, $primary-600 0%, $primary-700 60%, $primary-800 100%);
+
+// Responsive Mixins
+@mixin sm {
+  @media (min-width: $bp-sm) {
+    @content;
+  }
+}
+
+@mixin md {
+  @media (min-width: $bp-md) {
+    @content;
+  }
+}
+
+@mixin lg {
+  @media (min-width: $bp-lg) {
+    @content;
+  }
+}
+
+@mixin xl {
+  @media (min-width: $bp-xl) {
+    @content;
+  }
+}
+
+@mixin xxl {
+  @media (min-width: $bp-xxl) {
+    @content;
+  }
+}
+
+@mixin min-w($width) {
+  @media (min-width: $width) {
+    @content;
+  }
+}
+
+@mixin max-w($width) {
+  @media (max-width: $width) {
+    @content;
+  }
+}
