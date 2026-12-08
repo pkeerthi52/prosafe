@@ -105,7 +105,7 @@
                 <ArrowRight class="product-detail-main-detail__right__action-buttons-icon" />
               </router-link>
               <a
-                href="/products/DOC-20200213-WA0055. (1).pdf"
+                href="/products/Prosafe-Official-Brochure.pdf"
                 target="_blank"
                 class="product-detail-main-detail__right__action-buttons-link-2"
               >

@@ -73,7 +73,7 @@
                 <ArrowRight class="facilities-active-facility-detailed-icon-2" />
               </router-link>
               <a
-                href="/products/DOC-20200213-WA0055. (1).pdf"
+                href="/products/Prosafe-Official-Brochure.pdf"
                 target="_blank"
                 class="facilities-active-facility-detailed-link-2"
               >
@@ -84,81 +84,30 @@
           </div>
 
           <div class="facilities-active-facility-detailed-box-4">
-            <div class="facilities-active-facility-detailed-card">
+            <div
+              v-if="item.images && item.images.length"
+              class="facilities-qc-grid"
+              :class="{ 'facilities-qc-grid--two': item.images.length === 2 }"
+            >
+              <div
+                v-for="(img, idx) in item.images"
+                :key="idx"
+                class="facilities-qc-card group"
+              >
+                <img
+                  :src="img.src"
+                  :alt="img.alt"
+                  loading="lazy"
+                  class="facilities-qc-img"
+                />
+              </div>
+            </div>
+            <div v-else class="facilities-active-facility-detailed-card">
               <img
                 :src="item.image"
                 :alt="item.name"
                 class="facilities-active-facility-detailed-img"
               />
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Facilities & Technological Edge -->
-    <section class="facilities-technological-edge">
-      <div class="facilities-technological-edge-box">
-        <div class="facilities-technological-edge-grid">
-          <div class="facilities-technological-edge-box-2">
-            <div class="facilities-technological-edge-box-3">Manufacturing Superiority</div>
-            <h2 class="facilities-technological-edge-title">
-              State-of-the-Art Aseptic Blow-Fill-Seal (BFS) Infrastructure
-            </h2>
-            <p class="facilities-technological-edge-text">
-              Our purpose-built facility in Telangana operates automated Blow-Fill-Seal (BFS), syrup-filling, sachet, capsule, and tablet lines under strict Class 100 / Grade A aseptic controls — delivering shelf-stable probiotic formulations across multiple dosage forms under one roof.
-            </p>
-
-            <ul class="facilities-technological-edge-list">
-              <li class="facilities-technological-edge-item">
-                <div class="facilities-technological-edge-circle">
-                  <Check class="facilities-technological-edge-icon" />
-                </div>
-                <span>Zero particulate contamination with Grade A continuous laminar airflow</span>
-              </li>
-              <li class="facilities-technological-edge-item-2">
-                <div class="facilities-technological-edge-circle-2">
-                  <Check class="facilities-technological-edge-icon-2" />
-                </div>
-                <span>Thermal stability profiling under stringent ICH Zone IVb conditions</span>
-              </li>
-              <li class="facilities-technological-edge-item-3">
-                <div class="facilities-technological-edge-circle-3">
-                  <Check class="facilities-technological-edge-icon-3" />
-                </div>
-                <span>Automated oral liquid, syrup, sachet, capsule &amp; tablet manufacturing lines</span>
-              </li>
-            </ul>
-
-            <div class="facilities-technological-edge-row">
-              <router-link
-                to="/contact"
-                class="facilities-technological-edge-link"
-              >
-                <span>Schedule a Facility Tour</span>
-                <ArrowRight class="facilities-technological-edge-icon-4" />
-              </router-link>
-              <router-link
-                to="/gallery"
-                class="facilities-technological-edge-link-2"
-              >
-                <span>View Equipment Gallery</span>
-              </router-link>
-            </div>
-          </div>
-
-          <div class="facilities-technological-edge-grid-2">
-            <div class="facilities-technological-edge-card group">
-              <img src="/facilities/lab-1.jpg" alt="Prosafe QC Laboratory Calibration & Testing" loading="lazy" class="facilities-technological-edge-img" />
-            </div>
-            <div class="facilities-technological-edge-card-2 group">
-              <img src="/facilities/lab-2.jpg" alt="Prosafe Analytical Titration Laboratory" loading="lazy" class="facilities-technological-edge-img-2" />
-            </div>
-            <div class="facilities-technological-edge-card-3 group">
-              <img src="/facilities/lab-3.jpg" alt="Prosafe Formulation & Centrifuge Lab" loading="lazy" class="facilities-technological-edge-img-3" />
-            </div>
-            <div class="facilities-technological-edge-card-4 group">
-              <img src="/facilities/lab-4.jpg" alt="Prosafe Microbiology Colony Counting Lab" loading="lazy" class="facilities-technological-edge-img-4" />
             </div>
           </div>
         </div>
@@ -209,7 +158,7 @@
 <script setup>
 import { ref, computed } from 'vue'
 import { facilities } from '../data/facilities'
-import { Check, CheckCircle2, ArrowRight, Download } from 'lucide-vue-next'
+import { CheckCircle2, ArrowRight, Download } from 'lucide-vue-next'
 
 const activeFacility = ref('quality-control')
 
@@ -756,240 +705,24 @@ const currentFacilityList = computed(() => {
   color: $slate-600;
 }
 
-.facilities-technological-edge {
-  background-color: $white;
-  padding-top: 1.75rem;
-  padding-bottom: 1.75rem;
-  @include sm {
-    padding-top: 2rem;
-    padding-bottom: 2rem;
-  }
-}
-
-.facilities-technological-edge-box {
-  margin-left: auto;
-  margin-right: auto;
-  max-width: 80rem;
-  padding-left: 1rem;
-  padding-right: 1rem;
-  @include sm {
-    padding-left: 1.5rem;
-    padding-right: 1.5rem;
-  }
-  @include lg {
-    padding-left: 2rem;
-    padding-right: 2rem;
-  }
-}
-
-.facilities-technological-edge-grid {
-  display: grid;
-  grid-template-columns: repeat(1, minmax(0, 1fr));
-  align-items: center;
-  gap: 3rem;
-  @include lg {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-  }
-}
-
-.facilities-technological-edge-box-2 {
-  & > :not([hidden]) ~ :not([hidden]) {
-    margin-top: 1.5rem;
-    margin-bottom: 0px;
-  }
-  @include lg {
-    grid-column: span 6 / span 6;
-  }
-}
-
-.facilities-technological-edge-box-3 {
-  font-size: 0.875rem;
-  line-height: 1.25rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: $primary-600;
-}
-
-.facilities-technological-edge-title {
-  font-size: 1.875rem;
-  line-height: 2.25rem;
-  font-weight: 800;
-  letter-spacing: -0.025em;
-  color: $slate-900;
-  @include sm {
-    font-size: 2.25rem;
-    line-height: 2.5rem;
-  }
-}
-
-.facilities-technological-edge-text {
-  line-height: 1.625;
-  color: $slate-600;
-}
-
-.facilities-technological-edge-list {
-  font-size: 0.875rem;
-  line-height: 1.25rem;
-  color: $slate-700;
-  & > :not([hidden]) ~ :not([hidden]) {
-    margin-top: 0.75rem;
-    margin-bottom: 0px;
-  }
-}
-
-.facilities-technological-edge-item {
-  display: flex;
-  align-items: center;
-  & > :not([hidden]) ~ :not([hidden]) {
-    margin-right: 0px;
-    margin-left: 0.75rem;
-  }
-}
-
-.facilities-technological-edge-circle {
-  display: flex;
-  height: 1.5rem;
-  width: 1.5rem;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  border-radius: 9999px;
-  background-color: $blue-100;
-  color: $primary-600;
-}
-
-.facilities-technological-edge-icon {
-  height: 0.875rem;
-  width: 0.875rem;
-}
-
-.facilities-technological-edge-item-2 {
-  display: flex;
-  align-items: center;
-  & > :not([hidden]) ~ :not([hidden]) {
-    margin-right: 0px;
-    margin-left: 0.75rem;
-  }
-}
-
-.facilities-technological-edge-circle-2 {
-  display: flex;
-  height: 1.5rem;
-  width: 1.5rem;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  border-radius: 9999px;
-  background-color: $blue-100;
-  color: $primary-600;
-}
-
-.facilities-technological-edge-icon-2 {
-  height: 0.875rem;
-  width: 0.875rem;
-}
-
-.facilities-technological-edge-item-3 {
-  display: flex;
-  align-items: center;
-  & > :not([hidden]) ~ :not([hidden]) {
-    margin-right: 0px;
-    margin-left: 0.75rem;
-  }
-}
-
-.facilities-technological-edge-circle-3 {
-  display: flex;
-  height: 1.5rem;
-  width: 1.5rem;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  border-radius: 9999px;
-  background-color: $blue-100;
-  color: $primary-600;
-}
-
-.facilities-technological-edge-icon-3 {
-  height: 0.875rem;
-  width: 0.875rem;
-}
-
-.facilities-technological-edge-row {
-  display: flex;
-  align-items: center;
-  padding-top: 1rem;
-  & > :not([hidden]) ~ :not([hidden]) {
-    margin-right: 0px;
-    margin-left: 1rem;
-  }
-}
-
-.facilities-technological-edge-link {
-  display: inline-flex;
-  align-items: center;
-  border-radius: 0.75rem;
-  background-color: $primary-600;
-  padding-left: 1.5rem;
-  padding-right: 1.5rem;
-  padding-top: 0.75rem;
-  padding-bottom: 0.75rem;
-  font-weight: 600;
-  color: $white;
-  box-shadow: 0 1px 3px 0 rgba($black, 0.1), 0 1px 2px -1px rgba($black, 0.1);
-  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;
-  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-  transition-duration: 150ms;
-  & > :not([hidden]) ~ :not([hidden]) {
-    margin-right: 0px;
-    margin-left: 0.5rem;
-  }
-  &:hover {
-    background-color: $primary-700;
-  }
-}
-
-.facilities-technological-edge-icon-4 {
-  height: 1rem;
-  width: 1rem;
-}
-
-.facilities-technological-edge-link-2 {
-  display: inline-flex;
-  align-items: center;
-  border-radius: 0.75rem;
-  padding-left: 1rem;
-  padding-right: 1rem;
-  padding-top: 0.75rem;
-  padding-bottom: 0.75rem;
-  font-weight: 600;
-  color: $slate-700;
-  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;
-  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-  transition-duration: 150ms;
-  & > :not([hidden]) ~ :not([hidden]) {
-    margin-right: 0px;
-    margin-left: 0.5rem;
-  }
-  &:hover {
-    color: $primary-600;
-  }
-}
-
-.facilities-technological-edge-grid-2 {
+.facilities-qc-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
-  @include lg {
-    grid-column: span 6 / span 6;
+
+  &--two {
+    grid-template-columns: 1fr;
+    max-width: 28rem;
+    margin-left: auto;
+    margin-right: auto;
+
+    .facilities-qc-card {
+      aspect-ratio: 16 / 9;
+    }
   }
 }
 
-.facilities-technological-edge-card,
-.facilities-technological-edge-card-2,
-.facilities-technological-edge-card-3,
-.facilities-technological-edge-card-4 {
+.facilities-qc-card {
   aspect-ratio: 3 / 2;
   overflow: hidden;
   border-radius: 1rem;
@@ -1004,10 +737,7 @@ const currentFacilityList = computed(() => {
   }
 }
 
-.facilities-technological-edge-img,
-.facilities-technological-edge-img-2,
-.facilities-technological-edge-img-3,
-.facilities-technological-edge-img-4 {
+.facilities-qc-img {
   display: block;
   height: 100%;
   width: 100%;

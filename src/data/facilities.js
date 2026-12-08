@@ -3,7 +3,13 @@ export const facilities = [
     id: 'quality-control',
     name: 'Quality Control (QC)',
     subtitle: 'Rigorous Analytical Testing at Every Stage',
-    image: '/facilities/1.png',
+    image: '/facilities/lab-1.jpg',
+    images: [
+      { src: '/facilities/lab-1.jpg', alt: 'Prosafe QC Laboratory Calibration & Testing' },
+      { src: '/facilities/lab-2.jpg', alt: 'Prosafe Analytical Titration Laboratory' },
+      { src: '/facilities/lab-3.jpg', alt: 'Prosafe Formulation & Centrifuge Lab' },
+      { src: '/facilities/lab-4.jpg', alt: 'Prosafe Microbiology Colony Counting Lab' }
+    ],
     badge: 'Analytical Excellence',
     description: 'Quality control is an ongoing, stringent process where Prosafe ensures that every single batch matches the gold standard in purity, viable cell count, and stability. Prosafe Biologicals is dedicated to rigorous quality control for probiotics through modern spectroscopic, microbiological, and chromatographic instrumentation.',
     points: [
@@ -30,22 +36,27 @@ export const facilities = [
   {
     id: 'manufacturing-plant',
     name: 'State-of-the-Art Manufacturing Plant',
-    subtitle: 'Aseptic BFS & Formulations Processing',
-    image: '/facilities/4.png',
-    badge: 'Advanced Technology',
-    description: 'Located in Mallepalle, Sangareddy District, Telangana, our manufacturing facility is custom-designed specifically for probiotics fermentation and sterile packaging. Equipped with Blow-Fill-Seal (BFS) technology, our unit produces millions of tamper-proof, single-dose vials per month with zero human intervention during filling.',
+    subtitle: 'Aseptic Blow-Fill-Seal (BFS) Infrastructure & Formulations Processing',
+    image: '/gallery/prosafe/bfs-machine.jpg',
+    badge: 'Manufacturing Superiority',
+    description: 'Located in Mallepalle, Sangareddy District, Telangana, our purpose-built manufacturing facility is custom-designed for probiotics fermentation and sterile packaging. Operating automated Blow-Fill-Seal (BFS), syrup-filling, sachet, capsule, and tablet lines under strict Class 100 / Grade A aseptic controls, our unit produces millions of tamper-proof, single-dose vials per month with zero human intervention — delivering shelf-stable probiotic formulations across multiple dosage forms under one roof.',
     points: [
-      'Fully automated Blow-Fill-Seal (BFS) machinery for liquid probiotic suspensions',
-      'Class 100 / Grade A filling zones with laminar airflow protection',
-      'High-capacity automated powder filling, blister packing, and encapsulation lines',
-      'Integrated HVAC systems with multi-stage HEPA filtration and humidity control'
+      'Fully automated Blow-Fill-Seal (BFS) machinery for sterile oral liquid probiotic suspensions',
+      'Zero particulate contamination with Class 100 / Grade A continuous laminar airflow protection',
+      'Automated oral liquid, syrup, sachet, powder filling, blister packing, capsule & tablet manufacturing lines',
+      'Thermal stability profiling under stringent ICH Zone IVb conditions',
+      'Integrated HVAC systems with multi-stage HEPA filtration and precise humidity control'
     ]
   },
   {
     id: 'research-development',
     name: 'Research & Development (R&D)',
     subtitle: 'Pioneering Next-Generation Probiotics',
-    image: '/facilities/3.png',
+    image: '/facilities/rd-1.jpg',
+    images: [
+      { src: '/facilities/rd-1.jpg', alt: 'Prosafe R&D Biosafety Cabinet & Culture Handling' },
+      { src: '/facilities/rd-2.jpg', alt: 'Prosafe R&D Centrifuge & Bioprocess Lab' }
+    ],
     badge: 'Innovation Driven',
     description: 'Driven by scientific inquiry, our R&D wing develops tailored probiotic strains with enhanced survival against gastric acid and bile salts. Our dedicated microbiologists collaborate with academic and clinical institutions to invent novel synbiotics and functional applications for both human and veterinary health.',
     points: [

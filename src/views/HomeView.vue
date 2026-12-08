@@ -297,6 +297,69 @@
       </div>
     </section>
 
+    <!-- Products Catalogue Section -->
+    <section class="home-products-catalogue">
+      <div class="home-products-catalogue-box">
+        <div class="home-products-catalogue-header">
+          <p class="home-products-catalogue-eyebrow">Browse By Category</p>
+          <h2 class="home-products-catalogue-title">Products Catalogue</h2>
+          <p class="home-products-catalogue-subtitle">
+            Science-backed probiotic and nutraceutical formulations across 10 specialised health categories.
+          </p>
+        </div>
+
+        <div class="home-products-catalogue-grid">
+          <router-link
+            v-for="(cat, idx) in productCategories"
+            :key="cat.key"
+            :to="`/products/category/${cat.slug}`"
+            class="home-products-catalogue-card group"
+            :aria-label="`View ${cat.label} products`"
+          >
+            <div class="home-products-catalogue-bg" :class="cat.fallback"></div>
+            <img
+              v-if="!failedCategoryImages[cat.key]"
+              :src="cat.image"
+              :alt="cat.label"
+              loading="lazy"
+              class="home-products-catalogue-img"
+              @error="failedCategoryImages[cat.key] = true"
+            />
+            <div class="home-products-catalogue-overlay"></div>
+
+            <span class="home-products-catalogue-num">
+              {{ String(idx + 1).padStart(2, '0') }}
+            </span>
+
+            <div class="home-products-catalogue-content">
+              <h3 class="home-products-catalogue-card-title">{{ cat.label }}</h3>
+              <p class="home-products-catalogue-card-tags">{{ cat.tags.join(' · ') }}</p>
+              <span class="home-products-catalogue-badge">
+                {{ countForCategory(cat) ? `${countForCategory(cat)} product${countForCategory(cat) !== 1 ? 's' : ''}` : 'Coming soon' }}
+                <ArrowRight class="home-products-catalogue-badge-icon" />
+              </span>
+            </div>
+          </router-link>
+        </div>
+
+        <div class="home-products-catalogue-actions">
+          <router-link to="/products" class="home-products-catalogue-btn-primary">
+            <span>Explore Full Catalogue</span>
+            <ArrowRight class="home-products-catalogue-btn-icon" />
+          </router-link>
+          <a
+            href="/products/Prosafe-Official-Brochure.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="home-products-catalogue-btn-secondary"
+          >
+            <Download class="home-products-catalogue-btn-icon" />
+            <span>Download Official Brochure</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <!-- Client Trust Section (All 51 Partner Companies — Full Color) -->
     <section class="home-client-trust">
       <div class="home-client-trust-box">
@@ -550,8 +613,9 @@
 </template>
 
 <script setup>
-import { ref, computed, markRaw, onMounted, onBeforeUnmount } from 'vue'
+import { ref, reactive, computed, markRaw, onMounted, onBeforeUnmount } from 'vue'
 import { products } from '../data/products'
+import { productCategories, productInCategory } from '../data/productCategories'
 import {
   ArrowRight,
   CheckCircle2,
@@ -566,10 +630,17 @@ import {
   ChevronLeft,
   ChevronRight,
   Star,
-  Quote
+  Quote,
+  Download
 } from 'lucide-vue-next'
 
 const showVideoModal = ref(false)
+const failedCategoryImages = reactive({})
+
+const countForCategory = (cat) => {
+  const rich = products.filter((p) => p.category === cat.key && p.description && p.benefits)
+  return rich.length || products.filter((p) => productInCategory(p, cat)).length
+}
 
 const popularProductIds = [
   'bacilumax-suspension',
@@ -3002,5 +3073,257 @@ const categoryCards = [
 /* Hero: light sky-blue banner matching the product photo's sky theme */
 .hero-sky {
   background: linear-gradient(105deg, #e8f6ff 0%, #c6e8fc 38%, #83cbf5 72%, #4fb0ee 100%);
+}
+
+/* ---------- Products Catalogue Section ---------- */
+.home-products-catalogue {
+  border-top: 1px solid $slate-200;
+  background-color: $white;
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+}
+
+.home-products-catalogue-box {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 80rem;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  @include sm {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+  @include lg {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+.home-products-catalogue-header {
+  margin-bottom: 1.75rem;
+  text-align: center;
+}
+
+.home-products-catalogue-eyebrow {
+  margin-bottom: 0.25rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: $primary-600;
+}
+
+.home-products-catalogue-title {
+  font-size: 1.75rem;
+  line-height: 2.25rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: $slate-900;
+  @include sm {
+    font-size: 2.125rem;
+    line-height: 2.5rem;
+  }
+}
+
+.home-products-catalogue-subtitle {
+  margin: 0.5rem auto 0;
+  max-width: 40rem;
+  font-size: 0.9375rem;
+  line-height: 1.5rem;
+  color: $slate-600;
+}
+
+.home-products-catalogue-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 1rem;
+  @include sm {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  @include md {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  @include lg {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1.125rem;
+  }
+}
+
+.home-products-catalogue-card {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 0.875rem;
+  box-shadow: 0 4px 6px -1px rgba($black, 0.1), 0 2px 4px -2px rgba($black, 0.08);
+  transition: transform 250ms ease, box-shadow 250ms ease;
+
+  &:hover {
+    transform: translateY(-0.25rem);
+    box-shadow: 0 18px 30px -10px rgba($slate-900, 0.25);
+  }
+}
+
+.home-products-catalogue-bg {
+  position: absolute;
+  inset: 0;
+
+  &.fallback--gut { background-image: linear-gradient(to bottom right, $teal-700, $emerald-500); }
+  &.fallback--immunity { background-image: linear-gradient(to bottom right, $amber-600, $yellow-400); }
+  &.fallback--women-children { background-image: linear-gradient(to bottom right, $pink-600, $rose-400); }
+  &.fallback--cardiovascular { background-image: linear-gradient(to bottom right, $red-700, $rose-500); }
+  &.fallback--bone-joint { background-image: linear-gradient(to bottom right, $slate-600, $sky-500); }
+  &.fallback--metabolic { background-image: linear-gradient(to bottom right, $lime-700, $green-500); }
+  &.fallback--cognitive { background-image: linear-gradient(to bottom right, $indigo-700, $violet-500); }
+  &.fallback--sports { background-image: linear-gradient(to bottom right, $orange-600, $amber-500); }
+  &.fallback--renal { background-image: linear-gradient(to bottom right, $cyan-700, $blue-500); }
+  &.fallback--recovery { background-image: linear-gradient(to bottom right, $sky-600, $cyan-400); }
+}
+
+.home-products-catalogue-img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  transition: transform 600ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  .group:hover & {
+    transform: scale(1.08);
+  }
+}
+
+.home-products-catalogue-overlay {
+  position: absolute;
+  inset: 0;
+  background-color: rgba($black, 0.52);
+  transition: background-color 250ms ease;
+
+  .group:hover & {
+    background-color: rgba($black, 0.62);
+  }
+}
+
+.home-products-catalogue-num {
+  position: absolute;
+  top: 0.625rem;
+  left: 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: rgba($white, 0.75);
+}
+
+.home-products-catalogue-content {
+  position: relative;
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0.875rem;
+  text-align: center;
+}
+
+.home-products-catalogue-card-title {
+  font-size: 0.9375rem;
+  line-height: 1.3;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+  color: $white;
+  filter: drop-shadow(0 2px 4px rgba($black, 0.25));
+  @include xl {
+    font-size: 1rem;
+  }
+}
+
+.home-products-catalogue-card-tags {
+  margin-top: 0.3rem;
+  font-size: 10px;
+  line-height: 1.35;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba($white, 0.84);
+}
+
+.home-products-catalogue-badge {
+  margin-top: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  border-radius: 9999px;
+  background-color: rgba($white, 0.18);
+  padding: 0.2rem 0.625rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: $white;
+  backdrop-filter: blur(4px);
+  transition: background-color 200ms ease;
+
+  .group:hover & {
+    background-color: $primary-600;
+  }
+}
+
+.home-products-catalogue-badge-icon {
+  height: 0.75rem;
+  width: 0.75rem;
+}
+
+.home-products-catalogue-actions {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.875rem;
+}
+
+.home-products-catalogue-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 0.75rem;
+  background-color: $primary-600;
+  padding: 0.6875rem 1.375rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: $white;
+  box-shadow: 0 4px 10px -2px rgba($primary-600, 0.3);
+  transition: background-color 150ms ease, transform 150ms ease;
+
+  &:hover {
+    background-color: $primary-700;
+    transform: translateY(-1px);
+  }
+}
+
+.home-products-catalogue-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 0.75rem;
+  border: 1px solid $slate-300;
+  background-color: $white;
+  padding: 0.6875rem 1.375rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: $slate-700;
+  transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+
+  &:hover {
+    border-color: $primary-600;
+    color: $primary-600;
+    background-color: $blue-50;
+  }
+}
+
+.home-products-catalogue-btn-icon {
+  height: 1rem;
+  width: 1rem;
 }
 </style>

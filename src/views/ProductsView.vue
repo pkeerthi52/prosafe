@@ -74,7 +74,7 @@
         </p>
         <div class="products-download-product-dossier-row">
           <a
-            href="/products/DOC-20200213-WA0055. (1).pdf"
+            href="/products/Prosafe-Official-Brochure.pdf"
             target="_blank"
             rel="noopener noreferrer"
             class="products-download-product-dossier-link"

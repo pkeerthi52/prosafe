@@ -28,7 +28,7 @@ export const galleryItems = [
   },
   {
     id: 5,
-    title: 'Capsule Automated Filling Machine',
+    title: 'Capsule Filling Machine',
     category: 'Manufacturing Plant',
     image: '/gallery/prosafe/capsule-automated-filling-machine.jpg'
   },

@@ -304,7 +304,7 @@
         </p>
         <div class="category-cta-row">
           <a
-            href="/products/DOC-20200213-WA0055. (1).pdf"
+            href="/products/Prosafe-Official-Brochure.pdf"
             target="_blank"
             rel="noopener noreferrer"
             class="category-cta-link"

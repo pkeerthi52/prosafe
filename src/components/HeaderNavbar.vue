@@ -39,8 +39,6 @@
         <nav class="main-nav">
           <router-link to="/" class="nav-link" :class="{ 'nav-link--active': isActive('/') }">Home</router-link>
           <router-link to="/about" class="nav-link" :class="{ 'nav-link--active': isActive('/about') }">About Us</router-link>
-          <router-link to="/facilities" class="nav-link" :class="{ 'nav-link--active': isActive('/facilities') }">Facilities</router-link>
-          <router-link to="/services" class="nav-link" :class="{ 'nav-link--active': isActive('/services') }">Services</router-link>
 
           <!-- Products Dropdown -->
           <div
@@ -88,6 +86,8 @@
             </div>
           </div>
 
+          <router-link to="/facilities" class="nav-link" :class="{ 'nav-link--active': isActive('/facilities') }">Facilities</router-link>
+          <router-link to="/services" class="nav-link" :class="{ 'nav-link--active': isActive('/services') }">Services</router-link>
           <router-link to="/gallery" class="nav-link" :class="{ 'nav-link--active': isActive('/gallery') }">Gallery</router-link>
           <router-link to="/careers" class="nav-link" :class="{ 'nav-link--active': isActive('/careers') }">Careers</router-link>
           <router-link to="/faq" class="nav-link" :class="{ 'nav-link--active': isActive('/faq') }">F.A.Q</router-link>
@@ -269,9 +269,9 @@
 
         <router-link to="/" class="mobile-link" @click="isMobileMenuOpen = false">Home</router-link>
         <router-link to="/about" class="mobile-link" @click="isMobileMenuOpen = false">About Us</router-link>
+        <router-link to="/products" class="mobile-link" @click="isMobileMenuOpen = false">Products Catalogue</router-link>
         <router-link to="/facilities" class="mobile-link" @click="isMobileMenuOpen = false">Facilities</router-link>
         <router-link to="/services" class="mobile-link" @click="isMobileMenuOpen = false">Services</router-link>
-        <router-link to="/products" class="mobile-link" @click="isMobileMenuOpen = false">Products Catalogue</router-link>
         <router-link to="/gallery" class="mobile-link" @click="isMobileMenuOpen = false">Plant & Equipment Gallery</router-link>
         <router-link to="/careers" class="mobile-link" @click="isMobileMenuOpen = false">Careers</router-link>
         <router-link to="/faq" class="mobile-link" @click="isMobileMenuOpen = false">Frequently Asked Questions</router-link>
