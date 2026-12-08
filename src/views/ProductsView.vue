@@ -1,15 +1,15 @@
 <template>
-  <div>
+  <div ref="pageRoot">
     <!-- Page Header -->
     <div class="products-page-header">
       <div class="products-page-header-box">
-        <nav class="products-page-header-nav">
+        <nav data-anim="hero" class="products-page-header-nav">
           <router-link to="/" class="products-page-header-link">Home</router-link>
           <span>/</span>
           <span class="products-page-header-label-2">Products</span>
         </nav>
-        <h1 class="products-page-header-title">Our Products</h1>
-        <p class="products-page-header-text">
+        <h1 data-anim="hero" class="products-page-header-title">Our Products</h1>
+        <p data-anim="hero" class="products-page-header-text">
           Science-backed probiotic and nutraceutical formulations across 10 specialised health categories.
         </p>
       </div>
@@ -18,16 +18,17 @@
     <!-- Category Cards -->
     <section class="products-category-cards">
       <div class="products-category-cards-box">
-        <div class="products-category-cards-box-2">
+        <div data-anim="reveal" class="products-category-cards-box-2">
           <p class="products-category-cards-text">Browse By Category</p>
           <h2 class="products-category-cards-title">Our Product Categories</h2>
         </div>
 
-        <div class="products-category-cards-row">
+        <div data-anim="stagger" class="products-category-cards-row">
           <router-link
             v-for="(cat, idx) in productCategories"
             :key="cat.key"
             :to="`/products/category/${cat.slug}`"
+            data-anim-item
             class="products-category-cards-link group"
             :aria-label="`View ${cat.label} products`"
           >
@@ -67,7 +68,7 @@
 
     <!-- Download Product Dossier & Brochure -->
     <section class="products-download-product-dossier">
-      <div class="products-download-product-dossier-box">
+      <div data-anim="reveal" class="products-download-product-dossier-box">
         <h3 class="products-download-product-dossier-title">Need Complete Product Technical Dossiers?</h3>
         <p class="products-download-product-dossier-text">
           Download our comprehensive product catalogue including stability profiles, clinical citations, and regulatory certificates.
@@ -95,11 +96,15 @@
 </template>
 
 <script setup>
-import { reactive, watchEffect } from 'vue'
+import { ref, reactive, watchEffect } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
+import { usePageAnimations } from '../composables/usePageAnimations'
 import { products } from '../data/products'
 import { productCategories, findCategory, productInCategory } from '../data/productCategories'
 import { ArrowRight, Download } from 'lucide-vue-next'
+
+const pageRoot = ref(null)
+usePageAnimations(pageRoot)
 
 const route = useRoute()
 const router = useRouter()

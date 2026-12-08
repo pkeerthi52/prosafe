@@ -1,15 +1,15 @@
 <template>
-  <div>
+  <div ref="pageRoot">
     <!-- Page Header -->
     <div class="careers-page-header">
       <div class="careers-page-header-box">
-        <div class="careers-page-header-row">
+        <div data-anim="hero" class="careers-page-header-row">
           <router-link to="/" class="careers-page-header-link">Home</router-link>
           <span>/</span>
           <span class="careers-page-header-label-2">Careers</span>
         </div>
-        <h1 class="careers-page-header-title">Careers at Prosafe Biologicals</h1>
-        <p class="careers-page-header-text">
+        <h1 data-anim="hero" class="careers-page-header-title">Careers at Prosafe Biologicals</h1>
+        <p data-anim="hero" class="careers-page-header-text">
           Join our mission to engineer groundbreaking biopharmaceutical and probiotic solutions that transform lives worldwide.
         </p>
       </div>
@@ -17,7 +17,7 @@
 
     <!-- Culture Section -->
     <section class="careers-culture">
-      <div class="careers-culture-box">
+      <div data-anim="reveal" class="careers-culture-box">
         <div class="careers-culture-grid">
           <div class="careers-culture-box-2">
             <div class="careers-culture-box-3">Work With Us</div>
@@ -56,7 +56,7 @@
 
     <!-- Current Openings & Apply Now CTA -->
     <section class="careers-current-openings-apply">
-      <div class="careers-current-openings-apply-box">
+      <div data-anim="reveal" class="careers-current-openings-apply-box">
         <div class="careers-current-openings-apply-box-2">
           <p class="careers-current-openings-apply-text">Current Openings</p>
           <h3 class="careers-current-openings-apply-title">
@@ -296,7 +296,11 @@
 
 <script setup>
 import { ref, computed } from 'vue'
+import { usePageAnimations } from '../composables/usePageAnimations'
 import { Mail, ArrowRight, X, Upload, CheckCircle2 } from 'lucide-vue-next'
+
+const pageRoot = ref(null)
+usePageAnimations(pageRoot)
 
 const showApplyModal = ref(false)
 const isSubmitting = ref(false)

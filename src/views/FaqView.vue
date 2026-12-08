@@ -1,15 +1,15 @@
 <template>
-  <div>
+  <div ref="pageRoot">
     <!-- Page Header -->
     <div class="faq-page-header">
       <div class="faq-page-header-box">
-        <div class="faq-page-header-row">
+        <div data-anim="hero" class="faq-page-header-row">
           <router-link to="/" class="faq-page-header-link">Home</router-link>
           <span>/</span>
           <span class="faq-page-header-label-2">F.A.Q</span>
         </div>
-        <h1 class="faq-page-header-title">Frequently Asked Questions</h1>
-        <p class="faq-page-header-text">
+        <h1 data-anim="hero" class="faq-page-header-title">Frequently Asked Questions</h1>
+        <p data-anim="hero" class="faq-page-header-text">
           Get answers to common scientific, technical, and regulatory questions regarding probiotics and contract manufacturing.
         </p>
       </div>
@@ -17,7 +17,7 @@
 
     <!-- FAQ Section -->
     <section class="faq-2">
-      <div class="faq-2-box">
+      <div data-anim="reveal" class="faq-2-box">
         <!-- Search -->
         <div class="faq-2__search">
           <div class="faq-2__search-box">
@@ -128,8 +128,12 @@
 
 <script setup>
 import { ref, computed } from 'vue'
+import { usePageAnimations } from '../composables/usePageAnimations'
 import { faqs } from '../data/faqs'
 import { Search, ChevronDown } from 'lucide-vue-next'
+
+const pageRoot = ref(null)
+usePageAnimations(pageRoot)
 
 const searchQuery = ref('')
 const openIndices = ref([0, 1]) // first two open by default

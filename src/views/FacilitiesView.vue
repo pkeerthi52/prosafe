@@ -1,15 +1,15 @@
 <template>
-  <div>
+  <div ref="pageRoot">
     <!-- Page Header -->
     <div class="facilities-page-header">
       <div class="facilities-page-header-box">
-        <div class="facilities-page-header-row">
+        <div data-anim="hero" class="facilities-page-header-row">
           <router-link to="/" class="facilities-page-header-link">Home</router-link>
           <span>/</span>
           <span class="facilities-page-header-label-2">Facilities</span>
         </div>
-        <h1 class="facilities-page-header-title">Our Manufacturing & Lab Facilities</h1>
-        <p class="facilities-page-header-text">
+        <h1 data-anim="hero" class="facilities-page-header-title">Our Manufacturing & Lab Facilities</h1>
+        <p data-anim="hero" class="facilities-page-header-text">
           Cutting-edge biotechnology infrastructure designed exclusively for probiotics development and sterile Blow-Fill-Seal packaging.
         </p>
       </div>
@@ -38,6 +38,7 @@
         <div
           v-for="item in currentFacilityList"
           :key="item.id"
+          data-anim="reveal"
           class="facilities-active-facility-detailed-grid"
         >
           <div class="facilities-active-facility-detailed-box-2">
@@ -117,33 +118,33 @@
     <!-- Facility Highlights Grid -->
     <section class="facilities-facility-highlights-grid">
       <div class="facilities-facility-highlights-grid-box">
-        <div class="facilities-facility-highlights-grid-box-2">
+        <div data-anim="reveal" class="facilities-facility-highlights-grid-box-2">
           <div class="facilities-facility-highlights-grid-box-3">Advanced Instrumentation</div>
           <h2 class="facilities-facility-highlights-grid-title">
             Engineered For Microbial Safety & Quality Control
           </h2>
         </div>
 
-        <div class="facilities-facility-highlights-grid-grid">
-          <div class="facilities-facility-highlights-grid-card">
+        <div data-anim="stagger" class="facilities-facility-highlights-grid-grid">
+          <div data-anim-item class="facilities-facility-highlights-grid-card">
             <h4 class="facilities-facility-highlights-grid-title-2">Continuous Fermenters</h4>
             <p class="facilities-facility-highlights-grid-text">
               Automated sanitary bioreactors with closed sterile steam-in-place (SIP) and clean-in-place (CIP) loops.
             </p>
           </div>
-          <div class="facilities-facility-highlights-grid-card-2">
+          <div data-anim-item class="facilities-facility-highlights-grid-card-2">
             <h4 class="facilities-facility-highlights-grid-title-3">Aseptic BFS Machinery</h4>
             <p class="facilities-facility-highlights-grid-text-2">
               Sterile Blow-Fill-Seal system forming, filling and hermetically sealing liquid probiotic mini vials.
             </p>
           </div>
-          <div class="facilities-facility-highlights-grid-card-3">
+          <div data-anim-item class="facilities-facility-highlights-grid-card-3">
             <h4 class="facilities-facility-highlights-grid-title-4">Zone IVb Stability Testing</h4>
             <p class="facilities-facility-highlights-grid-text-3">
               Climatic chambers simulating 40°C / 75% RH for rigorous tropical zone shelf-life certification.
             </p>
           </div>
-          <div class="facilities-facility-highlights-grid-card-4">
+          <div data-anim-item class="facilities-facility-highlights-grid-card-4">
             <h4 class="facilities-facility-highlights-grid-title-5">Class 100 Clean Zones</h4>
             <p class="facilities-facility-highlights-grid-text-4">
               Multi-tiered HEPA air handling systems preventing any microbial cross-contamination during handling.
@@ -157,10 +158,13 @@
 
 <script setup>
 import { ref, computed } from 'vue'
+import { usePageAnimations } from '../composables/usePageAnimations'
 import { facilities } from '../data/facilities'
 import { CheckCircle2, ArrowRight, Download } from 'lucide-vue-next'
 
+const pageRoot = ref(null)
 const activeFacility = ref('quality-control')
+usePageAnimations(pageRoot, () => activeFacility.value)
 
 const currentFacilityList = computed(() => {
   return facilities.filter(f => f.id === activeFacility.value)

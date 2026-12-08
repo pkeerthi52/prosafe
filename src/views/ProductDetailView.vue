@@ -1,28 +1,28 @@
 <template>
-  <div v-if="product">
+  <div v-if="product" ref="pageRoot">
     <!-- Breadcrumb Header -->
     <div class="product-detail-breadcrumb-header">
       <div class="product-detail-breadcrumb-header-box">
-        <div class="product-detail-breadcrumb-header-row">
+        <div data-anim="hero" class="product-detail-breadcrumb-header-row">
           <router-link to="/" class="product-detail-breadcrumb-header-link">Home</router-link>
           <span>/</span>
           <router-link to="/products" class="product-detail-breadcrumb-header-link-2">Products</router-link>
           <span>/</span>
           <span class="product-detail-breadcrumb-header-label-3">{{ product.name }}</span>
         </div>
-        <div class="product-detail-breadcrumb-header-row-2">
+        <div data-anim="hero" class="product-detail-breadcrumb-header-row-2">
           <h1 class="product-detail-breadcrumb-header-title">{{ product.name }}</h1>
           <span class="product-detail-breadcrumb-header-label-4">
             {{ product.category }}
           </span>
         </div>
-        <p class="product-detail-breadcrumb-header-text">{{ product.genericName }}</p>
+        <p data-anim="hero" class="product-detail-breadcrumb-header-text">{{ product.genericName }}</p>
       </div>
     </div>
 
     <!-- Main Detail Section -->
     <section class="product-detail-main-detail">
-      <div class="product-detail-main-detail-box">
+      <div data-anim="reveal" class="product-detail-main-detail-box">
         <div class="product-detail-main-detail-grid">
           <!-- Left: Product Image -->
           <div class="product-detail-main-detail__left">
@@ -160,8 +160,9 @@
 </template>
 
 <script setup>
-import { computed } from 'vue'
+import { ref, computed } from 'vue'
 import { useRoute } from 'vue-router'
+import { usePageAnimations } from '../composables/usePageAnimations'
 import { products } from '../data/products'
 import {
   CheckCircle2,
@@ -173,6 +174,8 @@ import {
 } from 'lucide-vue-next'
 
 const route = useRoute()
+const pageRoot = ref(null)
+usePageAnimations(pageRoot, () => route.params.id)
 
 const product = computed(() => {
   const param = route.params.id

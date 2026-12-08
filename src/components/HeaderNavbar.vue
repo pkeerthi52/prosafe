@@ -17,7 +17,7 @@
         <div class="navbar-top-announcement-contact-row-5">
           <a href="tel:+918184855888" class="navbar-top-announcement-contact-link">
             <Phone class="navbar-top-announcement-contact-icon-2" />
-            <span>+91 818 485 5888</span>
+            <span>+91 81848 55888</span>
           </a>
           <a href="mailto:info@prosafebiologicals.com" class="navbar-top-announcement-contact-link-2">
             <Mail class="navbar-top-announcement-contact-icon-3" />
@@ -280,7 +280,7 @@
         <div class="navbar-mobile-drawer-navigation-stack">
           <a href="tel:+918184855888" class="navbar-mobile-drawer-navigation-link-10">
             <Phone class="navbar-mobile-drawer-navigation-icon" />
-            <span>+91 818 485 5888</span>
+            <span>+91 81848 55888</span>
           </a>
           <router-link
             to="/contact"

@@ -1,15 +1,15 @@
 <template>
-  <div>
+  <div ref="pageRoot">
     <!-- Page Header -->
     <div class="gallery-page-header">
       <div class="gallery-page-header-box">
-        <div class="gallery-page-header-row">
+        <div data-anim="hero" class="gallery-page-header-row">
           <router-link to="/" class="gallery-page-header-link">Home</router-link>
           <span>/</span>
           <span class="gallery-page-header-label-2">Gallery</span>
         </div>
-        <h1 class="gallery-page-header-title">Plant & Equipment Gallery</h1>
-        <p class="gallery-page-header-text">
+        <h1 data-anim="hero" class="gallery-page-header-title">Plant & Equipment Gallery</h1>
+        <p data-anim="hero" class="gallery-page-header-text">
           A visual walkthrough of our biotechnology fermentation equipment, aseptic Blow-Fill-Seal machines, and analytical labs.
         </p>
       </div>
@@ -33,10 +33,11 @@
     <!-- Gallery Grid -->
     <section class="gallery-gallery-grid">
       <div class="gallery-gallery-grid-box">
-        <div class="gallery-gallery-grid-grid">
+        <div data-anim="stagger" class="gallery-gallery-grid-grid">
           <div
             v-for="item in filteredGallery"
             :key="item.id"
+            data-anim-item
             class="gallery-gallery-grid-card card-hover group"
             @click="activeLightbox = item"
           >
@@ -104,11 +105,14 @@
 
 <script setup>
 import { ref, computed } from 'vue'
+import { usePageAnimations } from '../composables/usePageAnimations'
 import { galleryItems, galleryCategories } from '../data/gallery'
 import { Maximize2, X } from 'lucide-vue-next'
 
+const pageRoot = ref(null)
 const selectedCategory = ref(galleryCategories[0])
 const activeLightbox = ref(null)
+usePageAnimations(pageRoot, () => selectedCategory.value)
 
 const filteredGallery = computed(() => {
   return galleryItems.filter(g => g.category === selectedCategory.value)

@@ -1,15 +1,15 @@
 <template>
-  <div>
+  <div ref="pageRoot">
     <!-- Page Header -->
     <div class="about-page-header">
       <div class="about-page-header-box">
-        <div class="about-page-header-row">
+        <div data-anim="hero" class="about-page-header-row">
           <router-link to="/" class="about-page-header-link">Home</router-link>
           <span>/</span>
           <span class="about-page-header-label-2">About Us</span>
         </div>
-        <h1 class="about-page-header-title">About Prosafe Biologicals</h1>
-        <p class="about-page-header-text">
+        <h1 data-anim="hero" class="about-page-header-title">About Prosafe Biologicals</h1>
+        <p data-anim="hero" class="about-page-header-text">
           Ensuring A Healthier Tomorrow Through Scientific Innovation, Purity & Global Reach.
         </p>
       </div>
@@ -17,7 +17,7 @@
 
     <!-- Company Overview -->
     <section class="about-company-overview">
-      <div class="about-company-overview-box">
+      <div data-anim="reveal" class="about-company-overview-box">
         <div class="about-company-overview-grid">
           <div class="about-company-overview-box-2">
             <div class="about-company-overview-card">
@@ -74,7 +74,7 @@
 
     <!-- End-to-End Probiotic Research, Development & Manufacturing (Moved from Home) -->
     <section class="about-end-to-end">
-      <div class="about-end-to-end-box">
+      <div data-anim="reveal" class="about-end-to-end-box">
         <div class="about-end-to-end-grid">
           <!-- Left: About Narrative & Core Strengths -->
           <div class="about-end-to-end__left">
@@ -158,7 +158,7 @@
 
     <!-- Chairman's Message -->
     <section class="about-chairman-s-message">
-      <div class="about-chairman-s-message-box">
+      <div data-anim="reveal" class="about-chairman-s-message-box">
         <div class="about-chairman-s-message-grid">
           <div class="about-chairman-s-message-box-2">
             <div class="about-chairman-s-message-box-3">
@@ -206,14 +206,15 @@
     <!-- Growth Milestones Timeline (Moved from Home) -->
     <section class="about-growth-milestones-timeline">
       <div class="about-growth-milestones-timeline-box">
-        <div class="about-growth-milestones-timeline-box-2">
+        <div data-anim="reveal" class="about-growth-milestones-timeline-box-2">
           <p class="about-growth-milestones-timeline-text">Our Journey</p>
           <h2 class="about-growth-milestones-timeline-title">A Decade of Manufacturing Excellence</h2>
         </div>
-        <div class="about-growth-milestones-timeline-grid">
+        <div data-anim="stagger" class="about-growth-milestones-timeline-grid">
           <div
             v-for="m in milestones"
             :key="m.year"
+            data-anim-item
             class="about-growth-milestones-timeline-card"
           >
             <span class="about-growth-milestones-timeline-label">
@@ -229,15 +230,15 @@
     <!-- Vision, Mission, Values -->
     <section class="about-vision-mission-values">
       <div class="about-vision-mission-values-box">
-        <div class="about-vision-mission-values-box-2">
+        <div data-anim="reveal" class="about-vision-mission-values-box-2">
           <div class="about-vision-mission-values-box-3">Guiding Principles</div>
           <h2 class="about-vision-mission-values-title">
             Vision, Mission & What We Stand For
           </h2>
         </div>
 
-        <div class="about-vision-mission-values-grid">
-          <div class="about-vision-mission-values-card card-hover">
+        <div data-anim="stagger" class="about-vision-mission-values-grid">
+          <div data-anim-item class="about-vision-mission-values-card card-hover">
             <div class="about-vision-mission-values-row">
               <Eye class="about-vision-mission-values-icon" />
             </div>
@@ -247,7 +248,7 @@
             </p>
           </div>
 
-          <div class="about-vision-mission-values-card-2 card-hover">
+          <div data-anim-item class="about-vision-mission-values-card-2 card-hover">
             <div class="about-vision-mission-values-row-2">
               <Target class="about-vision-mission-values-icon-2" />
             </div>
@@ -257,7 +258,7 @@
             </p>
           </div>
 
-          <div class="about-vision-mission-values-card-3 card-hover">
+          <div data-anim-item class="about-vision-mission-values-card-3 card-hover">
             <div class="about-vision-mission-values-row-3">
               <Heart class="about-vision-mission-values-icon-3" />
             </div>
@@ -333,6 +334,8 @@
 </template>
 
 <script setup>
+import { ref } from 'vue'
+import { usePageAnimations } from '../composables/usePageAnimations'
 import GlobalPresenceMap from '../components/GlobalPresenceMap.vue'
 import {
   Quote,
@@ -345,6 +348,9 @@ import {
   Award,
   GraduationCap
 } from 'lucide-vue-next'
+
+const pageRoot = ref(null)
+usePageAnimations(pageRoot)
 
 const milestones = [
   {

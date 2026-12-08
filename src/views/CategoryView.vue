@@ -1,5 +1,5 @@
 <template>
-  <div v-if="category">
+  <div v-if="category" ref="pageRoot">
     <!-- ================= HERO ================= -->
     <section class="category-hero">
       <img
@@ -10,7 +10,7 @@
       <div class="category-hero-overlay"></div>
 
       <div class="category-hero-box">
-        <nav class="category-hero-nav">
+        <nav data-anim="hero" class="category-hero-nav">
           <router-link to="/" class="category-hero-link">Home</router-link>
           <span>/</span>
           <router-link to="/products" class="category-hero-link-2">Products</router-link>
@@ -18,17 +18,17 @@
           <span class="category-hero-label-3">{{ category.label }}</span>
         </nav>
 
-        <p v-if="content" class="category-hero-text">
+        <p v-if="content" data-anim="hero" class="category-hero-text">
           {{ content.eyebrow }}
         </p>
-        <h1 class="category-hero-title">
+        <h1 data-anim="hero" class="category-hero-title">
           {{ content?.title || category.label }}
         </h1>
-        <p class="category-hero-text-2">
+        <p data-anim="hero" class="category-hero-text-2">
           {{ category.description }}
         </p>
 
-        <div class="category-hero-row">
+        <div data-anim="hero" class="category-hero-row">
           <span
             v-for="tag in category.tags"
             :key="tag"
@@ -39,7 +39,7 @@
           </span>
         </div>
 
-        <div class="category-hero-row-2">
+        <div data-anim="hero" class="category-hero-row-2">
           <a
             v-if="items.length"
             href="#range"
@@ -60,7 +60,7 @@
 
     <!-- ================= INTRO ================= -->
     <section v-if="content" class="category-intro">
-      <div class="category-intro-grid">
+      <div data-anim="reveal" class="category-intro-grid">
         <div class="category-intro-box">
           <p class="category-intro-text">Understanding the Microbiome</p>
           <h2 class="category-intro-title">{{ content.introHeading }}</h2>
@@ -335,6 +335,7 @@
 <script setup>
 import { ref, computed, watch, onMounted, onBeforeUnmount, nextTick } from 'vue'
 import { useRoute } from 'vue-router'
+import { usePageAnimations } from '../composables/usePageAnimations'
 import ProductCard from '../components/ProductCard.vue'
 import { products } from '../data/products'
 import { productCategories, findCategory, productInCategory } from '../data/productCategories'
@@ -347,6 +348,8 @@ import {
 const icons = { Utensils, ShieldCheck, Scale, Activity, Sparkles, HeartPulse, Droplet, Leaf, Baby, Heart }
 
 const route = useRoute()
+const pageRoot = ref(null)
+usePageAnimations(pageRoot, () => route.params.slug)
 const category = computed(() => findCategory(route.params.slug))
 const content = computed(() => (category.value ? categoryContent[category.value.key] : null))
 

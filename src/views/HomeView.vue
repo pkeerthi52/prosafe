@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div ref="pageRoot">
     <!-- Hero Section — light sky-blue banner with clear, uncropped product showcase -->
     <section class="home-hero-sky-blue hero-sky">
       <!-- Soft light glows (bokeh feel) -->
@@ -9,24 +9,24 @@
       <div class="home-hero-sky-blue__inner">
         <!-- Left: Copy & Actions -->
         <div class="home-hero-sky-blue__left-box">
-          <div class="home-hero-sky-blue__left-card">
+          <div data-anim="hero" class="home-hero-sky-blue__left-card">
             <span class="home-hero-sky-blue__left-label"></span>
             <span>Pioneering Probiotics Biotechnology</span>
           </div>
 
-          <h1 class="home-hero-sky-blue__left-title">
+          <h1 data-anim="hero" class="home-hero-sky-blue__left-title">
             Next Generation Probiotics
             <span class="home-hero-sky-blue__left-label-3">
               for the Overall Human Health
             </span>
           </h1>
 
-          <p class="home-hero-sky-blue__left-text">
+          <p data-anim="hero" class="home-hero-sky-blue__left-text">
             Prosafe Biologicals develops and manufactures clinically backed probiotic formulations—from strain selection to finished dosage forms—for healthcare and wellness brands worldwide.
           </p>
 
           <!-- Key Highlights -->
-          <div class="home-hero-sky-blue__left__key-highlights">
+          <div data-anim="hero" class="home-hero-sky-blue__left__key-highlights">
             <div class="home-hero-sky-blue__left__key-highlights-row">
               <CheckCircle2 class="home-hero-sky-blue__left__key-highlights-icon" />
               <span>WHO-GMP &amp; ISO 9001:2015</span>
@@ -42,7 +42,7 @@
           </div>
 
           <!-- CTA Buttons (3 distinct brand colors, consistent icons) -->
-          <div class="home-hero-sky-blue__left__cta-buttons">
+          <div data-anim="hero" class="home-hero-sky-blue__left__cta-buttons">
             <router-link
               to="/products"
               class="home-hero-sky-blue__left__cta-buttons-link"
@@ -73,7 +73,7 @@
         </div>
 
         <!-- Right: Full, clear, uncropped product range -->
-        <div class="home-hero-sky-blue__right">
+        <div data-anim="hero" class="home-hero-sky-blue__right">
           <img
             src="/hero-products.jpg"
             alt="Prosafe Biologicals probiotic formulations and product range"
@@ -89,21 +89,21 @@
     <!-- Key Metrics Ribbon -->
     <section class="home-key-metrics-ribbon">
       <div class="home-key-metrics-ribbon-box">
-        <div class="home-key-metrics-ribbon-grid">
-          <div class="home-key-metrics-ribbon-box-2">
-            <div class="home-key-metrics-ribbon-box-3">100M+</div>
+        <div data-anim="stagger" class="home-key-metrics-ribbon-grid">
+          <div data-anim-item class="home-key-metrics-ribbon-box-2">
+            <div data-count-to="100" data-count-suffix="M+" class="home-key-metrics-ribbon-box-3">100M+</div>
             <p class="home-key-metrics-ribbon-text">Single-Dose Vials Produced</p>
           </div>
-          <div class="home-key-metrics-ribbon-box-4">
-            <div class="home-key-metrics-ribbon-box-5">17+</div>
+          <div data-anim-item class="home-key-metrics-ribbon-box-4">
+            <div data-count-to="17" data-count-suffix="+" class="home-key-metrics-ribbon-box-5">17+</div>
             <p class="home-key-metrics-ribbon-text-2">Export Partner Countries</p>
           </div>
-          <div class="home-key-metrics-ribbon-box-6">
-            <div class="home-key-metrics-ribbon-box-7">6+</div>
+          <div data-anim-item class="home-key-metrics-ribbon-box-6">
+            <div data-count-to="6" data-count-suffix="+" class="home-key-metrics-ribbon-box-7">6+</div>
             <p class="home-key-metrics-ribbon-text-3">Probiotic Dosage Forms</p>
           </div>
-          <div class="home-key-metrics-ribbon-box-8">
-            <div class="home-key-metrics-ribbon-box-9">100%</div>
+          <div data-anim-item class="home-key-metrics-ribbon-box-8">
+            <div data-count-to="100" data-count-suffix="%" class="home-key-metrics-ribbon-box-9">100%</div>
             <p class="home-key-metrics-ribbon-text-4">Viability &amp; Stability Tested</p>
           </div>
         </div>
@@ -113,7 +113,7 @@
     <!-- Core Divisions Overview (4 Active Divisions) -->
     <section class="home-core-divisions-overview">
       <div class="home-core-divisions-overview-box">
-        <div class="home-core-divisions-overview-box-2">
+        <div data-anim="reveal" class="home-core-divisions-overview-box-2">
           <div class="home-core-divisions-overview-box-3">Our Capabilities</div>
           <h2 class="home-core-divisions-overview-title">
             What We Formulate &amp; Manufacture
@@ -123,11 +123,12 @@
           </p>
         </div>
 
-        <div class="home-core-divisions-overview-grid">
+        <div data-anim="stagger" class="home-core-divisions-overview-grid">
           <div
             v-for="cat in categoryCards"
             :key="cat.key"
-            class="home-core-divisions-overview-stack card-hover group" v-reveal="'fade-up'"
+            data-anim-item
+            class="home-core-divisions-overview-stack card-hover group"
           >
             <div :class="cat.iconBg" class="home-core-divisions-overview-circle">
               <component :is="cat.icon" class="home-core-divisions-overview-box-4" :class="cat.iconColor" />
@@ -157,7 +158,7 @@
     <!-- Featured Products Showcase -->
     <section class="home-featured-products-showcase">
       <div class="home-featured-products-showcase-box">
-        <div class="home-featured-products-showcase-stack">
+        <div data-anim="reveal" class="home-featured-products-showcase-stack">
           <div>
             <div class="home-featured-products-showcase-box-3">Product Showcase</div>
             <h2 class="home-featured-products-showcase-title">
@@ -173,10 +174,11 @@
           </router-link>
         </div>
 
-        <div class="home-featured-products-showcase-grid">
+        <div data-anim="stagger" class="home-featured-products-showcase-grid">
           <div
             v-for="product in featuredProducts"
             :key="product.id"
+            data-anim-item
             class="home-featured-products-showcase-stack-2 card-hover"
           >
             <div>
@@ -231,7 +233,7 @@
       @mouseleave="startDosageAutoplay"
     >
       <div class="home-we-deal-different-box">
-        <div class="home-we-deal-different-box-2">
+        <div data-anim="reveal" class="home-we-deal-different-box-2">
           <div class="home-we-deal-different-card">
             Different Dosage Forms
           </div>
@@ -243,7 +245,7 @@
           </p>
         </div>
 
-        <div class="home-we-deal-different-row">
+        <div data-anim="reveal" class="home-we-deal-different-row">
           <!-- Left Arrow -->
           <button
             type="button"
@@ -300,7 +302,7 @@
     <!-- Products Catalogue Section -->
     <section class="home-products-catalogue">
       <div class="home-products-catalogue-box">
-        <div class="home-products-catalogue-header">
+        <div data-anim="reveal" class="home-products-catalogue-header">
           <p class="home-products-catalogue-eyebrow">Browse By Category</p>
           <h2 class="home-products-catalogue-title">Products Catalogue</h2>
           <p class="home-products-catalogue-subtitle">
@@ -308,11 +310,12 @@
           </p>
         </div>
 
-        <div class="home-products-catalogue-grid">
+        <div data-anim="stagger" class="home-products-catalogue-grid">
           <router-link
             v-for="(cat, idx) in productCategories"
             :key="cat.key"
             :to="`/products/category/${cat.slug}`"
+            data-anim-item
             class="home-products-catalogue-card group"
             :aria-label="`View ${cat.label} products`"
           >
@@ -362,7 +365,7 @@
 
     <!-- Client Trust Section (All 51 Partner Companies — Full Color) -->
     <section class="home-client-trust">
-      <div class="home-client-trust-box">
+      <div data-anim="reveal" class="home-client-trust-box">
         <p class="home-client-trust-eyebrow">National &amp; International Tie-Ups</p>
         <h3 class="home-client-trust-title">
           Trusted By Leading Pharmaceutical &amp; Healthcare Brands Globally
@@ -394,12 +397,12 @@
       @mouseleave="startCertAutoplay"
     >
       <div class="home-certifications-clean-badge-box">
-        <div class="home-certifications-clean-badge-box-2">
+        <div data-anim="reveal" class="home-certifications-clean-badge-box-2">
           <p class="home-certifications-clean-badge-text">Quality &amp; Regulatory Standards</p>
           <h2 class="home-certifications-clean-badge-title">Our Certifications</h2>
         </div>
 
-        <div class="home-certifications-clean-badge-row">
+        <div data-anim="reveal" class="home-certifications-clean-badge-row">
           <!-- Left Arrow -->
           <button
             type="button"
@@ -458,7 +461,7 @@
       @mouseleave="startReviewAutoplay"
     >
       <div class="home-customer-reviews-seamless-box">
-        <div class="home-customer-reviews-seamless-box-2">
+        <div data-anim="reveal" class="home-customer-reviews-seamless-box-2">
           <div class="home-customer-reviews-seamless-card">
             Our Customers
           </div>
@@ -470,7 +473,7 @@
           </p>
         </div>
 
-        <div class="home-customer-reviews-seamless-row">
+        <div data-anim="reveal" class="home-customer-reviews-seamless-row">
           <!-- Left Arrow -->
           <button
             type="button"
@@ -614,6 +617,7 @@
 
 <script setup>
 import { ref, reactive, computed, markRaw, onMounted, onBeforeUnmount } from 'vue'
+import { usePageAnimations } from '../composables/usePageAnimations'
 import { products } from '../data/products'
 import { productCategories, productInCategory } from '../data/productCategories'
 import {
@@ -633,6 +637,9 @@ import {
   Quote,
   Download
 } from 'lucide-vue-next'
+
+const pageRoot = ref(null)
+usePageAnimations(pageRoot)
 
 const showVideoModal = ref(false)
 const failedCategoryImages = reactive({})

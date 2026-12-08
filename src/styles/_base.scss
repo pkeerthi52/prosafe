@@ -332,3 +332,16 @@ video {
     display: none;
   }
 }
+
+// =============================================================================
+// GSAP Entrance Animations — FOUC Prevention & GPU Acceleration
+// =============================================================================
+@media (prefers-reduced-motion: no-preference) {
+  [data-anim='hero'],
+  [data-anim='reveal'],
+  [data-anim='stagger'] [data-anim-item] {
+    opacity: 0;
+    visibility: hidden;
+    will-change: transform, opacity;
+  }
+}

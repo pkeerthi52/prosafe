@@ -96,7 +96,7 @@
               <div class="footer-main-footer-content__right-column-row-2">
                 <Phone class="footer-main-footer-content__right-column-icon-2" />
                 <a href="tel:+918184855888" class="footer-main-footer-content__right-column-link">
-                  +91 818 485 5888
+                  +91 81848 55888
                 </a>
               </div>
 

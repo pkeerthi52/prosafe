@@ -1,15 +1,15 @@
 <template>
-  <div>
+  <div ref="pageRoot">
     <!-- Page Header -->
     <div class="services-page-header">
       <div class="services-page-header-box">
-        <div class="services-page-header-row">
+        <div data-anim="hero" class="services-page-header-row">
           <router-link to="/" class="services-page-header-link">Home</router-link>
           <span>/</span>
           <span class="services-page-header-label-2">Services</span>
         </div>
-        <h1 class="services-page-header-title">Contract & Manufacturing Services</h1>
-        <p class="services-page-header-text">
+        <h1 data-anim="hero" class="services-page-header-title">Contract & Manufacturing Services</h1>
+        <p data-anim="hero" class="services-page-header-text">
           From strain conceptualization to high-speed commercial packaging, we power the world's leading probiotic brands.
         </p>
       </div>
@@ -21,6 +21,7 @@
         <div
           v-for="(service, index) in services"
           :key="service.id"
+          data-anim="reveal"
           class="services-services-detailed-grid"
         >
           <!-- Content Column (~60% on desktop) -->
@@ -108,7 +109,7 @@
 
     <!-- Consultation Banner -->
     <section class="services-consultation-banner">
-      <div class="services-consultation-banner-box">
+      <div data-anim="reveal" class="services-consultation-banner-box">
         <h3 class="services-consultation-banner-title">
           Have a Custom Probiotics Formulation in Mind?
         </h3>
@@ -130,8 +131,13 @@
 </template>
 
 <script setup>
+import { ref } from 'vue'
+import { usePageAnimations } from '../composables/usePageAnimations'
 import { services } from '../data/services'
 import { CheckCircle2, ArrowRight } from 'lucide-vue-next'
+
+const pageRoot = ref(null)
+usePageAnimations(pageRoot)
 </script>
 
 <style lang="scss" scoped>

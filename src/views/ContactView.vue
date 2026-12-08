@@ -1,15 +1,15 @@
 <template>
-  <div>
+  <div ref="pageRoot">
     <!-- Page Header -->
     <div class="contact-page-header">
       <div class="contact-page-header-box">
-        <div class="contact-page-header-row">
+        <div data-anim="hero" class="contact-page-header-row">
           <router-link to="/" class="contact-page-header-link">Home</router-link>
           <span>/</span>
           <span class="contact-page-header-label-2">Contact</span>
         </div>
-        <h1 class="contact-page-header-title">Get in Touch With Us</h1>
-        <p class="contact-page-header-text">
+        <h1 data-anim="hero" class="contact-page-header-title">Get in Touch With Us</h1>
+        <p data-anim="hero" class="contact-page-header-text">
           Our team is here to assist you with contract manufacturing inquiries, sample requests, and regulatory documentation.
         </p>
       </div>
@@ -17,7 +17,7 @@
 
     <!-- Contact & Form Section -->
     <section class="contact-contact-form">
-      <div class="contact-contact-form-box">
+      <div data-anim="reveal" class="contact-contact-form-box">
         <div class="contact-contact-form-grid">
           <!-- Left: Contact Details -->
           <div class="contact-contact-form__left">
@@ -52,7 +52,7 @@
                 <div>
                   <h4 class="contact-contact-form__left__item-2-title">Direct Phone & WhatsApp</h4>
                   <p class="contact-contact-form__left__item-2-text">
-                    Call: <a href="tel:+918184855888" class="contact-contact-form__left__item-2-link">+91 818 485 5888</a>
+                    Call: <a href="tel:+918184855888" class="contact-contact-form__left__item-2-link">+91 81848 55888</a>
                   </p>
                   <p class="contact-contact-form__left__item-2-text-2">Monday to Saturday: 9:00 AM - 6:00 PM IST</p>
                 </div>
@@ -208,6 +208,7 @@
 
 <script setup>
 import { ref } from 'vue'
+import { usePageAnimations } from '../composables/usePageAnimations'
 import {
   MapPin,
   Phone,
@@ -216,6 +217,9 @@ import {
   CheckCircle2,
   ArrowRight
 } from 'lucide-vue-next'
+
+const pageRoot = ref(null)
+usePageAnimations(pageRoot)
 
 const form = ref({
   name: '',
