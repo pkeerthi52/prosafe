@@ -21,11 +21,11 @@
         <div
           v-for="(service, index) in services"
           :key="service.id"
-          data-anim="reveal"
           class="services-services-detailed-grid"
         >
           <!-- Content Column (~60% on desktop) -->
           <div
+            :data-anim="index % 2 === 1 ? 'reveal-right' : 'reveal-left'"
             :class="[
               'services-services-detailed__content-column--m1',
               index % 2 === 1 ? 'services-services-detailed__content-column--m2' : ''
@@ -83,6 +83,7 @@
 
           <!-- Image Column (~40% on desktop) -->
           <div
+            :data-anim="index % 2 === 1 ? 'reveal-left' : 'reveal-right'"
             :class="[
               'services-services-detailed__image-column--m1',
               index % 2 === 1 ? 'services-services-detailed__image-column--m2' : ''

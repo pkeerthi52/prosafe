@@ -22,10 +22,10 @@
 
     <!-- Main Detail Section -->
     <section class="product-detail-main-detail">
-      <div data-anim="reveal" class="product-detail-main-detail-box">
+      <div class="product-detail-main-detail-box">
         <div class="product-detail-main-detail-grid">
           <!-- Left: Product Image -->
-          <div class="product-detail-main-detail__left">
+          <div data-anim="reveal-left" class="product-detail-main-detail__left">
             <img
               :src="product.image"
               :alt="product.name"
@@ -40,7 +40,7 @@
           </div>
 
           <!-- Right: Details, Specs, Indications -->
-          <div class="product-detail-main-detail__right">
+          <div data-anim="reveal-right" class="product-detail-main-detail__right">
             <div>
               <span class="product-detail-main-detail__right-label">{{ product.division }}</span>
               <h2 class="product-detail-main-detail__right-title">{{ product.name }}</h2>

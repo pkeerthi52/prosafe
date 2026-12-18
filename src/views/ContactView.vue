@@ -17,10 +17,10 @@
 
     <!-- Contact & Form Section -->
     <section class="contact-contact-form">
-      <div data-anim="reveal" class="contact-contact-form-box">
+      <div class="contact-contact-form-box">
         <div class="contact-contact-form-grid">
           <!-- Left: Contact Details -->
-          <div class="contact-contact-form__left">
+          <div data-anim="reveal-left" class="contact-contact-form__left">
             <div>
               <span class="contact-contact-form__left-label">Prosafe Biologicals LLP</span>
               <h2 class="contact-contact-form__left-title">We'd Love to Hear From You</h2>
@@ -85,7 +85,7 @@
           </div>
 
           <!-- Right: Interactive Inquiry Form -->
-          <div class="contact-contact-form__right">
+          <div data-anim="reveal-right" class="contact-contact-form__right">
             <div class="contact-contact-form__right-card">
               <div class="contact-contact-form__right-box">
                 <h3 class="contact-contact-form__right-title">Request a Formulation Quote</h3>

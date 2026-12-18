@@ -9,24 +9,24 @@
       <div class="home-hero-sky-blue__inner">
         <!-- Left: Copy & Actions -->
         <div class="home-hero-sky-blue__left-box">
-          <div data-anim="hero" class="home-hero-sky-blue__left-card">
+          <div data-anim="hero-left" class="home-hero-sky-blue__left-card">
             <span class="home-hero-sky-blue__left-label"></span>
             <span>Pioneering Probiotics Biotechnology</span>
           </div>
 
-          <h1 data-anim="hero" class="home-hero-sky-blue__left-title">
+          <h1 data-anim="hero-left" class="home-hero-sky-blue__left-title">
             Next Generation Probiotics
             <span class="home-hero-sky-blue__left-label-3">
               for the Overall Human Health
             </span>
           </h1>
 
-          <p data-anim="hero" class="home-hero-sky-blue__left-text">
+          <p data-anim="hero-left" class="home-hero-sky-blue__left-text">
             Prosafe Biologicals develops and manufactures clinically backed probiotic formulations—from strain selection to finished dosage forms—for healthcare and wellness brands worldwide.
           </p>
 
           <!-- Key Highlights -->
-          <div data-anim="hero" class="home-hero-sky-blue__left__key-highlights">
+          <div data-anim="hero-left" class="home-hero-sky-blue__left__key-highlights">
             <div class="home-hero-sky-blue__left__key-highlights-row">
               <CheckCircle2 class="home-hero-sky-blue__left__key-highlights-icon" />
               <span>WHO-GMP &amp; ISO 9001:2015</span>
@@ -42,7 +42,7 @@
           </div>
 
           <!-- CTA Buttons (3 distinct brand colors, consistent icons) -->
-          <div data-anim="hero" class="home-hero-sky-blue__left__cta-buttons">
+          <div data-anim="hero-left" class="home-hero-sky-blue__left__cta-buttons">
             <router-link
               to="/products"
               class="home-hero-sky-blue__left__cta-buttons-link"
@@ -73,7 +73,7 @@
         </div>
 
         <!-- Right: Full, clear, uncropped product range -->
-        <div data-anim="hero" class="home-hero-sky-blue__right">
+        <div data-anim="hero-right" class="home-hero-sky-blue__right">
           <img
             src="/hero-products.jpg"
             alt="Prosafe Biologicals probiotic formulations and product range"
@@ -365,7 +365,7 @@
 
     <!-- Client Trust Section (All 51 Partner Companies — Full Color) -->
     <section class="home-client-trust">
-      <div data-anim="reveal" class="home-client-trust-box">
+      <div data-anim="zoom" class="home-client-trust-box">
         <p class="home-client-trust-eyebrow">National &amp; International Tie-Ups</p>
         <h3 class="home-client-trust-title">
           Trusted By Leading Pharmaceutical &amp; Healthcare Brands Globally
@@ -560,6 +560,48 @@
       </div>
     </section>
 
+    <!-- Industry Location — Interactive Google Maps Section -->
+    <section class="home-location-map">
+      <div class="home-location-map-box">
+        <div data-anim="reveal" class="home-location-map-header">
+          <p class="home-location-map-eyebrow">Our Manufacturing Plant</p>
+          <p class="home-location-map-subtitle">
+            Sy. No.: 237/EE/1, Mallepalle (V), G.P Kondapur (M), Sangareddy Dist., Telangana – 502295, India
+          </p>
+        </div>
+
+        <div data-anim="reveal" class="home-location-map-card group">
+          <iframe
+            title="Prosafe Biologicals LLP Location Map"
+            src="https://maps.google.com/maps?q=Prosafe%20Biologicals%20LLP%2C%20Mallepalle%2C%20Kondapur%2C%20Sangareddy%2C%20Telangana%20502295&t=&z=14&ie=UTF8&iwloc=&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            class="home-location-map-iframe"
+          ></iframe>
+
+          <!-- Full-card clickable overlay to redirect directly to Google Maps -->
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=Prosafe+Biologicals+LLP,+Sy.+No.+237/EE/1,+Mallepalle,+Kondapur,+Sangareddy,+Telangana+502295,+India"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Open Prosafe Biologicals LLP location in Google Maps"
+            class="home-location-map-click-layer"
+          ></a>
+
+          <!-- Top-right Directions Pill -->
+          <a
+            href="https://www.google.com/maps/dir/?api=1&destination=Prosafe+Biologicals+LLP,+Mallepalle,+Kondapur,+Sangareddy,+Telangana+502295,+India"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="home-location-map-directions-pill"
+          >
+            <Navigation class="home-location-map-pill-icon" />
+            <span>Get Directions</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <!-- Video Modal (Mobile & Desktop Optimized) -->
     <Teleport to="body">
       <Transition name="modal">
@@ -635,7 +677,9 @@ import {
   ChevronRight,
   Star,
   Quote,
-  Download
+  Download,
+  MapPin,
+  Navigation
 } from 'lucide-vue-next'
 
 const pageRoot = ref(null)
@@ -3332,5 +3376,112 @@ const categoryCards = [
 .home-products-catalogue-btn-icon {
   height: 1rem;
   width: 1rem;
+}
+
+/* ---------- Industry Location — Google Maps Section ---------- */
+.home-location-map {
+  border-top: 1px solid $slate-200;
+  background-color: $white;
+  padding-top: 2rem;
+  padding-bottom: 2.25rem;
+}
+
+.home-location-map-box {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 80rem;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  @include sm {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+  @include lg {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+.home-location-map-header {
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.home-location-map-eyebrow {
+  margin-bottom: 0.25rem;
+  font-size: 1.2rem;
+  line-height: 1rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: $primary-600;
+}
+
+.home-location-map-subtitle {
+  margin: 0.45rem auto 0;
+  max-width: 42rem;
+  font-size: 0.9375rem;
+  line-height: 1.5rem;
+  color: $slate-600;
+}
+
+.home-location-map-card {
+  position: relative;
+  height: 21rem;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  border: 1px solid $slate-200;
+  background-color: $slate-100;
+  box-shadow: 0 14px 30px -10px rgba($slate-900, 0.14), 0 4px 12px -4px rgba($slate-900, 0.06);
+  @include md {
+    height: 24rem;
+  }
+}
+
+.home-location-map-iframe {
+  position: absolute;
+  top: 0;
+  left: -300px;
+  display: block;
+  height: 100%;
+  width: calc(100% + 600px);
+  max-width: none;
+  border: 0;
+}
+
+.home-location-map-click-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  cursor: pointer;
+}
+
+.home-location-map-directions-pill {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border-radius: 9999px;
+  background-color: $primary-600;
+  padding: 0.55rem 1.05rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: $white;
+  box-shadow: 0 8px 20px -4px rgba($primary-600, 0.45);
+  transition: background-color 150ms ease, transform 150ms ease;
+
+  &:hover {
+    background-color: $primary-700;
+    transform: translateY(-1px);
+  }
+}
+
+.home-location-map-pill-icon {
+  height: 0.875rem;
+  width: 0.875rem;
 }
 </style>

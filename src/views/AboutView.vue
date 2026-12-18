@@ -17,9 +17,9 @@
 
     <!-- Company Overview -->
     <section class="about-company-overview">
-      <div data-anim="reveal" class="about-company-overview-box">
+      <div class="about-company-overview-box">
         <div class="about-company-overview-grid">
-          <div class="about-company-overview-box-2">
+          <div data-anim="reveal-left" class="about-company-overview-box-2">
             <div class="about-company-overview-card">
               <img
                 src="/faqimgs/about-lab.jpg"
@@ -37,7 +37,7 @@
             </div>
           </div>
 
-          <div class="about-company-overview-box-3">
+          <div data-anim="reveal-right" class="about-company-overview-box-3">
             <div class="about-company-overview-box-4">Our Heritage & Experience</div>
             <h2 class="about-company-overview-title">
               Two Decades of Probiotics Research & Dedicated Excellence
@@ -74,10 +74,10 @@
 
     <!-- End-to-End Probiotic Research, Development & Manufacturing (Moved from Home) -->
     <section class="about-end-to-end">
-      <div data-anim="reveal" class="about-end-to-end-box">
+      <div class="about-end-to-end-box">
         <div class="about-end-to-end-grid">
           <!-- Left: About Narrative & Core Strengths -->
-          <div class="about-end-to-end__left">
+          <div data-anim="reveal-left" class="about-end-to-end__left">
             <div class="about-end-to-end__left-row">
               <Sparkles class="about-end-to-end__left-icon" />
               <span>About Prosafe Biologicals LLP</span>
@@ -129,7 +129,7 @@
           </div>
 
           <!-- Right: Vision & Mission Cards -->
-          <div class="about-end-to-end__right">
+          <div data-anim="reveal-right" class="about-end-to-end__right">
             <!-- Vision Card -->
             <div class="about-end-to-end__right__vision-card">
               <div class="about-end-to-end__right__vision-card-row">
@@ -158,9 +158,9 @@
 
     <!-- Chairman's Message -->
     <section class="about-chairman-s-message">
-      <div data-anim="reveal" class="about-chairman-s-message-box">
+      <div class="about-chairman-s-message-box">
         <div class="about-chairman-s-message-grid">
-          <div class="about-chairman-s-message-box-2">
+          <div data-anim="reveal-left" class="about-chairman-s-message-box-2">
             <div class="about-chairman-s-message-box-3">
               <div class="about-chairman-s-message-card">
                 <img
@@ -175,7 +175,7 @@
             <p class="about-chairman-s-message-text-2">Ph.D in Biotechnology & Microbiology</p>
           </div>
 
-          <div class="about-chairman-s-message-box-4">
+          <div data-anim="reveal-right" class="about-chairman-s-message-box-4">
             <div class="about-chairman-s-message-row">
               <Quote class="about-chairman-s-message-icon" />
               <span>Chairman's Vision</span>

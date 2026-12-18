@@ -17,9 +17,9 @@
 
     <!-- Culture Section -->
     <section class="careers-culture">
-      <div data-anim="reveal" class="careers-culture-box">
+      <div class="careers-culture-box">
         <div class="careers-culture-grid">
-          <div class="careers-culture-box-2">
+          <div data-anim="reveal-left" class="careers-culture-box-2">
             <div class="careers-culture-box-3">Work With Us</div>
             <h2 class="careers-culture-title">
               Build the Future of Life Sciences
@@ -40,7 +40,7 @@
             </div>
           </div>
 
-          <div class="careers-culture-box-4">
+          <div data-anim="reveal-right" class="careers-culture-box-4">
             <div class="careers-culture-card-3">
               <img
                 src="/career/1.png"

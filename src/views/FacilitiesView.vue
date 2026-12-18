@@ -38,10 +38,9 @@
         <div
           v-for="item in currentFacilityList"
           :key="item.id"
-          data-anim="reveal"
           class="facilities-active-facility-detailed-grid"
         >
-          <div class="facilities-active-facility-detailed-box-2">
+          <div data-anim="reveal-left" class="facilities-active-facility-detailed-box-2">
             <span class="facilities-active-facility-detailed-label">
               {{ item.badge }}
             </span>
@@ -84,7 +83,7 @@
             </div>
           </div>
 
-          <div class="facilities-active-facility-detailed-box-4">
+          <div data-anim="reveal-right" class="facilities-active-facility-detailed-box-4">
             <div
               v-if="item.images && item.images.length"
               class="facilities-qc-grid"

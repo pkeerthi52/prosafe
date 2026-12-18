@@ -3,6 +3,12 @@ export const galleryCategories = ['Manufacturing Plant', 'QC', 'R&D']
 export const galleryItems = [
   // Manufacturing Plant
   {
+    id: 22,
+    title: 'Fermenter',
+    category: 'Manufacturing Plant',
+    image: '/gallery/prosafe/fermenter.jpg'
+  },
+  {
     id: 1,
     title: 'BFS Machine',
     category: 'Manufacturing Plant',
