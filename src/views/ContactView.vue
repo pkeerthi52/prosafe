@@ -66,7 +66,7 @@
                 <div>
                   <h4 class="contact-contact-form__left__item-3-title">Email Inquiries</h4>
                   <p class="contact-contact-form__left__item-3-text">
-                    General: <a href="mailto:info@prosafebiologicals.com" class="contact-contact-form__left__item-3-link">info@prosafebiologicals.com</a>
+                    General: <a href="mailto:info.prosafebiologicals@gmail.com" class="contact-contact-form__left__item-3-link" @click.prevent="openEmailClient({ subject: 'Inquiry - Prosafe Biologicals' })">info.prosafebiologicals@gmail.com</a>
                   </p>
                 </div>
               </div>
@@ -209,6 +209,7 @@
 <script setup>
 import { ref } from 'vue'
 import { usePageAnimations } from '../composables/usePageAnimations'
+import { openEmailClient, FORMSUBMIT_AJAX_URL } from '../utils/mail'
 import {
   MapPin,
   Phone,
@@ -270,13 +271,50 @@ const validateForm = () => {
   return !nextErrors.name && !nextErrors.email && !nextErrors.phone
 }
 
-const handleSubmit = () => {
+const buildQuoteEmailOptions = () => ({
+  subject: `Formulation Quote Request - ${form.value.interest} (${form.value.name.trim()})`,
+  body:
+    `Hello Prosafe Biologicals Team,\n\n` +
+    `Name: ${form.value.name.trim()}\n` +
+    `Work Email: ${form.value.email.trim()}\n` +
+    `Phone / WhatsApp: ${form.value.phone.trim()}\n` +
+    `Company / Organization: ${form.value.company.trim() || 'N/A'}\n` +
+    `Service / Division of Interest: ${form.value.interest}\n\n` +
+    `Requirements / Message:\n${form.value.message.trim() || 'N/A'}\n`
+})
+
+const handleSubmit = async () => {
   if (!validateForm()) return
   isSubmitting.value = true
-  setTimeout(() => {
+  try {
+    const emailOpts = buildQuoteEmailOptions()
+    const formData = new FormData()
+    formData.append('_subject', emailOpts.subject)
+    formData.append('_replyto', form.value.email.trim())
+    formData.append('_template', 'table')
+    formData.append('_captcha', 'false')
+    formData.append('Name', form.value.name.trim())
+    formData.append('Work Email', form.value.email.trim())
+    formData.append('Phone / WhatsApp', form.value.phone.trim())
+    formData.append('Company / Organization', form.value.company.trim() || 'N/A')
+    formData.append('Service / Division of Interest', form.value.interest)
+    formData.append('Detailed Requirements / Message', form.value.message.trim() || 'N/A')
+
+    const res = await fetch(FORMSUBMIT_AJAX_URL, {
+      method: 'POST',
+      headers: { Accept: 'application/json' },
+      body: formData
+    })
+
+    if (!res.ok) {
+      openEmailClient(emailOpts)
+    }
+  } catch {
+    openEmailClient(buildQuoteEmailOptions())
+  } finally {
     isSubmitting.value = false
     submitted.value = true
-  }, 1000)
+  }
 }
 </script>
 

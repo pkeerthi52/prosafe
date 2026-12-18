@@ -102,8 +102,12 @@
 
               <div class="footer-main-footer-content__right-column-row-3">
                 <Mail class="footer-main-footer-content__right-column-icon-3" />
-                <a href="mailto:info@prosafebiologicals.com" class="footer-main-footer-content__right-column-link-2">
-                  info@prosafebiologicals.com
+                <a
+                  href="mailto:info.prosafebiologicals@gmail.com"
+                  class="footer-main-footer-content__right-column-link-2"
+                  @click.prevent="openEmailClient({ subject: 'Inquiry - Prosafe Biologicals' })"
+                >
+                  info.prosafebiologicals@gmail.com
                 </a>
               </div>
 
@@ -135,6 +139,7 @@
 
 <script setup>
 import { computed } from 'vue'
+import { openEmailClient } from '../utils/mail'
 import {
   MapPin,
   Phone,

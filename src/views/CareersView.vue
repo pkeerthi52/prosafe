@@ -82,11 +82,12 @@
           <div class="careers-current-openings-apply-box-4">
             <p class="careers-current-openings-apply-text-3">Or email your resume directly to:</p>
             <a
-              href="mailto:info@prosafebiologicals.com?subject=Job%20Application%20-%20Prosafe%20Biologicals"
+              href="mailto:info.prosafebiologicals@gmail.com?subject=Job%20Application%20-%20Prosafe%20Biologicals"
               class="careers-current-openings-apply-link"
+              @click.prevent="openEmailClient({ subject: 'Job Application - Prosafe Biologicals' })"
             >
               <Mail class="careers-current-openings-apply-icon-2" />
-              <span>info@prosafebiologicals.com</span>
+              <span>info.prosafebiologicals@gmail.com</span>
             </a>
           </div>
         </div>
@@ -135,9 +136,10 @@
                   <a
                     :href="mailtoFallbackHref"
                     class="careers-career-application-modal__modal-body__success-state-link"
+                    @click.prevent="openApplicationEmail"
                   >
                     <Mail class="careers-career-application-modal__modal-body__success-state-icon-2" />
-                    <span>Also Send via Email (info@prosafebiologicals.com)</span>
+                    <span>Also Send via Email (info.prosafebiologicals@gmail.com)</span>
                   </a>
                   <button
                     type="button"
@@ -297,6 +299,7 @@
 <script setup>
 import { ref, computed } from 'vue'
 import { usePageAnimations } from '../composables/usePageAnimations'
+import { openEmailClient, buildMailtoUrl, FORMSUBMIT_AJAX_URL } from '../utils/mail'
 import { Mail, ArrowRight, X, Upload, CheckCircle2 } from 'lucide-vue-next'
 
 const pageRoot = ref(null)
@@ -381,37 +384,55 @@ const validateForm = () => {
   return !nextErrors.email && !nextErrors.firstName && !nextErrors.lastName && !nextErrors.resume
 }
 
-const mailtoFallbackHref = computed(() => {
+const buildApplicationEmailOptions = () => {
   const role = form.value.jobTitle ? ` - ${form.value.jobTitle}` : ''
-  const subject = encodeURIComponent(`Job Application${role} (${form.value.firstName} ${form.value.lastName})`)
-  const body = encodeURIComponent(
-    `Hello Prosafe Biologicals Team,\n\n` +
+  return {
+    subject: `Job Application${role} (${form.value.firstName} ${form.value.lastName})`,
+    body:
+      `Hello Prosafe Biologicals Team,\n\n` +
       `Name: ${form.value.firstName} ${form.value.lastName}\n` +
       `Email: ${form.value.email}\n` +
       `Job Title: ${form.value.jobTitle || 'General / Internship'}\n` +
       `Resume File: ${resumeFileName.value || 'Attached'}\n\n` +
       `Please find my resume attached.\n`
-  )
-  return `mailto:info@prosafebiologicals.com?subject=${subject}&body=${body}`
-})
+  }
+}
+
+const mailtoFallbackHref = computed(() => buildMailtoUrl(buildApplicationEmailOptions()))
+
+const openApplicationEmail = () => {
+  openEmailClient(buildApplicationEmailOptions())
+}
 
 const handleSubmit = async () => {
   if (!validateForm()) return
   isSubmitting.value = true
   try {
+    const emailOpts = buildApplicationEmailOptions()
     const formData = new FormData()
-    formData.append('form-name', 'career-application')
-    formData.append('email', form.value.email)
-    formData.append('firstName', form.value.firstName)
-    formData.append('lastName', form.value.lastName)
-    formData.append('jobTitle', form.value.jobTitle)
+    formData.append('_subject', emailOpts.subject)
+    formData.append('_replyto', form.value.email.trim())
+    formData.append('_template', 'table')
+    formData.append('_captcha', 'false')
+    formData.append('Email', form.value.email.trim())
+    formData.append('First Name', form.value.firstName.trim())
+    formData.append('Last Name', form.value.lastName.trim())
+    formData.append('Job Title', form.value.jobTitle.trim() || 'General / Internship')
     if (resumeFile.value) {
-      formData.append('resume', resumeFile.value)
+      formData.append('attachment', resumeFile.value)
     }
-    await fetch('/', {
+
+    const res = await fetch(FORMSUBMIT_AJAX_URL, {
       method: 'POST',
+      headers: { Accept: 'application/json' },
       body: formData
-    }).catch(() => {})
+    })
+
+    if (!res.ok) {
+      openApplicationEmail()
+    }
+  } catch {
+    openApplicationEmail()
   } finally {
     isSubmitting.value = false
     submitted.value = true
